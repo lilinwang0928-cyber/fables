@@ -1111,8 +1111,23 @@ function say(text,done,noReal){
   sayTTS(text,done)
 }
 /* 單獨的 the/a/to：優先用 Kokoro 預錄的弱讀音 /ðə ə tə/（自然的女聲），沒有才退回改拼 */
-var THE_REAL="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA8AATExMTExMTExMTExMZmZmZmZmZmZmZmZmgICAgICAgICAgICAgJmZmZmZmZmZmZmZmbOzs7Ozs7Ozs7Ozs7PMzMzMzMzMzMzMzMzm5ubm5ubm5ubm5ubm////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQD7QAAAAAAAAPAtWPghwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAUAAAPmJBT2DsDEl+aUN5l9hoIws+SISDwQoDgUIb/Z+JpEQBeL+3xXIjVGQFn9vwK54i2aN//8y88nJ1H5giTgg////C/LKhCrbWL6WSxaGMtloxkAA//NExFMRSkZ8AYtQAQ6SkYJDqVS4WjHTivUCRUwmCLcnr5QPGcuBBCsQUB5tWGUZBzlXIoGVTwlpWVejyH4hzbtD489Mz3niz4tFVapYkZFxSBF3u+PfG2B65yRH9We0//NExGAholLqX494AkvbW843nxsetsun8B9BZ5f7/cSD5/8Vw1RP//AcHj+jNX//41H2uv44NFyUbCoqNmJvJCVMMVYrg9ebbXFjwdsNuOxUxUNE0Vbi00ycz9m1BDrM//NExCwcwk7UAYt4AaVSljZam5kr2m7DEg4Yjtwg9KKeLevvhUupocSLp/Bs7iQv828ruO5MvxN5FRaO0/N/djeMzLTUD+Tf//8GXe3+///ho2kk/8msuvTbUbslcklA//NExAwVok8uX4k4AwAPLp/EjEhYZESyq8GuEw4LTDxUUJDbVGuIasaLByYjkGxFMR5lzLzjzUcoTKLOMOc98810NSt0nJ8y523dF/jtHTZvzk7fUdVlagnYOACQQAfs//NExAgUKkKSN8NAAQQEK1OkwYCZmXZm6q+pJtFAqAWNKFhY65VW/Va9hYWaSRUVFWa/1VWZmv/2Zmb/ZmZv//VVXlVVVJFW1VVVV5VV+a1VaKFjmi1MQU1FMy4xMDBV//NExAoAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExF0AAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"; /* 蕭博士〈The mouse was hungry.〉真人錄音，剪下 the、剪掉 mouse */
-function weakSay(k,rate,done){if(k==='the'&&srcMode()!=='gb'){try{window.speechSynthesis.cancel()}catch(e){}playK(THE_REAL,done,function(){speak(RESP[k],rate,done)})}else speak(RESP[k],rate,done)}
+/* 美式 the：用瀏覽器的美式聲音唸「the mouse」，一聽到 mouse 開始就立刻停掉，只留下 the（ðə，前面接子音的自然弱讀） */
+function theCut(done){
+  if(!('speechSynthesis' in window)){if(done)done();return}
+  var ss=window.speechSynthesis,v=pickVoice(),fin=false,cut=false,tm=null;
+  try{ss.cancel()}catch(e){}
+  var u=new SpeechSynthesisUtterance('the mouse');
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+  u.rate=1;u.volume=1;curU=u;
+  function end(){if(fin)return;fin=true;clearTimeout(tm);if(done)done()}
+  function stop(){if(cut)return;cut=true;try{ss.cancel()}catch(e){}setTimeout(end,30)}
+  u.onboundary=function(e){if(e.name==='word'&&e.charIndex>=3)stop()};
+  u.onstart=function(){tm=setTimeout(stop,330)}; /* 沒有 boundary 事件的聲音：約 0.33 秒後截斷 */
+  u.onend=end;u.onerror=end;
+  setTimeout(function(){try{ss.speak(u)}catch(e){}},60);
+  setTimeout(function(){if(!fin&&!cut&&curU===u&&!ss.speaking){end()}},2500);
+}
+function weakSay(k,rate,done){if(k==='the'&&srcMode()!=='gb'){theCut(done)}else speak(RESP[k],rate,done)}
 function sayTTS(text,done){
   var m=MODES[mode()];queueStop=false;
   if(m.word){
