@@ -205,6 +205,9 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .cdbox .bar2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @keyframes cdin{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.cdbox{animation:none}}
+.cntbtn{cursor:pointer;font:inherit}.cntbtn[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.cntlist{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--sky-soft);font-size:14px;align-items:baseline}
+.cntlist[hidden]{display:none}.cntw .cw{font-weight:700;font-family:var(--font-en)}.cntw small{color:var(--muted)}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -1633,17 +1636,34 @@ function renderPills(){
       ic(p),h('span',{text:String(p.n)}),S.stamps[p.n]?h('span',{class:'st',text:'★'}):null));
   });
 }
+var CNT_OPEN=null;
 function updateCounts(){
   var box=$('#counts');box.replaceChildren();
   var ls=lines(cur);if(!ls.length)return;
-  var neg=0,th=0,rr=0;
-  ls.forEach(function(l){parseLine(l).forEach(function(w){
+  var G={neg:[],th:[],rr:[]};
+  ls.forEach(function(l,i){parseLine(l).forEach(function(w){
     var c=w.core.toLowerCase();
-    if(/^(no|not|nothing|nowhere|none|few|never|nobody)$/.test(c))neg++;
-    if(/th/.test(c))th++;
-    if(/(er|ar|or|ir|ur)(?![aeiouy])|ere$|are$|ear$|ire$|ure$/.test(c))rr++;
+    if(/^(no|not|nothing|nowhere|none|few|never|nobody)$/.test(c))G.neg.push([c,i+1]);
+    if(/th/.test(c))G.th.push([c,i+1]);
+    if(/(er|ar|or|ir|ur)(?![aeiouy])|ere$|are$|ear$|ire$|ure$/.test(c))G.rr.push([c,i+1]);
   })});
-  box.append(h('span',{class:'pill',text:'否定字 '+neg+' 個'}),h('span',{class:'pill',text:'含 th 的字 '+th+' 個'}),h('span',{class:'pill',text:'捲舌 r（約略）'+rr+' 個'}));
+  var T={neg:'否定字',th:'含 th 的字',rr:'捲舌 r（約略）'};
+  var list=h('div',{class:'cntlist',hidden:true,'aria-live':'polite'});
+  function fill(k){
+    list.replaceChildren(h('b',{text:T[k]+'：'}));
+    if(!G[k].length){list.append(h('span',{text:' 這首沒有'}));return}
+    var seen={};G[k].forEach(function(x){(seen[x[0]]=seen[x[0]]||[]).push(x[1])});
+    Object.keys(seen).forEach(function(w){list.append(h('span',{class:'cntw'},h('span',{class:'cw',text:w}),h('small',{text:' 第 '+seen[w].join('、')+' 行'+(seen[w].length>1?'（'+seen[w].length+'次）':'')})))});
+  }
+  var btns={};
+  ['neg','th','rr'].forEach(function(k){
+    var bt=h('button',{class:'pill cntbtn',type:'button','aria-pressed':String(CNT_OPEN===k),text:T[k]+' '+G[k].length+' 個 ▾',onclick:function(){
+      CNT_OPEN=CNT_OPEN===k?null:k;
+      Object.keys(btns).forEach(function(x){btns[x].setAttribute('aria-pressed',String(CNT_OPEN===x))});
+      if(CNT_OPEN){fill(k);list.hidden=false}else list.hidden=true}});
+    btns[k]=bt;box.append(bt)});
+  if(CNT_OPEN){fill(CNT_OPEN);list.hidden=false}
+  box.append(list);
 }
 var EXPN={};
 var FW={a:'/ə/',an:'/ən/',the:'/ðə/',to:'/tə/',and:'/ən/',was:'/wəz/',were:'/wər/',of:'/əv/',for:'/fər/',at:'/ət/'};
