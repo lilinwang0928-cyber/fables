@@ -1762,7 +1762,7 @@ function wrecRender(){
   if(url&&!recording){
     row.append(h('button',{class:'btn sm ghost',type:'button',text:'▶ 回放我的錄音',onclick:function(){stopSay();pauseAllAudio();var a=new Audio(url);wcur=a;a.play().catch(function(){})}}));
     if(AUD[cur])row.append(h('button',{class:'btn sm ghost',type:'button',text:'⇄ 先聽示範，再聽我的',onclick:function(){stopSay();pauseAllAudio();var d=new Audio(AUD[cur]);wcur=d;d.onended=function(){var a=new Audio(url);wcur=a;a.play().catch(function(){})};d.play().catch(function(){})}}));
-    row.append(h('a',{class:'btn sm ghost',href:url,download:'我的遇言第'+cur+'首.'+(wExt[cur]||'webm'),text:'⬇ 下載'}));
+    row.append(h('button',{class:'btn sm ghost',text:'⬇ 下載',onclick:function(){fetch(url).then(function(r){return r.blob()}).then(function(b){saveFile('my-fable-'+cur+'.'+(wExt[cur]||'webm'),b,'已儲存錄音')})}}));
     row.append(h('button',{class:'btn sm ghost',type:'button',text:'🗑 刪除',onclick:function(){URL.revokeObjectURL(wRec[cur]);delete wRec[cur];wrecRender()}}));
   }
   kids.push(row);
@@ -1792,16 +1792,22 @@ function wToggle(){
 }
 var _rf=renderFull;renderFull=function(){_rf();wrecRender()};
 
+/* save helper */
+function saveFile(name,blob,okMsg){
+  var done=function(){toast(okMsg||'已儲存')};
+  var fallback=function(){try{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(function(){a.remove()},500);toast('已送出下載；若沒有出現，請改用「複製」')}catch(e){toast('這個環境不能下載')}};
+  if(window.claude&&claude.use){
+    claude.use('downloads').then(function(d){
+      if(!d){fallback();return}
+      d.save({filename:name,data:blob}).then(done).catch(function(e){if(e&&e.code==='declined')return;toast('無法儲存：'+((e&&e.code)||'未知原因')+'；備份檔可改用「複製」')});
+    }).catch(fallback);
+  }else fallback();
+}
 /* backup file */
 function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{}};$('#exp').value=JSON.stringify(data)}
 $('#exp-copy').addEventListener('click',refreshExport,true);
 $('#exp-file').addEventListener('click',function(){
-  refreshExport();var txt=$('#exp').value
-  try{
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
-    a.download='yansuoyuyan-backup-'+iso()+'.json';document.body.append(a);a.click();setTimeout(function(){a.remove()},500);
-    toast('已下載備份檔；若沒有出現，請改用上面的「複製」');
-  }catch(e){toast('這個環境不能下載，請用「複製」')}
+  refreshExport();saveFile('yansuoyuyan-backup-'+iso()+'.json',new Blob([$('#exp').value],{type:'application/json'}),'已儲存備份檔');
 });
 $('#imp-file').addEventListener('click',function(){$('#imp-input').click()});
 $('#imp-input').addEventListener('change',function(){
