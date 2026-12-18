@@ -654,6 +654,10 @@ body.ovopen{overflow:hidden}
 .tourcard .ti{font-size:28px;flex:none}.tourcard b{display:block;font-size:15px}.tourcard small{display:block;font-size:12.5px;color:var(--muted)}.tourcard .tgo{margin-left:auto;color:var(--btn);font-weight:800}
 .tourcard:hover{background:var(--sky-soft)}
 @media(max-width:400px){.mast .tlk{display:none}}
+
+/* 段落：不限制行寬，讓一句話盡量在同一行；換行時避免最後只剩一兩個字 */
+.lead,.stage p,.card p,.note,figcaption,li{max-width:none!important;text-wrap:pretty}
+h2,h3,h4{text-wrap:balance}
 </style>
 </head><body>
 
