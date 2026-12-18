@@ -366,6 +366,25 @@ h2{font-size:clamp(21px,3.4vw,27px)}
 .mbtn .em .ico{width:44px;height:44px}
 @media (prefers-reduced-motion:no-preference){.pcard:hover .pbody{transform:translateY(-2px) rotate(-2deg)}}
 .srcsel{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--hero-ink,#fff)}.srcsel select{font:inherit;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:inherit;cursor:pointer}.srcsel select option{color:#1d2530;background:#fff}
+
+.dk{display:grid;gap:10px}.dk .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dk .chips button{appearance:none;font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px}
+.dk .chips button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.dk input[type=text],.dk select{font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-width:0}
+.dk .stat{display:flex;flex-wrap:wrap;gap:8px}.dk .stat span{background:var(--sky-soft);border-radius:12px;padding:6px 12px;font-size:14px}.dk .stat b{font-size:20px;margin-right:2px}
+.dcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:420px}.dcal i{font-style:normal;text-align:center;font-size:11px;color:var(--muted)}
+.dcal button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;aspect-ratio:1;font:inherit;font-size:12px;cursor:default;padding:0}
+.dcal button.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}.dcal button.today{outline:2px solid var(--crimson);outline-offset:1px}.dcal button.fut{opacity:.3}
+.dk .recent{margin:0;padding:0;list-style:none;font-size:14px;color:var(--muted);display:grid;gap:3px}
+.wrec{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}.wrec .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wrec .rec-on{background:var(--crimson);color:#fff;border-color:var(--crimson)}
+.tour-hl{outline:3px solid #ffb703!important;outline-offset:3px;border-radius:12px;animation:tpulse 1.4s ease-in-out infinite}
+@keyframes tpulse{50%{outline-color:rgba(255,183,3,.35)}}
+@media (prefers-reduced-motion:reduce){.tour-hl{animation:none}}
+#tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:2px solid var(--btn);border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:14px 16px;z-index:1000}
+#tour h4{margin:0 0 4px;font-size:17px}#tour p{margin:0 0 10px;font-size:15px;line-height:1.6}
+#tour .tdots{display:flex;gap:5px;margin-bottom:8px}#tour .tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}#tour .tdots i.on{background:var(--btn)}
+#tour .trow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#tour .trow .sp{flex:1}
 </style>
 </head><body>
 
@@ -382,6 +401,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <div class="tools">
       <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">真人</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
       <button class="btn sm ghost" id="theme-btn" aria-label="切換深色或淺色版面"><span class="theme-ico" aria-hidden="true">🌙</span> <span id="theme-txt">深色版面</span></button>
+      <button class="btn sm ghost" id="tour-btn" aria-label="1 分鐘導覽">？ 導覽</button>
       <button class="btn sm ghost" id="refresh" aria-label="重新整理這一頁">↻ 重新整理</button>
     </div>
   </header>
@@ -414,6 +434,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
       <audio class="all-el" controls preload="none" style="width:100%"></audio>
       <div class="fbar"><span style="font-size:13px;color:var(--muted)">速度</span><button class="btn sm ghost" type="button" data-rate="0.8">0.8×</button><button class="btn sm" type="button" data-rate="1" aria-pressed="true">1×</button><button class="btn sm ghost" type="button" data-rate="1.2">1.2×</button></div>
     </div>
+    <div class="card dk" id="dk-home" style="margin:0 0 14px"></div>
     <p class="lead">十四篇遇言共用同一個架子：每篇 14 行，分成 4＋4＋4＋2。架子固定，注意力才有空去聽聲音；偶爾破格，就是驚喜。</p>
 
     <h3 class="mt2">六階段學習法</h3>
@@ -616,6 +637,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
       <h3>📖 全文：<span id="full-title"></span></h3>
       <div class="fbar"><button class="btn sm" id="full-play" type="button">▶ 逐句播放（逐字高亮）</button><button class="btn sm ghost" id="full-stop" type="button">■ 停止</button><small>也可以直接點任何一句，單獨聽那一句。逐字高亮是依字母長度估算的。</small></div>
       <div id="full-text" class="fulltext"></div>
+      <div class="wrec" id="wrec"></div>
       <div id="aud-wrap" class="mt" hidden>
         <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">🎧 蕭博士朗讀音檔（真人）：先聽一遍，再往下用積木跟著唸。整首與「▶ 整首」鈕播的是這個音檔。逐行「▶ 聽」也是真人音檔（取自「跟讀小助手」網頁的逐句音檔，已內嵌，不需連網）；單字按鈕仍是電腦語音。</p>
         <audio id="aud-el" controls preload="none" style="width:100%"></audio>
@@ -779,6 +801,8 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <h2>成果檢核</h2>
     <p class="lead" id="stamp-lead"></p>
 
+    <div class="card dk mt" id="dk-full"></div>
+
     <div class="card mt">
       <h3>這一首，我學到哪裡了？</h3>
       <div class="pillbar" id="as-pills" role="group" aria-label="選擇第幾首"></div>
@@ -796,7 +820,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
       <h3>換裝置或備份</h3>
       <p>進度存在這個瀏覽器裡。要換手機或電腦，先複製下面的文字，到新裝置貼進匯入框。</p>
       <div class="mt"><textarea id="exp" readonly aria-label="匯出內容" style="min-height:90px;font-size:12px;font-family:ui-monospace,monospace"></textarea></div>
-      <div class="row mt"><button class="btn sm" id="exp-copy">複製</button></div>
+      <div class="row mt"><button class="btn sm" id="exp-copy">複製</button><button class="btn sm" id="exp-file">⬇ 下載備份檔</button><button class="btn sm ghost" id="imp-file">📂 選擇備份檔匯入</button><input type="file" id="imp-input" accept=".json,application/json,text/plain" hidden></div>
       <div class="mt"><textarea id="imp" aria-label="匯入內容" placeholder="貼上匯出的文字" style="min-height:70px;font-size:12px;font-family:ui-monospace,monospace"></textarea></div>
       <div class="row mt"><button class="btn sm ghost" id="imp-go">匯入</button><button class="btn sm ghost" id="reset-go">清除全部進度</button><span class="pill" id="imp-msg" role="status" hidden></span></div>
     </div>
@@ -1628,7 +1652,7 @@ renders.stamps=function(){
     box.append(h('button',{class:'seal'+(got?' got':''),'aria-label':'第'+ZH[p.n]+'首'+(got?'已蓋章':'未蓋章'),onclick:function(){cur=p.n;show('shop')}},
       h('div',{class:'ring'},ic(p,'ring')),h('b',{text:'第 '+ZH[p.n]+' 首'}),h('small',{text:got||p.t})));
   });
-  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks};
+  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{}};
   $('#exp').value=JSON.stringify(data);
 };
 $('#exp-copy').addEventListener('click',function(){
@@ -1636,28 +1660,186 @@ $('#exp-copy').addEventListener('click',function(){
   var fallback=function(){ta.focus();ta.select();toast('已選取，請按複製')};
   try{navigator.clipboard.writeText(ta.value).then(function(){toast('已複製')},fallback)}catch(e){fallback()}
 });
-$('#imp-go').addEventListener('click',function(){
+function doImport(txt){
   var m=$('#imp-msg');m.hidden=false;
   try{
-    var d=JSON.parse($('#imp').value);
+    var d=JSON.parse(txt);
     if(!d||typeof d!=='object')throw new Error('x');
-    ['stamps','done','poems','ls','assess','create'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
+    ['stamps','done','poems','ls','assess','create','daily'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
     if(typeof d.quizBest==='number')S.quizBest=Math.max(S.quizBest||0,d.quizBest);
     if(Array.isArray(d.chunks))S.chunks=d.chunks.filter(function(c){return c&&typeof c.t==='string'}).slice(0,30);
     save();m.textContent='匯入完成';renders.stamps();
-  }catch(e){m.textContent='內容讀不懂，請確認完整貼上'}
-});
+  }catch(e){m.textContent='內容讀不懂，請確認完整貼上或選對備份檔'}
+}
+$('#imp-go').addEventListener('click',function(){doImport($('#imp').value)});
 var resetArmed=false;
 $('#reset-go').addEventListener('click',function(){
   var m=$('#imp-msg');m.hidden=false;
   if(!resetArmed){resetArmed=true;m.textContent='再按一次「清除全部進度」才會清除';setTimeout(function(){resetArmed=false},4000);return}
-  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];save();resetArmed=false;m.textContent='已清除';renders.stamps();
+  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};save();resetArmed=false;m.textContent='已清除';renders.stamps();
 });
 
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function paintTheme(){var d=isDark();$('#theme-txt').textContent=d?'淺色版面':'深色版面';$('.theme-ico').textContent=d?'☀️':'🌙'}
 if(S.theme==='dark'||S.theme==='light')document.documentElement.setAttribute('data-theme',S.theme);
 (function(){var sel=$('#src-sel');sel.value=srcMode();sel.addEventListener('change',function(){S.src=sel.value;save();stopSay();toast('英文語音：'+sel.options[sel.selectedIndex].text);try{show(S.tab||'home')}catch(e){}})})();
+
+/* ---------- v3: daily check-in, whole-poem recording, backup file, 1-minute tour ---------- */
+function iso(d){d=d||new Date();var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function dkData(){if(!S.daily||typeof S.daily!=='object')S.daily={};return S.daily}
+function dkStreak(){
+  var D=dkData(),d=new Date(),n=0;
+  if(!D[iso(d)])d.setDate(d.getDate()-1);
+  while(D[iso(d)]){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+var DK={min:15,poem:0};
+function dkStats(){
+  var D=dkData(),keys=Object.keys(D),mins=0;keys.forEach(function(k){mins+=D[k].m||0});
+  var d=new Date(),dow=(d.getDay()+6)%7,wk=0;
+  for(var i=0;i<=dow;i++){var x=new Date();x.setDate(x.getDate()-i);if(D[iso(x)])wk++}
+  return {days:keys.length,mins:mins,streak:dkStreak(),week:wk};
+}
+function dkSave(){
+  var D=dkData(),k=iso();
+  var note=$('#dk-note')?$('#dk-note').value.trim().slice(0,60):'';
+  D[k]={m:DK.min,p:DK.poem||0,note:note,t:Date.now()};
+  save();dkRender();
+  var st=dkStats();toast('打卡完成！連續 '+st.streak+' 天，加油！');
+}
+function dkUndo(){var D=dkData();delete D[iso()];save();dkRender();toast('已取消今天的打卡')}
+function dkRender(){
+  var D=dkData(),done=!!D[iso()],st=dkStats();
+  var home=$('#dk-home');
+  if(home){
+    home.replaceChildren(
+      h('h3',{text:'📅 每日打卡'}),
+      h('div',{class:'row2'},
+        h('span',{class:'pill',text:done?'今天已打卡 ✓':'今天還沒打卡'}),
+        h('span',{class:'pill',text:'連續 '+st.streak+' 天'}),
+        h('button',{class:'btn sm',type:'button',text:done?'已打卡（看日曆）':'✅ 今日打卡（'+DK.min+' 分鐘）',onclick:function(){if(done){show('stamps')}else{dkSave()}}}),
+        h('button',{class:'btn sm ghost',type:'button',text:'日曆與紀錄',onclick:function(){show('stamps')}})));
+  }
+  var full=$('#dk-full');
+  if(!full)return;
+  var chips=h('div',{class:'chips row2',role:'group','aria-label':'今天練了幾分鐘'});
+  [5,10,15,20,30].forEach(function(m){chips.append(h('button',{type:'button','aria-pressed':String(DK.min===m),text:m+' 分鐘',onclick:function(){DK.min=m;dkRender()}}))});
+  var sel=h('select',{id:'dk-poem','aria-label':'今天練哪一首'},h('option',{value:'0',text:'不指定哪一首'}));
+  PAIRS.forEach(function(p){var o=h('option',{value:String(p.n),text:'第 '+ZH[p.n]+' 首 · '+p.t});if(DK.poem===p.n)o.selected=true;sel.append(o)});
+  sel.addEventListener('change',function(){DK.poem=parseInt(sel.value,10)||0});
+  var note=h('input',{type:'text',id:'dk-note',maxlength:'60',placeholder:'今天的心得（選填）','aria-label':'今天的心得',style:'flex:1;min-width:160px'});
+  if(D[iso()]&&D[iso()].note)note.value=D[iso()].note;
+  var cal=h('div',{class:'dcal',role:'img','aria-label':'最近五週的打卡日曆'});
+  ['一','二','三','四','五','六','日'].forEach(function(w){cal.append(h('i',{text:w}))});
+  var end=new Date(),dow=(end.getDay()+6)%7,start=new Date();start.setDate(end.getDate()-dow-28);
+  for(var i=0;i<35;i++){
+    var d=new Date(start);d.setDate(start.getDate()+i);var k=iso(d),isT=k===iso(),fut=d>end&&!isT;
+    cal.append(h('button',{type:'button',tabindex:'-1',class:(D[k]?'on ':'')+(isT?'today ':'')+(fut?'fut':''),title:k+(D[k]?'：'+D[k].m+' 分鐘'+(D[k].note?'・'+D[k].note:''):''),text:String(d.getDate())}));
+  }
+  var rec=h('ul',{class:'recent'});
+  Object.keys(D).sort().reverse().slice(0,5).forEach(function(k){var x=D[k];rec.append(h('li',{text:k+'　'+x.m+' 分鐘'+(x.p?'　第 '+ZH[x.p]+' 首':'')+(x.note?'　'+x.note:'')}))});
+  full.replaceChildren(
+    h('h3',{text:'📅 每日打卡'}),
+    h('p',{class:'lead',style:'margin:0',text:'每天花 15 分鐘就好：聽一聽、跟著唸、錄一次。練完來打個卡，累積連續天數。'}),
+    h('div',{class:'stat'},h('span',null,h('b',{text:String(st.streak)}),'連續天數'),h('span',null,h('b',{text:String(st.week)}),'本週打卡'),h('span',null,h('b',{text:String(st.days)}),'累計天數'),h('span',null,h('b',{text:String(st.mins)}),'累計分鐘')),
+    chips,
+    h('div',{class:'row2'},sel,note),
+    h('div',{class:'row2'},h('button',{class:'btn',type:'button',text:done?'更新今天的打卡':'✅ 今日打卡',onclick:dkSave}),done?h('button',{class:'btn ghost',type:'button',text:'取消今天的打卡',onclick:dkUndo}):null),
+    cal,rec.children.length?rec:null);
+}
+var _stp=renders.stamps;renders.stamps=function(){_stp();dkRender()};
+var _hm=renders.home;renders.home=function(){if(_hm)_hm();dkRender()};
+dkRender();
+
+/* whole-poem recording & playback */
+var wRec={},wmr=null,wstream=null,wch=[],wkey=0,wtimer=null,wsec=0;
+function wrecRender(){
+  var box=$('#wrec');if(!box)return;
+  var recording=wmr&&wmr.state==='recording',url=wRec[cur];
+  var kids=[h('div',{style:'font-weight:700;margin-bottom:6px',text:'🎙 我的朗讀錄音（整首）'})];
+  var row=h('div',{class:'row2'});
+  row.append(h('button',{class:'btn sm'+(recording?' rec-on':''),type:'button',text:recording?'■ 停止（'+wsec+' 秒）':'🎙 開始錄音',onclick:wToggle}));
+  if(url&&!recording){
+    row.append(h('button',{class:'btn sm ghost',type:'button',text:'▶ 回放我的錄音',onclick:function(){stopSay();pauseAllAudio();var a=new Audio(url);wcur=a;a.play().catch(function(){})}}));
+    if(AUD[cur])row.append(h('button',{class:'btn sm ghost',type:'button',text:'⇄ 先聽示範，再聽我的',onclick:function(){stopSay();pauseAllAudio();var d=new Audio(AUD[cur]);wcur=d;d.onended=function(){var a=new Audio(url);wcur=a;a.play().catch(function(){})};d.play().catch(function(){})}}));
+    row.append(h('a',{class:'btn sm ghost',href:url,download:'我的遇言第'+cur+'首.'+(wExt[cur]||'webm'),text:'⬇ 下載'}));
+    row.append(h('button',{class:'btn sm ghost',type:'button',text:'🗑 刪除',onclick:function(){URL.revokeObjectURL(wRec[cur]);delete wRec[cur];wrecRender()}}));
+  }
+  kids.push(row);
+  kids.push(h('p',{class:'bnote',style:'margin:6px 0 0',text:'錄音只留在這次開啟的頁面裡，關掉就沒了；想留下請按「下載」。先聽幾遍示範，再錄一次，回放比較就能聽出進步。'}));
+  box.replaceChildren.apply(box,kids);
+}
+var wcur=null,wExt={};
+function pauseAllAudio(){try{if(wcur)wcur.pause()}catch(e){}document.querySelectorAll('audio').forEach(function(a){try{a.pause()}catch(e){}})}
+function wToggle(){
+  if(wmr&&wmr.state==='recording'){wmr.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast('這個環境無法錄音。把檔案存下來，用瀏覽器直接開啟就可以。');return}
+  pauseAllAudio();stopSay();
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    wstream=st;wch=[];wmr=new MediaRecorder(st);wkey=cur;wsec=0;
+    wmr.ondataavailable=function(e){if(e.data&&e.data.size)wch.push(e.data)};
+    wmr.onstop=function(){
+      clearInterval(wtimer);
+      var type=wmr.mimeType||'audio/webm',blob=new Blob(wch,{type:type});
+      if(wRec[wkey])URL.revokeObjectURL(wRec[wkey]);
+      wRec[wkey]=URL.createObjectURL(blob);wExt[wkey]=/mp4|aac/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm';
+      wstream.getTracks().forEach(function(t){t.stop()});
+      P(wkey).flags.rec=true;save();try{checkStamp();renderChecklist()}catch(e){}
+      wrecRender();toast('錄好了！按「回放我的錄音」聽聽看。');
+    };
+    wmr.start();wtimer=setInterval(function(){wsec++;wrecRender()},1000);wrecRender();
+  }).catch(function(){toast('無法使用麥克風。請允許麥克風，或改用瀏覽器直接開啟存下來的檔案。')});
+}
+var _rf=renderFull;renderFull=function(){_rf();wrecRender()};
+
+/* backup file */
+function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{}};$('#exp').value=JSON.stringify(data)}
+$('#exp-copy').addEventListener('click',refreshExport,true);
+$('#exp-file').addEventListener('click',function(){
+  refreshExport();var txt=$('#exp').value
+  try{
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));
+    a.download='yansuoyuyan-backup-'+iso()+'.json';document.body.append(a);a.click();setTimeout(function(){a.remove()},500);
+    toast('已下載備份檔；若沒有出現，請改用上面的「複製」');
+  }catch(e){toast('這個環境不能下載，請用「複製」')}
+});
+$('#imp-file').addEventListener('click',function(){$('#imp-input').click()});
+$('#imp-input').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var r=new FileReader();r.onload=function(){$('#imp').value=String(r.result||'');doImport($('#imp').value)};r.readAsText(f);this.value='';
+});
+
+/* 1-minute tour */
+var TOUR=[
+ {t:'歡迎來到《言所遇言》',b:'十四則遇言，每首 14 行。學習順序是：聽 → 標語調 → 哼 → 唸 → 錄，最後自己創作。這個導覽約 1 分鐘。',sel:null,tab:'home'},
+ {t:'① 先選英文語音',b:'右上角可以切換「真人、美式英文、英式英文、Kokoro AI 錄音」，所有「▶ 聽」都會跟著換。',sel:'#src-sel',tab:'home'},
+ {t:'② 全篇朗讀與每日打卡',b:'首頁可以連續聽完十四首，還能調速度。練完記得來這裡「每日打卡」，累積連續天數。',sel:'.all-card',tab:'home'},
+ {t:'③ 遇言工作坊',b:'選一首：全文每句點一下就能聽、逐字高亮；每行標語調、對答案、哼、唸、錄；整首還能錄音回放，和示範比較。',sel:'#pills',tab:'shop'},
+ {t:'④ 延伸練習',b:'「語塊實驗室」換字造句、「遇言大發現」跨篇比較、「創作坊」寫出自己的十四行遇言。',sel:'.tabs',tab:'chunk'},
+ {t:'⑤ 成果與備份',b:'這裡有打卡日曆、每首的學習階段和印章。進度存在這個瀏覽器；換裝置前請按「下載備份檔」。',sel:'#dk-full',tab:'stamps'},
+ {t:'準備好了！',b:'隨時可以按右上角「？ 導覽」重看一次。先從「遇言工作坊」的第 1 首開始吧！',sel:null,tab:'shop'}
+];
+var tourI=0;
+function tourClear(){document.querySelectorAll('.tour-hl').forEach(function(e){e.classList.remove('tour-hl')})}
+function tourEnd(){tourClear();var t=$('#tour');if(t)t.remove();S.tourDone=true;save()}
+function tourShow(i){
+  tourI=Math.max(0,Math.min(TOUR.length-1,i));var st=TOUR[tourI];
+  try{show(st.tab)}catch(e){}
+  tourClear();
+  var box=$('#tour');if(!box){box=h('div',{id:'tour',role:'dialog','aria-label':'1 分鐘導覽'});document.body.append(box)}
+  var dots=h('div',{class:'tdots'});TOUR.forEach(function(_,k){dots.append(h('i',{class:k===tourI?'on':''}))});
+  var last=tourI===TOUR.length-1;
+  box.replaceChildren(dots,h('h4',{text:st.t}),h('p',{text:st.b}),
+    h('div',{class:'trow'},
+      last?null:h('button',{class:'btn sm ghost',type:'button',text:'略過',onclick:tourEnd}),
+      h('span',{class:'sp'}),
+      tourI>0?h('button',{class:'btn sm ghost',type:'button',text:'上一步',onclick:function(){tourShow(tourI-1)}}):null,
+      h('button',{class:'btn sm',type:'button',text:last?'開始學習':'下一步',onclick:function(){if(last)tourEnd();else tourShow(tourI+1)}})));
+  if(st.sel){setTimeout(function(){var el=document.querySelector(st.sel);if(el){el.classList.add('tour-hl');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}},120)}
+}
+$('#tour-btn').addEventListener('click',function(){tourShow(0)});
+if(!S.tourDone)setTimeout(function(){tourShow(0)},700);
+
 $('#theme-btn').addEventListener('click',function(){var n=isDark()?'light':'dark';document.documentElement.setAttribute('data-theme',n);S.theme=n;save();paintTheme()});
 paintTheme();
 $('#refresh').addEventListener('click',function(){
