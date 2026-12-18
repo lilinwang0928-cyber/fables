@@ -846,7 +846,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
         <button class="btn sm" type="button" id="zh-stop">■ 停止</button>
       </div>
       <div id="zh-rows"></div>
-      <p class="zfoot">點任何一列：先聽英文（真人），再念中文。「只看中文」可以自己試著說出英文，再點一下核對。中文朗讀用你裝置內建的臺灣中文語音（例如 iPhone、Mac 的「美佳」）；連播時會切回中英對照，一句一句亮起來。</p>
+      <p class="zfoot">中英對照：點一列先唸中文、再唸英文。只看中文：點一列只唸英文，先自己說說看再核對。只看英文：點一列只唸中文。連播：整篇一行一行唸，每行先英文再中文，中英文同時顯示。中文用你裝置內建的臺灣中文語音（例如 iPhone、Mac 的「美佳」）。</p>
     </div>
     <div class="card mt">
       <h3 id="shop-title"></h3>
@@ -2196,15 +2196,19 @@ function zhSpeak(t,done){
     var v=zhVoice();if(v)u.voice=v;
     u.onend=end;u.onerror=end;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){end()}
 }
-function zhRowPlay(i,done){
+function zhMode(){var c=$('#zh-card');return c.classList.contains('mode-c')?'c':c.classList.contains('mode-e')?'e':'b'}
+/* order：'ze' 中→英（中英對照點一列）、'e' 只唸英文（只看中文）、'z' 只唸中文（只看英文）、'ez' 英→中（連播） */
+function zhRowPlay(i,done,order){
   var rows=document.querySelectorAll('#zh-rows .zr'),r=rows[i];if(!r){if(done)done();return}
+  order=order||({b:'ze',c:'e',e:'z'})[zhMode()];
   var tok=++ZHTOK;rows.forEach(function(x){x.classList.remove('on')});r.classList.add('on');
   try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
-  stopSay();pauseAllAudio();
-  sayLine(1,i,ZH1[i][1],function(){
-    if(tok!==ZHTOK)return;
-    zhSpeak(ZH1[i][0],function(){if(tok!==ZHTOK)return;r.classList.remove('on');if(done)done()});
-  });
+  stopSay();pauseAllAudio();try{speechSynthesis.cancel()}catch(e){}
+  function fin(){if(tok!==ZHTOK)return;r.classList.remove('on');if(done)done()}
+  function en(nx){sayLine(1,i,ZH1[i][1],function(){if(tok!==ZHTOK)return;nx()})}
+  function zh(nx){zhSpeak(ZH1[i][0],function(){if(tok!==ZHTOK)return;nx()})}
+  var steps=order.split('').map(function(c){return c==='z'?zh:en});
+  (function run(k){if(k>=steps.length){fin();return}steps[k](function(){setTimeout(function(){run(k+1)},k+1<steps.length?150:0)})})(0);
 }
 function zhStop(){ZHTOK++;stopSay();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('#zh-rows .zr').forEach(function(x){x.classList.remove('on')})}
 function zhRender(){
@@ -2227,7 +2231,7 @@ function zhRender(){
   $('#zh-play').addEventListener('click',function(){
     zhUnlock();
     var bb=c.querySelector('[data-m="b"]');if(bb)bb.click();
-    var i=0;(function next(){if(i>=ZH1.length)return;var k=i++;zhRowPlay(k,function(){setTimeout(next,250)})})();
+    var i=0;(function next(){if(i>=ZH1.length)return;var k=i++;zhRowPlay(k,function(){setTimeout(next,350)},'ez')})();
   });
 })();
 var _rf2=renderFull;renderFull=function(){_rf2();zhRender()};
