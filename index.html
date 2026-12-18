@@ -1512,6 +1512,14 @@ function sayLine(n,li,text,done){
   else if(LR[n]&&LR[n][1][li]){var q=LR[n][1][li];playRange(n,0,1e9,done,lrUrl(n,li),function(){say(text,done)})}
   else say(text,done)
 }
+var LIDX=null;
+function normT(t){return String(t).toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()}
+function findLine(text){
+  if(!LIDX){LIDX={};for(var n=1;n<=14;n++)lines(n).forEach(function(t,li){var k=normT(t);if(!LIDX[k]&&hasLine(n,li))LIDX[k]=[n,li]})}
+  return LIDX[normT(text)]||null;
+}
+function sayReal(text,done){var f=findLine(text);if(f)sayLine(f[0],f[1],text,done);else say(text,done)}
+function realLbl(text){return findLine(text)?'▶ 聽（真人）':'▶ 聽（電腦語音）'}
 function renderFull(){
   $('#full-title').textContent='第 '+ZH[cur]+' 首 · '+PAIRS[cur-1].t;
   var box=$('#full-text');box.replaceChildren();var ls=lines(cur);
@@ -1695,16 +1703,17 @@ function cbRender(){
     list.forEach(function(w){box.append(h('button',{class:'opt2',type:'button','aria-pressed':CB[key]===w?'true':'false',text:w,onclick:function(){CB[key]=w;cbRender()}}))});
   }
   mk($('#cb-subj'),CB_S,'s');mk($('#cb-adj'),CB_A,'a');
-  var o=$('#cb-out');o.replaceChildren('The ',h('mark',{text:CB.s}),' was ',h('mark',{text:CB.a}),'.');
+  var o=$('#cb-out');o.replaceChildren('The ',h('mark',{text:CB.s}),' was ',h('mark',{text:CB.a}),'.');$('#cb-say').textContent=findLine(cbSentence())?'▶ 唸出來（真人）':'▶ 唸出來（電腦語音）';
   var sv=$('#cb-saved');sv.replaceChildren();
   S.chunks.forEach(function(c,i){
-    sv.append(h('div',null,h('span',{text:c.t}),h('span',null,h('button',{class:'btn sm ghost',text:'▶',onclick:function(){say(c.t)},'aria-label':'唸出來'}),' ',h('button',{class:'btn sm ghost',text:'✕','aria-label':'刪除',onclick:function(){S.chunks.splice(i,1);save();cbRender()}}))));
+    sv.append(h('div',null,h('span',{text:c.t}),h('span',null,h('button',{class:'btn sm ghost',text:'▶',onclick:function(){sayReal(c.t)},'aria-label':'唸出來'}),' ',h('button',{class:'btn sm ghost',text:'✕','aria-label':'刪除',onclick:function(){S.chunks.splice(i,1);save();cbRender()}}))));
   });
 }
 function frRender(){
   var a=($('#fr-a').value||'').trim()||'＿＿＿',b=($('#fr-b').value||'').trim()||'＿＿＿';
   var o=$('#fr-out');o.replaceChildren('The ',h('mark',{text:a}),' was ',h('mark',{text:b}),'.');
-  return 'The '+a+' was '+b+'.';
+  var t='The '+a+' was '+b+'.';$('#fr-say').textContent=findLine(t)?'▶ 唸出來（真人）':'▶ 唸出來（電腦語音）';
+  return t;
 }
 var RB={line:'',words:[],pool:[],pick:[]};
 function rbNew(){
@@ -1715,7 +1724,7 @@ function rbNew(){
   RB.pool=shuffle(RB.words.map(function(_,i){return i}));RB.pick=[];
   $('#rb-msg').hidden=true;rbRender();
 }
-function rbRender(){
+function rbRender(){try{$('#rb-say').textContent=findLine(RB.line)?'▶ 先聽一聽（真人）':'▶ 先聽一聽（電腦語音）'}catch(e){}
   var pool=$('#rb-pool');pool.replaceChildren();
   RB.pool.forEach(function(i){
     if(RB.pick.indexOf(i)>=0)return;
@@ -1725,10 +1734,10 @@ function rbRender(){
 }
 renders.chunk=function(){
   var box=$('#chunk-cards');box.replaceChildren();
-  CHUNKS.forEach(function(c){box.append(h('div',{class:'sc'},h('h3',{text:c[0]}),h('p',{text:c[1]}),h('div',{class:'wd'},h('button',{class:'btn sm',text:'▶ 聽（電腦語音）',onclick:function(){say(c[0])}}))))});
+  CHUNKS.forEach(function(c){box.append(h('div',{class:'sc'},h('h3',{text:c[0]}),h('p',{text:c[1]}),h('div',{class:'wd'},h('button',{class:'btn sm',text:realLbl(c[0]),onclick:function(){sayReal(c[0])}}))))});
   cbRender();frRender();if(!RB.line)rbNew();else rbRender();
 };
-$('#cb-say').addEventListener('click',function(){say(cbSentence())});
+$('#cb-say').addEventListener('click',function(){sayReal(cbSentence())});
 $('#cb-rand').addEventListener('click',function(){CB.s=CB_S[Math.floor(Math.random()*CB_S.length)];CB.a=CB_A[Math.floor(Math.random()*CB_A.length)];cbRender()});
 $('#cb-save').addEventListener('click',function(){
   var t=cbSentence();
@@ -1736,8 +1745,8 @@ $('#cb-save').addEventListener('click',function(){
   S.chunks.unshift({t:t,d:today()});S.chunks=S.chunks.slice(0,30);save();cbRender();toast('已存起來');
 });
 $('#fr-a').addEventListener('input',frRender);$('#fr-b').addEventListener('input',frRender);
-$('#fr-say').addEventListener('click',function(){say(frRender())});
-$('#rb-say').addEventListener('click',function(){say(RB.line)});
+$('#fr-say').addEventListener('click',function(){sayReal(frRender())});
+$('#rb-say').addEventListener('click',function(){sayReal(RB.line)});
 $('#rb-new').addEventListener('click',rbNew);
 $('#rb-undo').addEventListener('click',function(){RB.pick.pop();$('#rb-msg').hidden=true;rbRender()});
 $('#rb-check').addEventListener('click',function(){
