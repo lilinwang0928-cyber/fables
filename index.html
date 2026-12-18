@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>言所遇言互動學習單</title><meta name="claude:search" content="互動學習單：14 首英文短詩，每個音節附注音積木與語調記號，可朗讀、慢速與連音探索、錄音對照，並有咬字練功房與小測驗。像是英語發音教材或繪本朗讀練習頁。">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>言所遇言互動學習單</title><meta name="claude:search" content="互動學習單：十四則英文短詩「遇言」，每個音節附注音積木與語調記號。包含六階段學習法、16 週學習地圖、100 次跟讀紀錄、咬字練功房、語塊實驗室、遇言大發現、創作坊與成果檢核；可朗讀與錄音對照。像是英語發音與跟讀的課程網頁。">
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -237,6 +237,127 @@ h2{letter-spacing:.01em}
 .theme-ico{font-size:15px;line-height:1}
 @media (max-width:560px){.tools{margin-left:0;width:100%}.sheet{border-radius:14px}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ===== v2 redesign: paper + teal ===== */
+:root{
+  --bg:#f2eee5; --card:#fffdf9; --ink:#1d2530; --muted:#586272; --line:#e2dccd;
+  --rose:#e6a08f; --rose-soft:#fbece7; --sky:#86bcc8; --sky-soft:#e3f1f4;
+  --gold:#c68a1f; --gold-ink:#74500f; --gold-soft:#faefd4;
+  --leaf:#1d8761; --leaf-soft:#e0f2ea; --crimson:#b5412c; --crimson-soft:#fbe8e3;
+  --btn:#1f5c63; --btn-ink:#ffffff; --hero-a:#1f5c63; --hero-b:#2e7d7a; --hero-ink:#ffffff;
+  --shadow:0 1px 2px rgba(40,34,20,.06),0 6px 18px rgba(40,34,20,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151b; --card:#1a2028; --ink:#e8ecf1; --muted:#a8b1be; --line:#2b3440;
+    --rose:#d68a77; --rose-soft:#2f2220; --sky:#4f9fae; --sky-soft:#16272c;
+    --gold:#e6b85c; --gold-ink:#efc866; --gold-soft:#292414;
+    --leaf:#5fd0a3; --leaf-soft:#15281f; --crimson:#f08b73; --crimson-soft:#33201c;
+    --btn:#7ed3d9; --btn-ink:#0e1418; --hero-a:#16383d; --hero-b:#1d4a4a; --hero-ink:#eaf6f6;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151b; --card:#1a2028; --ink:#e8ecf1; --muted:#a8b1be; --line:#2b3440;
+  --rose:#d68a77; --rose-soft:#2f2220; --sky:#4f9fae; --sky-soft:#16272c;
+  --gold:#e6b85c; --gold-ink:#efc866; --gold-soft:#292414;
+  --leaf:#5fd0a3; --leaf-soft:#15281f; --crimson:#f08b73; --crimson-soft:#33201c;
+  --btn:#7ed3d9; --btn-ink:#0e1418; --hero-a:#16383d; --hero-b:#1d4a4a; --hero-ink:#eaf6f6;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3); color-scheme:dark;
+}
+body{background:var(--bg)}
+.page{padding-top:14px}
+.sheet{max-width:1080px;background:transparent;border:0;box-shadow:none;border-radius:0;padding:0}
+main{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,3.5vw,34px);margin-top:12px}
+.mast{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--hero-ink);border-radius:22px;padding:clamp(20px,4vw,34px);margin:0;gap:clamp(14px,3vw,26px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.mast::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.mast .glyph{color:#f4c95d;text-shadow:none;font-size:clamp(64px,11vw,104px)}
+.mast .eyebrow{color:rgba(255,255,255,.75)}
+.mast h1{color:var(--hero-ink);font-size:clamp(28px,5.4vw,42px);letter-spacing:.02em}
+.mast .sub{color:rgba(255,255,255,.88);font-size:clamp(15px,2.4vw,18px);margin-top:4px}
+.mast .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mast .stats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:13px}
+.mast .btn.ghost{background:rgba(255,255,255,.12);color:var(--hero-ink);border-color:rgba(255,255,255,.35)}
+.mast .btn.ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+.tabs{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;margin:12px 0 0;padding:6px;gap:4px;align-items:center;box-shadow:var(--shadow)}
+.tabs .tg{flex:none;font-size:11px;letter-spacing:.12em;color:var(--muted);padding:0 4px 0 10px;border-left:1px solid var(--line);margin-left:4px}
+.tabs .tg:first-child{border-left:0;margin-left:0;padding-left:6px}
+.tab{border-radius:10px;padding:8px 12px;margin:0;border-bottom:0;font-size:14px}
+.tab[aria-current="page"]{background:var(--btn);color:var(--btn-ink)}
+.tab:hover{background:var(--sky-soft);color:var(--ink)}
+.tab[aria-current="page"]:hover{background:var(--btn);color:var(--btn-ink)}
+h2{font-size:clamp(21px,3.4vw,27px)}
+.stage>h2{padding-bottom:8px;border-bottom:3px solid var(--gold-soft);display:block}
+.lead{max-width:70ch}
+.card{border-radius:16px}
+.btn.on,.btn.ghost.on,.vbar [aria-pressed="true"],.pn[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.pn[aria-pressed="true"]{background:var(--sky-soft);color:var(--ink);border-color:var(--btn)}
+.m.n4{border-color:var(--crimson);color:var(--crimson);background:var(--crimson-soft)}
+.foot{text-align:center;margin-top:18px;border-top:0}
+/* home */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;counter-reset:f}
+@media (max-width:640px){.flow{grid-template-columns:repeat(2,1fr)}}
+.flow button{counter-increment:f;appearance:none;font:inherit;text-align:left;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 14px 14px 14px;position:relative;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.flow button:hover{transform:translateY(-2px);border-color:var(--btn)}
+.flow button::before{content:counter(f);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-weight:800;font-size:14px;margin-bottom:6px}
+.flow b{display:block;font-size:16px}
+.flow small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.flow em{font-style:normal;display:block;font-size:12px;color:var(--gold-ink);margin-top:6px;font-weight:700}
+.quote{margin:18px 0 0;padding:16px 20px;border-radius:16px;background:var(--gold-soft);border-left:5px solid var(--gold);font-size:clamp(16px,2.6vw,19px);line-height:1.8}
+.quote small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.qpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qpills button{appearance:none;font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:6px 12px;display:inline-flex;gap:6px;align-items:center}
+.qpills button:hover{border-color:var(--btn);background:var(--sky-soft)}
+.creed{margin-top:22px;padding:20px 22px;border-radius:18px;background:linear-gradient(135deg,var(--sky-soft),var(--rose-soft));line-height:2;font-size:15.5px}
+.creed b{display:block}
+.creed p{margin-top:12px;color:var(--muted)}
+/* map */
+.tblwrap table.tpl td,.tblwrap table.tpl th{white-space:normal}
+.lsrow{display:grid;grid-template-columns:minmax(120px,1.2fr) auto minmax(100px,2fr);gap:10px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lsrow:last-child{border-bottom:0}
+.lsrow .nm{font-weight:700}
+.lsrow .ct{display:inline-flex;align-items:center;gap:6px}
+.lsrow .ct b{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));border-radius:99px}
+.lsrow .ph{font-size:12.5px;color:var(--muted);margin-top:4px;grid-column:1/-1}
+@media (max-width:640px){.lsrow{grid-template-columns:1fr auto}.lsrow .bwrap{grid-column:1/-1}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+/* chunk lab */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.opt2{appearance:none;font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
+.opt2[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.big-s{font-family:var(--font-en);font-size:clamp(22px,4.4vw,32px);line-height:1.3;margin:12px 0;padding:16px 18px;border-radius:14px;background:var(--sky-soft);text-wrap:balance}
+.big-s mark{background:var(--gold-soft);color:inherit;border-radius:6px;padding:0 4px}
+.fx{color:var(--muted)}
+.en-line b{color:var(--crimson)}
+.ck-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.saved{display:grid;gap:6px;margin-top:10px}
+.saved div{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-family:var(--font-en)}
+/* find */
+.cmp td.enline{font-family:var(--font-en);font-size:17px}
+.cmp td.enline b{color:var(--crimson);background:var(--crimson-soft);border-radius:5px;padding:0 4px}
+.cmp td.emo{font-size:22px;width:2em}
+/* create */
+.cl{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;margin-top:8px}
+.cl .no{color:var(--muted);font-size:12px;text-align:right}
+.cl input{font-family:var(--font-en);font-size:17px}
+.sec{border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;margin-top:14px;background:var(--card)}
+.sec>.hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding-top:8px}
+.sec>.hd b{font-size:16px}.sec>.hd span{color:var(--muted);font-size:13px}
+.poemout{white-space:pre-line;font-family:var(--font-en);font-size:17px;line-height:1.8;background:var(--gold-soft);border-radius:14px;padding:16px 20px}
+.steps6{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;font-size:13px}
+.steps6 span{background:var(--sky-soft);border-radius:999px;padding:3px 12px}
+.steps6 i{color:var(--muted);font-style:normal}
+/* assess */
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.stg button{appearance:none;font:inherit;cursor:pointer;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px}
+.stg button b{display:block;font-size:20px;line-height:1.2}
+.stg button small{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.stg button[aria-pressed="true"]{border-color:var(--btn);background:var(--sky-soft);box-shadow:0 0 0 2px var(--btn)}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}
+.sumgrid button{appearance:none;font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px;text-align:center}
+.sumgrid button:hover{border-color:var(--btn)}
+.sumgrid small{display:block;color:var(--muted);font-size:11.5px}
 </style>
 </head><body>
 
@@ -246,8 +367,9 @@ h2{letter-spacing:.01em}
     <div class="glyph" aria-hidden="true">遇</div>
     <div>
       <p class="eyebrow">Inside Fables · 十四則遇言發音團練</p>
-      <h1>《言所遇言》互動學習單</h1>
-      <p class="sub">遇言比童謠簡單很多。結構、咬字、語調，三件事一起練。</p>
+      <h1>言所遇言</h1>
+      <p class="sub">從聲音到語感，從模仿到創作</p>
+      <div class="stats"><span>14 篇遇言</span><span>196 行詩</span><span>16 週學習旅程</span></div>
     </div>
     <div class="tools">
       <button class="btn sm ghost" id="theme-btn" aria-label="切換深色或淺色版面"><span class="theme-ico" aria-hidden="true">🌙</span> <span id="theme-txt">深色版面</span></button>
@@ -255,26 +377,44 @@ h2{letter-spacing:.01em}
     </div>
   </header>
 
-  <nav class="tabs" id="tabs" aria-label="關卡">
+  <nav class="tabs" id="tabs" aria-label="學習區">
+    <span class="tg">認識</span>
     <button class="tab" data-target="home">首頁</button>
-    <button class="tab" data-target="struct">① 結構 4442</button>
-    <button class="tab" data-target="pairs">② 十四對</button>
-    <button class="tab" data-target="tone">③ 語調哼唱</button>
-    <button class="tab" data-target="sound">④ 咬字練功房</button>
-    <button class="tab" data-target="shop">⑤ 寓言工作坊</button>
-    <button class="tab" data-target="stamps">⑥ 印章簿</button>
+    <button class="tab" data-target="map">學習地圖</button>
+    <button class="tab" data-target="struct">結構 4442</button>
+    <button class="tab" data-target="pairs">十四對</button>
+    <span class="tg">練習</span>
+    <button class="tab" data-target="shop">遇言工作坊</button>
+    <button class="tab" data-target="tone">語調哼唱</button>
+    <button class="tab" data-target="sound">咬字練功房</button>
+    <span class="tg">延伸</span>
+    <button class="tab" data-target="chunk">語塊實驗室</button>
+    <button class="tab" data-target="find">遇言大發現</button>
+    <button class="tab" data-target="create">創作坊</button>
+    <span class="tg">成果</span>
+    <button class="tab" data-target="stamps">成果檢核</button>
   </nav>
 
   <main>
   <!-- HOME -->
   <section class="stage" id="s-home">
-    <h2>遇言的三件事</h2>
-    <p class="lead">十四首遇言共用同一個架子，每一首只換幾個字。架子固定，你的注意力才有空去聽聲音。</p>
-    <div class="grid3">
-      <div class="card tint-gold"><div class="kicker">1</div><h3>結構</h3><p>十四行，分成 4＋4＋4＋2。從第一首到最後一首，架構都沒有變過。</p></div>
-      <div class="card tint-sky"><div class="kicker">2</div><h3>咬字</h3><p>架構固定，每首換字。學完 14 首，用聲音把文法放進身體。</p></div>
-      <div class="card tint-rose"><div class="kicker">3</div><h3>語調</h3><p>語調也站在固定的架子上，偶爾破格。固定是安全感，破格是驚喜。</p></div>
+    <h2>固定的架構，是安全感</h2>
+    <p class="lead">十四篇遇言共用同一個架子：每篇 14 行，分成 4＋4＋4＋2。架子固定，注意力才有空去聽聲音；偶爾破格，就是驚喜。</p>
+
+    <h3 class="mt2">六階段學習法</h3>
+    <p class="lead">一篇遇言，從「聽」走到「創作」。點任何一步，直接到對應的練習區。</p>
+    <div class="flow">
+      <button data-target="shop"><b>聽見聲音</b><small>Listen・先聽不看</small><em>遇言工作坊</em></button>
+      <button data-target="sound"><b>找到聲音</b><small>Tune・拆解與調音</small><em>咬字練功房</em></button>
+      <button data-target="tone"><b>掌握語調</b><small>Hum・先哼再唸</small><em>語調哼唱</em></button>
+      <button data-target="map"><b>跟讀模仿</b><small>Shadow・結合 100LS</small><em>學習地圖・次數紀錄</em></button>
+      <button data-target="chunk"><b>內化語塊</b><small>Recall・換句話說</small><em>語塊實驗室</em></button>
+      <button data-target="create"><b>自主創作</b><small>Create・寫出自己的遇言</small><em>創作坊</em></button>
     </div>
+    <p class="quote">固定的架構是安全感。破格是驚喜。<small>先建立邊界，再開放生成。</small></p>
+
+    <h3 class="mt2">直接選一首開始</h3>
+    <div class="qpills" id="home-pills"></div>
 
     <h3 class="mt2">語調記號怎麼看</h3>
     <div class="legend">
@@ -282,20 +422,84 @@ h2{letter-spacing:.01em}
       <div class="it"><span class="m n1 static">1</span><p><b>一聲</b><br>清楚唸出，是句子的骨架。</p></div>
       <div class="it"><span class="m n4 static">4</span><p><b>四聲</b><br>紅色記號，句子裡最明顯的落點。</p></div>
     </div>
-    <p class="note">記號標在音節上，不是標在單字上。例如 3 個音節的字會有 3 個記號。</p>
+    <p class="note">記號標在音節上，不是標在單字上。例如 3 個音節的字會有 3 個記號。每個音節下面的積木是 SoR專利注音積木，拆法以蕭博士「英文口說一點通」為準。</p>
 
-    <h3 class="mt2">闖關進度</h3>
+    <h3 class="mt2">我的進度</h3>
     <ul class="prog" id="prog"></ul>
     <div class="row mt">
-      <button class="btn" data-target="struct">從 ① 開始</button>
-      <button class="btn ghost" data-target="shop">直接去工作坊</button>
+      <button class="btn" data-target="shop">開始第一首</button>
+      <button class="btn ghost" data-target="map">看 16 週學習地圖</button>
     </div>
-    <p class="note">⑤ 工作坊已內建 14 首詩的全文，每個音節都配上 SoR專利注音積木與語調記號，可以直接開始。</p>
+
+    <div class="creed">
+      <b>從聲音中遇見單字，</b><b>從單字中遇見語塊，</b><b>從語塊中遇見句型，</b><b>從句型中遇見故事，</b><b>從故事中遇見世界，</b><b>從創作中遇見自己。</b>
+      <p>一篇遇言，十四行詩。一次相遇，一點累積。從聽得見，到聽得懂；從唸得出，到說得好；從模仿別人的故事，到創作自己的故事。</p>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="stage" id="s-map" hidden>
+    <h2>16 週學習地圖</h2>
+    <p class="lead">一週一篇，14 週走完 14 篇，再加兩週：第 15 週跨篇比較，第 16 週寫出自己的遇言。每次集中修整一到兩個聲音就好。</p>
+    <div class="tblwrap mt"><table class="tpl">
+      <thead><tr><th>週次</th><th>遇言主角</th><th>聲音練習重點</th><th>語言學習重點</th><th></th></tr></thead>
+      <tbody id="wk-body"></tbody>
+      <tbody>
+        <tr><td>15</td><td>🔍 遇言大發現</td><td>跨篇比較、語塊歸納</td><td>隨機抽讀</td><td><button class="btn sm ghost" data-target="find">去看看</button></td></tr>
+        <tr><td>16</td><td>✍️ 我的遇言</td><td>自創十四行詩</td><td>朗誦及成果發表</td><td><button class="btn sm ghost" data-target="create">去創作</button></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="card mt2">
+      <h3>100LS 跟讀次數紀錄</h3>
+      <p>每跟讀一次就按一次 ＋。次數會告訴你現在該做哪一種練習：1–10 聆聽，11–30 模仿，31–50 節奏語調，51–70 同步跟讀，71–90 遮字背誦，91–100 加入情感與錄音。</p>
+      <div id="ls-box"></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h3>每天 15 分鐘，怎麼練？</h3>
+        <div class="tblwrap"><table class="tpl">
+          <tr><td>2 分鐘</td><td>👂 聽一聽</td><td>閉眼聆聽完整篇章</td></tr>
+          <tr><td>3 分鐘</td><td>👄 調一調</td><td>挑選困難聲音，分解練習</td></tr>
+          <tr><td>2 分鐘</td><td>🎵 哼一哼</td><td>語調與手勢練習</td></tr>
+          <tr><td>3 分鐘</td><td>🗣️ 唸一唸</td><td>逐句跟讀、整段跟讀</td></tr>
+          <tr><td>3 分鐘</td><td>🧠 想一想</td><td>遮字背誦、語塊替換</td></tr>
+          <tr><td>2 分鐘</td><td>🎙️ 錄一錄</td><td>回聽錄音、自我修整</td></tr>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3>每週七天練習任務</h3>
+        <div class="tblwrap"><table class="tpl">
+          <tr><td>Day 1</td><td>相遇日</td><td>認識故事、建立聲音印象</td></tr>
+          <tr><td>Day 2</td><td>調音日</td><td>練習第 1–4 行</td></tr>
+          <tr><td>Day 3</td><td>咬字日</td><td>練習第 5–8 行</td></tr>
+          <tr><td>Day 4</td><td>語流日</td><td>練習第 9–12 行</td></tr>
+          <tr><td>Day 5</td><td>語調日</td><td>練習第 13–14 行及全篇</td></tr>
+          <tr><td>Day 6</td><td>挑戰日</td><td>脫稿朗誦、語句替換</td></tr>
+          <tr><td>Day 7</td><td>分享日</td><td>錄音分享、仿寫創作</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h3>「找到聲音」可以練什麼？</h3>
+      <div class="tblwrap"><table class="tpl">
+        <tr><td>母音辨識</td><td>mouse、cheese、hungry</td></tr>
+        <tr><td>頭子音</td><td>mouse、cheese、there</td></tr>
+        <tr><td>尾子音</td><td>mouse、cheese、ate</td></tr>
+        <tr><td>聲音組合</td><td>lamb、lamp</td></tr>
+        <tr><td>複合子音</td><td>broom、cloud、dragon</td></tr>
+        <tr><td>吐舌音</td><td>the、they、other、nothing</td></tr>
+        <tr><td>連音</td><td>and a、each other</td></tr>
+      </table></div>
+      <p class="note">可以依個人需求，回到 44 音、88 音、140 音、280 音及 8800 練習。注音積木適合協助找到發音位置，後續仍應透過實際示範音、辨音及錄音比對，逐漸撤除注音的輔助。</p>
+    </div>
   </section>
 
   <!-- STRUCTURE -->
   <section class="stage" id="s-struct" hidden>
-    <h2>① 結構 4442</h2>
+    <h2>結構 4442</h2>
     <p class="lead">每一首都是四段：登場 4 行、狀況 4 行、相遇 4 行、結局 2 行。先點一張句意卡，再點它該去的段落。</p>
     <div class="pool" id="g-pool" aria-label="待分類的句意卡"></div>
     <div class="buckets" id="g-buckets"></div>
@@ -314,7 +518,7 @@ h2{letter-spacing:.01em}
 
   <!-- PAIRS -->
   <section class="stage" id="s-pairs" hidden>
-    <h2>② 十四對動物與東西</h2>
+    <h2>十四對動物與東西</h2>
     <p class="lead">每首遇言都是一隻動物遇見一個東西。點卡片聽它們的英文，再玩下面的配對。</p>
     <div class="pairs" id="pairs"></div>
 
@@ -331,12 +535,12 @@ h2{letter-spacing:.01em}
       <div><b>20</b><span>個動詞</span></div><div><b>3</b><span>種動詞時態</span></div>
       <div><b>4</b><span>種介系詞</span></div>
     </div>
-    <p class="note">到 ⑤ 工作坊勾選「否定字」，可以把它標出來，自己數數看。</p>
+    <p class="note">到「遇言工作坊」勾選「否定字」，可以把它標出來，自己數數看。</p>
   </section>
 
   <!-- TONE -->
   <section class="stage" id="s-tone" hidden>
-    <h2>③ 語調哼唱</h2>
+    <h2>語調哼唱</h2>
     <p class="lead">團練的順序是：先練音，再哼語調，再唸整句。這一關讓你自己標記號、聽哼唱、再唸。</p>
     <ol class="steps">
       <li><div><b>先練音</b><span>用 140 音定位，再用 8800 練習每個音節。</span></div></li>
@@ -367,7 +571,7 @@ h2{letter-spacing:.01em}
 
   <!-- SOUND -->
   <section class="stage" id="s-sound" hidden>
-    <h2>④ 咬字練功房</h2>
+    <h2>咬字練功房</h2>
     <p class="lead">十七個遇言裡最容易唸歪的地方。點單字聽示範，翻完卡片再做小測驗。</p>
     <div class="card vbar" id="vbar">
       <h3>聲音控制列</h3>
@@ -401,7 +605,7 @@ h2{letter-spacing:.01em}
   <!-- WORKSHOP -->
   <style>.fulltext{display:grid;gap:10px;margin-top:6px}.fulltext .fs{padding:8px 12px;border-left:3px solid var(--crimson);background:var(--crimson-soft);border-radius:6px}.fulltext .fl{font-size:19px;line-height:1.7;font-family:var(--font-en)}</style>
   <section class="stage" id="s-shop" hidden>
-    <h2>⑤ 寓言工作坊</h2>
+    <h2>遇言工作坊</h2>
     <p class="lead">選一首，每個音節上面是語調記號，下面是 SoR專利注音積木。先自己標語調，再「對答案」；聽、哼、唸、錄四件事都做過就蓋一個章。</p>
     <div class="pillbar" id="pills" role="group" aria-label="選擇第幾首"></div>
     <div class="card mt" id="full-card">
@@ -453,10 +657,134 @@ h2{letter-spacing:.01em}
     </div>
   </section>
 
+  <!-- CHUNK LAB -->
+  <section class="stage" id="s-chunk" hidden>
+    <h2>語塊實驗室</h2>
+    <p class="lead">從固定句型走進自己的生活：先認識反覆出現的語塊，再抽掉單字，自己換上新的。</p>
+
+    <h3 class="mt2">反覆出現的語塊</h3>
+    <div class="cards" id="chunk-cards"></div>
+
+    <div class="card mt2">
+      <h3>句型替換機：The ＿＿＿ was ＿＿＿.</h3>
+      <p>選一個主角、再選一個狀態，組出新的一句。</p>
+      <p class="note" style="margin-top:10px">主角</p>
+      <div class="chips" id="cb-subj"></div>
+      <p class="note">狀態</p>
+      <div class="chips" id="cb-adj"></div>
+      <div class="big-s" id="cb-out" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="cb-say">▶ 唸出來</button><button class="btn ghost" id="cb-rand">🎲 隨機一句</button><button class="btn ghost" id="cb-save">＋ 存起來</button></div>
+      <div class="saved" id="cb-saved"></div>
+    </div>
+
+    <div class="card mt">
+      <h3>從熟悉的故事，走進自己的生活</h3>
+      <p>把句型抽離成 The ＿＿＿ was ＿＿＿.，自己填填看（用英文）。</p>
+      <div class="two" style="margin-top:8px">
+        <div><label for="fr-a" style="font-size:13px;color:var(--muted)">主角（例：boy、girl、puppy）</label><input type="text" id="fr-a" maxlength="24" value="boy" autocomplete="off"></div>
+        <div><label for="fr-b" style="font-size:13px;color:var(--muted)">狀態（例：tired、happy、scared）</label><input type="text" id="fr-b" maxlength="24" value="tired" autocomplete="off"></div>
+      </div>
+      <div class="big-s" id="fr-out" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="fr-say">▶ 唸出來</button></div>
+    </div>
+
+    <div class="card mt">
+      <h3>語塊重組</h3>
+      <p>先聽一聽，再把打亂的字按順序點回來。</p>
+      <div class="row mt"><button class="btn sm" id="rb-say">▶ 先聽一聽</button><button class="btn sm ghost" id="rb-new">換一句</button><span class="pill" id="rb-msg" role="status" hidden></span></div>
+      <div class="chips" id="rb-pool" style="margin-top:12px"></div>
+      <div class="big-s" id="rb-built" style="min-height:3.2em"></div>
+      <div class="row"><button class="btn" id="rb-check">檢查</button><button class="btn ghost" id="rb-undo">退回一個</button></div>
+    </div>
+    <p class="note">按鈕標「電腦語音」的是電腦合成的聲音，僅供參考；整首與第 4 首逐行是蕭博士真人音檔。</p>
+  </section>
+
+  <!-- FIND -->
+  <section class="stage" id="s-find" hidden>
+    <h2>遇言大發現</h2>
+    <p class="lead">把 14 篇放在一起橫向看。選一行，看 14 篇的同一行：哪些字永遠不變？哪些字每篇不同？</p>
+    <div class="pillbar" id="fd-pills" role="group" aria-label="選擇第幾行"></div>
+    <div class="row mt"><label class="ck"><input type="checkbox" id="fd-mask"> 只看會變的字（把固定的字遮起來）</label></div>
+    <div class="tblwrap mt"><table class="tpl cmp"><thead><tr><th></th><th>遇言</th><th>第 <span id="fd-ln"></span> 行</th><th></th></tr></thead><tbody id="fd-body"></tbody></table></div>
+    <p class="note">紅底的字是這一行裡比較少見、會跟著故事改變的字。</p>
+
+    <h3 class="mt2">第 12 行的動詞，可以延伸什麼？</h3>
+    <p class="lead">光是第 12 行（One ＿＿＿ the other.）就能延伸出：動詞三態、規則與不規則動詞、過去式 -ed 的三種發音、尾子音組合，以及 one、none、the other 的用法。</p>
+    <div class="tblwrap"><table class="tpl">
+      <thead><tr><th>原形</th><th>過去式</th><th>-ing 形式</th><th></th></tr></thead>
+      <tbody id="vb-body"></tbody>
+    </table></div>
+
+    <div class="card mt2">
+      <h3>-ed 的三種發音</h3>
+      <div class="tblwrap"><table class="tpl">
+        <tr><td><b>/t/</b></td><td>helped、touched</td></tr>
+        <tr><td><b>/d/</b></td><td>hugged、played、saved、loved、carried</td></tr>
+        <tr><td><b>/ɪd/</b></td><td>guided、completed</td></tr>
+      </table></div>
+      <p class="note">先聽出規律，再看見規則，最後能夠運用。</p>
+      <h3 class="mt">分類小遊戲</h3>
+      <p>聽一聽、看一看，這個字的 -ed 唸哪一種？</p>
+      <div class="big-s" id="ed-word" style="text-align:center"></div>
+      <div class="row" style="justify-content:center" id="ed-btns"></div>
+      <p class="pill" id="ed-msg" role="status" style="margin-top:12px" hidden></p>
+    </div>
+
+    <div class="card mt">
+      <h3>原作與日常英文</h3>
+      <p>遇言為了節奏、結構與擬人化，有些說法和日常英文不完全一樣。這是詩的特色，不是錯。</p>
+      <div class="tblwrap"><table class="tpl">
+        <thead><tr><th>原作表達</th><th>日常英文延伸</th></tr></thead>
+        <tr><td>A cheese.</td><td>A piece of cheese.</td></tr>
+        <tr><td>A corn.</td><td>An ear of corn.</td></tr>
+        <tr><td>The dog was stray.</td><td>The dog was a stray.</td></tr>
+        <tr><td>None ate the other.</td><td>Neither ate the other.</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- CREATE -->
+  <section class="stage" id="s-create" hidden>
+    <h2>遇言創作坊</h2>
+    <p class="lead">保留十四行的結構，自己選角色、情境與結局。先靠鷹架寫，再一步步把鷹架拿掉。</p>
+    <div class="steps6"><span>建立邊界</span><i>→</i><span>提供鷹架</span><i>→</i><span>開放生成</span><i>→</i><span>撤除鷹架</span><i>→</i><span>獨立表現</span><i>→</i><span>自主建立邊界</span></div>
+
+    <div class="card mt">
+      <h3>鷹架程度</h3>
+      <div class="chips" id="cr-level"></div>
+      <div class="two" style="margin-top:12px">
+        <div><label for="cr-title" style="font-size:13px;color:var(--muted)">英文標題（例：A Bird and a Tree）</label><input type="text" id="cr-title" maxlength="60" autocomplete="off"></div>
+        <div><label for="cr-zh" style="font-size:13px;color:var(--muted)">中文標題（可不填）</label><input type="text" id="cr-zh" maxlength="40" autocomplete="off"></div>
+      </div>
+    </div>
+    <div id="cr-secs"></div>
+
+    <div class="row mt">
+      <span class="pill" id="cr-count" role="status"></span>
+      <button class="btn" id="cr-copy">複製我的遇言</button>
+      <button class="btn ghost" id="cr-ex">載入範例：A Bird and a Tree</button>
+      <button class="btn ghost" id="cr-clear">清空</button>
+    </div>
+    <div class="mt"><div class="poemout" id="cr-out"></div></div>
+    <p class="note">範例（小鳥與大樹）只在你按「載入範例」時才會填進來，會蓋掉目前內容，按兩次確認。</p>
+  </section>
+
   <!-- STAMPS -->
   <section class="stage" id="s-stamps" hidden>
-    <h2>⑥ 印章簿</h2>
+    <h2>成果檢核</h2>
     <p class="lead" id="stamp-lead"></p>
+
+    <div class="card mt">
+      <h3>這一首，我學到哪裡了？</h3>
+      <div class="pillbar" id="as-pills" role="group" aria-label="選擇第幾首"></div>
+      <div class="stg" id="as-stage"></div>
+      <h3 class="mt">每週自我檢核</h3>
+      <div class="chk" id="as-checks"></div>
+    </div>
+    <h3 class="mt2">十四篇總覽</h3>
+    <div class="sumgrid" id="as-sum"></div>
+
+    <h3 class="mt2">印章簿</h3>
     <div class="seals" id="seals"></div>
 
     <div class="card mt2">
@@ -736,15 +1064,21 @@ function wordsEl(line,marks,onChange){
 /* ---------- HOME ---------- */
 renders.home=function(){
   var stamps=Object.keys(S.stamps).length;
+  var ls=0;for(var k in (S.ls||{}))ls+=S.ls[k]||0;
+  var cw=(S.create&&Array.isArray(S.create.l))?S.create.l.filter(function(x){return String(x).trim()}).length:0;
   var items=[
-    ['① 結構 4442 分類',!!S.done.struct],
-    ['② 十四對配對',!!S.done.pairs],
-    ['③ 語調哼唱',!!S.done.tone],
-    ['④ 咬字小測驗（答對 8 題以上）',(S.quizBest||0)>=8],
-    ['⑥ 十四個印章：'+stamps+' / 14',stamps>=14]
+    ['結構 4442 分類',!!S.done.struct],
+    ['十四對配對',!!S.done.pairs],
+    ['語調哼唱',!!S.done.tone],
+    ['咬字小測驗（答對 8 題以上）',(S.quizBest||0)>=8],
+    ['100LS 跟讀：共 '+ls+' 次',ls>=100],
+    ['我的遇言：已寫 '+cw+' / 14 行',cw>=14],
+    ['十四個印章：'+stamps+' / 14',stamps>=14]
   ];
   var ul=$('#prog');ul.replaceChildren();
   items.forEach(function(it){ul.append(h('li',null,h('span',{text:it[0]}),h('span',{class:it[1]?'ok':'no',text:it[1]?'已完成':'進行中'})))});
+  var qp=$('#home-pills');qp.replaceChildren();
+  PAIRS.forEach(function(p){qp.append(h('button',{type:'button','aria-label':'第'+ZH[p.n]+'首 '+p.t,onclick:function(){cur=p.n;show('shop')}},h('span',{text:p.ea}),h('span',{text:String(p.n)}),h('span',{text:p.t,style:'color:var(--muted);font-size:13px'})))});
 };
 
 /* ---------- STRUCTURE ---------- */
@@ -1193,7 +1527,7 @@ renders.stamps=function(){
     box.append(h('button',{class:'seal'+(got?' got':''),'aria-label':'第'+ZH[p.n]+'首'+(got?'已蓋章':'未蓋章'),onclick:function(){cur=p.n;show('shop')}},
       h('div',{class:'ring',text:p.ea}),h('b',{text:'第 '+ZH[p.n]+' 首'}),h('small',{text:got||p.t})));
   });
-  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems};
+  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks};
   $('#exp').value=JSON.stringify(data);
 };
 $('#exp-copy').addEventListener('click',function(){
@@ -1206,8 +1540,9 @@ $('#imp-go').addEventListener('click',function(){
   try{
     var d=JSON.parse($('#imp').value);
     if(!d||typeof d!=='object')throw new Error('x');
-    ['stamps','done','poems'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
+    ['stamps','done','poems','ls','assess','create'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
     if(typeof d.quizBest==='number')S.quizBest=Math.max(S.quizBest||0,d.quizBest);
+    if(Array.isArray(d.chunks))S.chunks=d.chunks.filter(function(c){return c&&typeof c.t==='string'}).slice(0,30);
     save();m.textContent='匯入完成';renders.stamps();
   }catch(e){m.textContent='內容讀不懂，請確認完整貼上'}
 });
@@ -1215,7 +1550,7 @@ var resetArmed=false;
 $('#reset-go').addEventListener('click',function(){
   var m=$('#imp-msg');m.hidden=false;
   if(!resetArmed){resetArmed=true;m.textContent='再按一次「清除全部進度」才會清除';setTimeout(function(){resetArmed=false},4000);return}
-  S.poems={};S.stamps={};S.done={};S.quizBest=0;save();resetArmed=false;m.textContent='已清除';renders.stamps();
+  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];save();resetArmed=false;m.textContent='已清除';renders.stamps();
 });
 
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
@@ -1235,6 +1570,227 @@ $('#voice-stop').addEventListener('click',stopSay);
 $$('#vbar [data-acc]').forEach(function(b){b.addEventListener('click',function(){S.accent=b.dataset.acc;save();fillVoices();if(acc()==='gb'&&!pickVoice())toast('這個裝置找不到英式（en-GB）聲音')})});
 $$('#vbar [data-mode]').forEach(function(b){b.addEventListener('click',function(){S.mode=b.dataset.mode;save();fillVoices()})});
 try{window.speechSynthesis.addEventListener('voiceschanged',function(){loadVoices();fillVoices()})}catch(e){}
+/* ---------- v2: course content ---------- */
+var WEEKS=[[1,'Mouse & Cheese','吐舌音、連音','認識十四行架構'],[2,'Cow & Broom','母音長短、複合子音','肯定與否定'],[3,'Cub & Cub','尾子音、節奏','否定句與情感'],[4,'Hare & Hat','母音辨識與對比','角色順序與反轉'],[5,'Dragon & Cloud','複合子音、多音節','sleepy／sleepless'],[6,'Snake & Flute','子音群、聲音長短','play／play with'],[7,'Pony & Corn','雙母音、捲舌音','energy／destiny'],[8,'Lamb & Lamp','尾音辨識','guide／guided／guiding'],[9,'Monkey & Banana','多音節、輕重音','故事幽默與轉折'],[10,'Chicken & Stick','音節、彈舌音','動詞與句型變化'],[11,'Dog & Leash','複合子音、尾音','hold／held／holding'],[12,'Pig & Truffle','母音、舌位轉換','trying to＋動詞'],[13,'Eagle & Letter','母音起始、連音','a／an／the'],[14,'Bear & Island','綜合語調與語流','情感理解與自主創作']];
+var LSP=[[10,'專注聆聽、熟悉故事'],[30,'逐句模仿、修整咬字'],[50,'掌握節奏與語調'],[70,'同步跟讀、練習自然語流'],[90,'遮住文字、嘗試背誦'],[100,'加入情感、錄音與自我檢核']];
+['ls','assess'].forEach(function(k){if(!S[k]||typeof S[k]!=='object')S[k]={}});
+if(!Array.isArray(S.chunks))S.chunks=[];
+if(!S.create||typeof S.create!=='object')S.create={};
+function lsPhase(c){if(c<=0)return'還沒開始。先聽一遍，熟悉故事。';if(c>=100)return'🎉 100 次完成！';for(var i=0;i<LSP.length;i++)if(c<=LSP[i][0])return'目前：'+LSP[i][1];return''}
+function lsRender(){
+  var box=$('#ls-box');box.replaceChildren();
+  PAIRS.forEach(function(p){
+    var n=p.n,c=S.ls[n]||0;
+    function bump(d){S.ls[n]=Math.max(0,Math.min(100,(S.ls[n]||0)+d));save();lsRender()}
+    box.append(h('div',{class:'lsrow'},
+      h('div',{class:'nm',text:p.ea+' 第 '+ZH[n]+' 首 · '+p.t}),
+      h('div',{class:'ct'},h('button',{class:'btn sm ghost','aria-label':'減一次',text:'－',onclick:function(){bump(-1)}}),h('b',{text:String(c)}),h('button',{class:'btn sm','aria-label':'加一次',text:'＋',onclick:function(){bump(1)}}),h('button',{class:'btn sm ghost',text:'＋10',onclick:function(){bump(10)}})),
+      h('div',{class:'bwrap'},h('div',{class:'bar'},h('i',{style:'width:'+c+'%'}))),
+      h('div',{class:'ph',text:lsPhase(c)})));
+  });
+}
+renders.map=function(){
+  var tb=$('#wk-body');tb.replaceChildren();
+  WEEKS.forEach(function(w){
+    var p=PAIRS[w[0]-1];
+    tb.append(h('tr',null,h('td',{text:(w[0]<10?'0':'')+w[0]}),h('td',{text:p.ea+' '+w[1]}),h('td',{text:w[2]}),h('td',{text:w[3]}),
+      h('td',null,h('button',{class:'btn sm ghost',text:'去練習',onclick:function(){cur=w[0];show('shop')}}))));
+  });
+  lsRender();
+};
+
+/* ---- chunk lab ---- */
+var CHUNKS=[['Nothing to eat.','沒有東西可以吃。'],['No one to help.','沒有人可以幫忙。'],['Nowhere to go.','沒有地方可去。'],['They saw each other.','牠們看見了彼此。'],['One helped the other.','一個幫了另一個。'],['Happily ever after.','從此幸福快樂。'],['The mouse was hungry.','小老鼠餓了。']];
+var CB_S=PAIRS.map(function(p){return p.a}).concat(['boy','girl','puppy']);
+var CB_A=['hungry','sleepless','bored','weak','lost','sleepy','pretty','dirty','stray','careful','grateful','tired','happy','scared'];
+var CB={s:'mouse',a:'hungry'};
+function cbSentence(){return 'The '+CB.s+' was '+CB.a+'.'}
+function cbRender(){
+  function mk(box,list,key){
+    box.replaceChildren();
+    list.forEach(function(w){box.append(h('button',{class:'opt2',type:'button','aria-pressed':CB[key]===w?'true':'false',text:w,onclick:function(){CB[key]=w;cbRender()}}))});
+  }
+  mk($('#cb-subj'),CB_S,'s');mk($('#cb-adj'),CB_A,'a');
+  var o=$('#cb-out');o.replaceChildren('The ',h('mark',{text:CB.s}),' was ',h('mark',{text:CB.a}),'.');
+  var sv=$('#cb-saved');sv.replaceChildren();
+  S.chunks.forEach(function(c,i){
+    sv.append(h('div',null,h('span',{text:c.t}),h('span',null,h('button',{class:'btn sm ghost',text:'▶',onclick:function(){say(c.t)},'aria-label':'唸出來'}),' ',h('button',{class:'btn sm ghost',text:'✕','aria-label':'刪除',onclick:function(){S.chunks.splice(i,1);save();cbRender()}}))));
+  });
+}
+function frRender(){
+  var a=($('#fr-a').value||'').trim()||'＿＿＿',b=($('#fr-b').value||'').trim()||'＿＿＿';
+  var o=$('#fr-out');o.replaceChildren('The ',h('mark',{text:a}),' was ',h('mark',{text:b}),'.');
+  return 'The '+a+' was '+b+'.';
+}
+var RB={line:'',words:[],pool:[],pick:[]};
+function rbNew(){
+  var all=[];
+  for(var n=1;n<=14;n++)lines(n).forEach(function(t){var c=t.replace(/\./g,'').split(' ');if(c.length>=3&&c.length<=6&&all.indexOf(t)<0)all.push(t)});
+  RB.line=all[Math.floor(Math.random()*all.length)];
+  RB.words=RB.line.replace(/\./g,'').split(' ');
+  RB.pool=shuffle(RB.words.map(function(_,i){return i}));RB.pick=[];
+  $('#rb-msg').hidden=true;rbRender();
+}
+function rbRender(){
+  var pool=$('#rb-pool');pool.replaceChildren();
+  RB.pool.forEach(function(i){
+    if(RB.pick.indexOf(i)>=0)return;
+    pool.append(h('button',{class:'opt2',type:'button',text:RB.words[i],onclick:function(){RB.pick.push(i);$('#rb-msg').hidden=true;rbRender()}}));
+  });
+  $('#rb-built').textContent=RB.pick.map(function(i){return RB.words[i]}).join(' ');
+}
+renders.chunk=function(){
+  var box=$('#chunk-cards');box.replaceChildren();
+  CHUNKS.forEach(function(c){box.append(h('div',{class:'sc'},h('h3',{text:c[0]}),h('p',{text:c[1]}),h('div',{class:'wd'},h('button',{class:'btn sm',text:'▶ 聽（電腦語音）',onclick:function(){say(c[0])}}))))});
+  cbRender();frRender();if(!RB.line)rbNew();else rbRender();
+};
+$('#cb-say').addEventListener('click',function(){say(cbSentence())});
+$('#cb-rand').addEventListener('click',function(){CB.s=CB_S[Math.floor(Math.random()*CB_S.length)];CB.a=CB_A[Math.floor(Math.random()*CB_A.length)];cbRender()});
+$('#cb-save').addEventListener('click',function(){
+  var t=cbSentence();
+  if(S.chunks.some(function(c){return c.t===t})){toast('這一句已經存過了');return}
+  S.chunks.unshift({t:t,d:today()});S.chunks=S.chunks.slice(0,30);save();cbRender();toast('已存起來');
+});
+$('#fr-a').addEventListener('input',frRender);$('#fr-b').addEventListener('input',frRender);
+$('#fr-say').addEventListener('click',function(){say(frRender())});
+$('#rb-say').addEventListener('click',function(){say(RB.line)});
+$('#rb-new').addEventListener('click',rbNew);
+$('#rb-undo').addEventListener('click',function(){RB.pick.pop();$('#rb-msg').hidden=true;rbRender()});
+$('#rb-check').addEventListener('click',function(){
+  var m=$('#rb-msg');m.hidden=false;
+  if(RB.pick.length<RB.words.length){m.textContent='還有字沒放完';return}
+  var got=RB.pick.map(function(i){return RB.words[i]}).join(' ');
+  if(got===RB.words.join(' ')){m.textContent='答對了！'+RB.line}else m.textContent='再試一次，順序還不對';
+});
+
+/* ---- find ---- */
+var FD={ln:11,mask:false};
+var VERBS=[['help','helped','helping'],['save','saved','saving'],['guide','guided','guiding'],['hold','held','holding'],['carry','carried','carrying'],['love','loved','loving']];
+var EDW=[['helped','/t/'],['touched','/t/'],['hugged','/d/'],['played','/d/'],['saved','/d/'],['loved','/d/'],['carried','/d/'],['guided','/ɪd/'],['completed','/ɪd/']];
+var ED={cur:null,ok:0,n:0};
+function wkey(w){return w.replace(/[^A-Za-z']/g,'').toLowerCase()}
+function findRender(){
+  var ln=FD.ln;
+  var pb=$('#fd-pills');pb.replaceChildren();
+  for(var i=0;i<14;i++)(function(i){pb.append(h('button',{class:'pn',type:'button','aria-pressed':i===ln?'true':'false',text:'第 '+(i+1)+' 行',onclick:function(){FD.ln=i;findRender()}}))})(i);
+  $('#fd-ln').textContent=String(ln+1);
+  var cnt={};
+  for(var n=1;n<=14;n++){var seen={};lines(n)[ln].split(' ').forEach(function(w){var k=wkey(w);if(k&&!seen[k]){seen[k]=1;cnt[k]=(cnt[k]||0)+1}})}
+  var tb=$('#fd-body');tb.replaceChildren();
+  for(n=1;n<=14;n++)(function(n){
+    var text=lines(n)[ln],p=PAIRS[n-1],td=h('td',{class:'enline'});
+    text.split(' ').forEach(function(w,j){
+      var rare=(cnt[wkey(w)]||0)<=3;
+      var node=rare?h('b',{text:w}):h('span',{class:FD.mask?'fx':'',text:FD.mask?'＿'.repeat(Math.max(2,wkey(w).length)):w});
+      if(j)td.append(' ');td.append(node);
+    });
+    tb.append(h('tr',null,h('td',{class:'emo',text:p.ea}),h('td',{text:'第 '+ZH[n]+' 首'}),td,
+      h('td',null,h('button',{class:'btn sm ghost',text:hasLine(n,ln)?'▶ 真人':'▶',title:hasLine(n,ln)?'蕭博士真人音檔':'電腦語音','aria-label':'聽這一行',onclick:function(){sayLine(n,ln,text)}}))));
+  })(n);
+}
+function edNew(){
+  var c;do{c=EDW[Math.floor(Math.random()*EDW.length)]}while(ED.cur&&c[0]===ED.cur[0]);
+  ED.cur=c;$('#ed-word').textContent=c[0];
+  var m=$('#ed-msg');m.hidden=true;
+  var bx=$('#ed-btns');bx.replaceChildren();
+  ['/t/','/d/','/ɪd/'].forEach(function(s){bx.append(h('button',{class:'btn',type:'button',text:s,onclick:function(){
+    ED.n++;var ok=s===c[1];if(ok)ED.ok++;
+    m.hidden=false;m.textContent=(ok?'答對了！':'這個是 '+c[1]+'。')+' '+c[0]+' 的 -ed 唸 '+c[1]+'（目前 '+ED.ok+' / '+ED.n+'）';
+    say(c[0]);
+    setTimeout(function(){edNew();m.hidden=false},1600);
+  }}))});
+}
+renders.find=function(){
+  $('#fd-mask').checked=FD.mask;findRender();
+  var vb=$('#vb-body');vb.replaceChildren();
+  VERBS.forEach(function(v){vb.append(h('tr',null,h('td',{text:v[0]}),h('td',{text:v[1]}),h('td',{text:v[2]}),h('td',null,h('button',{class:'btn sm ghost',text:'▶',onclick:function(){say(v[0]+', '+v[1]+', '+v[2])},'aria-label':'唸這組動詞'}))))});
+  if(!ED.cur)edNew();
+};
+$('#fd-mask').addEventListener('change',function(){FD.mask=this.checked;findRender()});
+
+/* ---- create ---- */
+var CR_SECS=[
+  ['登場','誰和誰？',[0,3],['A ＿＿＿.','A ＿＿＿.','A ＿＿＿ and a ＿＿＿.','A ＿＿＿ and a ＿＿＿.']],
+  ['狀況','怎麼了？',[4,7],['The ＿＿＿ was ＿＿＿.','Nothing / Nowhere / No one ＿＿＿.','The ＿＿＿ was ＿＿＿.','No one / Nowhere ＿＿＿.']],
+  ['相遇','發生什麼事？',[8,11],['The ＿＿＿ saw the ＿＿＿.','The ＿＿＿ saw the ＿＿＿.','They saw each other.','One ＿＿＿ the other.']],
+  ['結局','後來呢？',[12,13],['Happily ever after.','Happily ＿＿＿.']]
+];
+var CR_EX={t:'A Bird and a Tree',z:'小鳥與大樹',l:['A bird.','A tree.','A bird and a tree.','A tree and a bird.','The bird was tired.','Nowhere to rest.','The tree was lonely.','No one to sing to it.','The bird saw the tree.','The tree saw the bird.','They saw each other.','One sang to the other.','Happily ever after.','Happily together.']};
+var CR_LV=[['1 完整鷹架','每行都有句型空格'],['2 只留提示','只留每段的問題'],['3 全部撤除','自己建立邊界']];
+function crData(){var c=S.create;if(!Array.isArray(c.l)||c.l.length!==14)c.l=new Array(14).fill('');if(typeof c.t!=='string')c.t='';if(typeof c.z!=='string')c.z='';if(![1,2,3].includes(c.lv))c.lv=1;return c}
+function crOut(){
+  var c=crData(),done=c.l.filter(function(x){return x.trim()}).length;
+  $('#cr-count').textContent='已寫 '+done+' / 14 行';
+  var out=[];
+  if(c.t.trim())out.push(c.t.trim()+(c.z.trim()?'（'+c.z.trim()+'）':''));
+  CR_SECS.forEach(function(s,si){
+    var ls=[];for(var i=s[2][0];i<=s[2][1];i++)if(c.l[i].trim())ls.push(c.l[i].trim());
+    if(ls.length){if(out.length)out.push('');out.push(ls.join('\n'))}
+  });
+  $('#cr-out').textContent=out.length?out.join('\n'):'你的遇言會出現在這裡。';
+  return out.join('\n');
+}
+function crRender(){
+  var c=crData();
+  $('#cr-title').value=c.t;$('#cr-zh').value=c.z;
+  var lv=$('#cr-level');lv.replaceChildren();
+  CR_LV.forEach(function(x,i){lv.append(h('button',{class:'opt2',type:'button','aria-pressed':c.lv===i+1?'true':'false',text:x[0]+'（'+x[1]+'）',onclick:function(){c.lv=i+1;save();crRender()}}))});
+  var box=$('#cr-secs');box.replaceChildren();
+  CR_SECS.forEach(function(s){
+    var sec=h('div',{class:'sec'},h('div',{class:'hd'},h('b',{text:s[0]+'（'+(s[2][1]-s[2][0]+1)+' 行）'}),h('span',{text:s[1]})));
+    for(var i=s[2][0];i<=s[2][1];i++)(function(i){
+      var ph=c.lv===1?s[3][i-s[2][0]]:c.lv===2?(s[0]+'：'+s[1]):'';
+      var inp=h('input',{type:'text',maxlength:'80',autocomplete:'off',placeholder:ph,value:c.l[i],'aria-label':'第 '+(i+1)+' 行',oninput:function(){c.l[i]=inp.value;save();crOut()}});
+      sec.append(h('div',{class:'cl'},h('span',{class:'no',text:String(i+1)}),inp,h('button',{class:'btn sm ghost',type:'button',text:'▶','aria-label':'唸這一行（電腦語音）',onclick:function(){if(c.l[i].trim())say(c.l[i]);else toast('這一行還是空的')}})));
+    })(i);
+    box.append(sec);
+  });
+  crOut();
+}
+renders.create=crRender;
+$('#cr-title').addEventListener('input',function(){crData().t=this.value;save();crOut()});
+$('#cr-zh').addEventListener('input',function(){crData().z=this.value;save();crOut()});
+$('#cr-copy').addEventListener('click',function(){
+  var t=crOut();if(!t){toast('還沒有內容可以複製');return}
+  var ta=h('textarea',{style:'position:fixed;left:-9999px'});ta.value=t;document.body.append(ta);ta.select();
+  try{navigator.clipboard.writeText(t).then(function(){toast('已複製')},function(){try{document.execCommand('copy');toast('已複製')}catch(e){toast('請自行選取複製')}})}catch(e){try{document.execCommand('copy');toast('已複製')}catch(e2){toast('請自行選取複製')}}
+  ta.remove();
+});
+var crArm=false,crClrArm=false;
+$('#cr-ex').addEventListener('click',function(){
+  var c=crData(),has=c.l.some(function(x){return x.trim()});
+  if(has&&!crArm){crArm=true;toast('再按一次，會蓋掉目前的內容');setTimeout(function(){crArm=false},4000);return}
+  crArm=false;c.t=CR_EX.t;c.z=CR_EX.z;c.l=CR_EX.l.slice();save();crRender();toast('已載入範例');
+});
+$('#cr-clear').addEventListener('click',function(){
+  if(!crClrArm){crClrArm=true;toast('再按一次，才會清空');setTimeout(function(){crClrArm=false},4000);return}
+  crClrArm=false;var c=crData();c.t='';c.z='';c.l=new Array(14).fill('');save();crRender();
+});
+
+/* ---- assess ---- */
+var STAGES=[['🌱','辨音中','開始聽得出自己與示範音的差異'],['🌿','找音中','嘗試調整嘴形、舌位與聲音'],['🌷','已找到','慢速練習時能正確發出'],['🌳','穩定中','放入句子、篇章後仍能維持'],['🍎','自主化','能自然朗誦、自我修正及替換運用']];
+var CHECKS=['我能聽出聲音的差異。','我能正確唸出本週的重點音。','我能哼出句子的語調。','我能掌握輕重音與自然語流。','我能不看文字完整朗誦。','我能理解故事的情節與趣味。','我能替換語塊，說出新的句子。','我能創作自己的遇言。'];
+var AS=1;
+function asData(n){var a=S.assess[n];if(!a||typeof a!=='object')a=S.assess[n]={};if(typeof a.stage!=='number')a.stage=-1;if(!Array.isArray(a.c)||a.c.length!==8)a.c=new Array(8).fill(false);return a}
+function assessRender(){
+  var a=asData(AS);
+  var pb=$('#as-pills');pb.replaceChildren();
+  PAIRS.forEach(function(p){pb.append(h('button',{class:'pn',type:'button','aria-pressed':p.n===AS?'true':'false',text:p.ea+' '+p.n,onclick:function(){AS=p.n;assessRender()}}))});
+  var sg=$('#as-stage');sg.replaceChildren();
+  STAGES.forEach(function(s,i){sg.append(h('button',{type:'button','aria-pressed':a.stage===i?'true':'false',onclick:function(){a.stage=a.stage===i?-1:i;save();assessRender()}},h('b',{text:s[0]+' '+s[1]}),h('small',{text:s[2]})))});
+  var ck=$('#as-checks');ck.replaceChildren();
+  CHECKS.forEach(function(t,i){
+    var it=h('button',{class:'it'+(a.c[i]?' on':''),type:'button','aria-pressed':a.c[i]?'true':'false',style:'appearance:none;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0',onclick:function(){a.c[i]=!a.c[i];save();assessRender()}},h('i',{text:'✓'}),h('span',{text:t}));
+    ck.append(it);
+  });
+  var sm=$('#as-sum');sm.replaceChildren();
+  PAIRS.forEach(function(p){
+    var d=S.assess[p.n],st=d&&typeof d.stage==='number'&&d.stage>=0?STAGES[d.stage][0]:'・',k=d&&Array.isArray(d.c)?d.c.filter(Boolean).length:0;
+    sm.append(h('button',{type:'button',onclick:function(){AS=p.n;assessRender();window.scrollTo({top:0})}},h('div',{text:p.ea+' '+st,style:'font-size:20px'}),h('small',{text:'第 '+ZH[p.n]+' 首'}),h('small',{text:'檢核 '+k+' / 8'})));
+  });
+}
+
+var _st=renders.stamps;renders.stamps=function(){_st();assessRender()};
 /* ---------- boot ---------- */
 var start=STZ&&S.tab&&$('#s-'+S.tab)?S.tab:'home';
 show(start);
