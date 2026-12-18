@@ -116,6 +116,13 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .mbtn.sel{border-color:var(--crimson);background:var(--crimson-soft)}
 .mbtn.done{border-color:var(--leaf);background:var(--leaf-soft);cursor:default}
 .mbtn.shake{animation:sh .3s}
+.msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
+.mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
+.mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--teal,var(--ink))}
+.mdone{margin-top:12px;padding:12px 14px;border:1.5px solid var(--leaf);background:var(--leaf-soft);border-radius:12px;font-weight:700}
+.mlog{display:grid;gap:6px;margin-top:12px}
+.mlog button{appearance:none;font:inherit;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.mlog .mn{font-size:12px;color:var(--muted,var(--ink))}.mlog .me{font-family:var(--font-en);font-weight:600}
 @keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .zoom{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
 .zoom div{border-radius:10px;background:var(--rose-soft);padding:10px 12px}
@@ -559,9 +566,14 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <div class="pairs" id="pairs"></div>
 
     <h3 class="mt2">配對挑戰</h3>
-    <p class="lead">從 13 組裡抽 6 組。先點左邊的動物，再點它在遇言裡遇見的東西。第 3 首兩邊都是 cub，所以不抽。</p>
-    <div class="row mt"><button class="btn sm ghost" id="m-new">換一組</button><label class="ck"><input type="checkbox" id="m-hard"> 只看圖示（困難模式）</label><span class="pill" id="m-msg" role="status">0 / 6</span></div>
+    <p class="lead">十四首遇言各有一組「動物 → 東西」，每次隨機抽 <b>7 組</b>來配對。</p>
+    <ol class="msteps"><li>點<b>左邊的動物</b>，會念出牠的英文。</li><li>再點<b>右邊牠在遇言裡遇見的東西</b>。</li><li>配對成功會列出「第幾首」和中文意思，點一下可再聽。</li></ol>
+    <div class="row mt"><button class="btn sm ghost" id="m-new">🔀 換一組（盡量抽沒玩過的）</button><label class="ck"><input type="checkbox" id="m-hard"> 困難模式：隱藏英文字，只看圖示</label><span class="pill" id="m-msg" role="status">已配對 0 / 7</span></div>
+    <div class="mprog" aria-hidden="true"><i id="m-bar"></i></div>
+    <p class="mhint" id="m-hint" role="status">下一步：點左邊的動物</p>
     <div class="match" id="match"></div>
+    <div class="mdone" id="m-done" hidden></div>
+    <div class="mlog" id="m-log"></div>
 
     <h3 class="mt2">大蒨老師的 Zoom out 總整理</h3>
     <p class="lead">把 14 首放在一起看，全套遇言總共有：</p>
@@ -1196,10 +1208,18 @@ renders.pairs=function(){
   }
   if(!$('#match').children.length)mNew();
 };
-var M={left:[],right:[],sel:null,got:{}};
+var MN=7;
+var M={left:[],right:[],sel:null,got:{},miss:0,order:[],last:[]};
 function mNew(){
-  var pool=shuffle(PAIRS.filter(function(p){return p.n!==3})).slice(0,6);
-  M.left=pool;M.right=shuffle(pool);M.sel=null;M.got={};mRender();
+  var seen=M.last||[];
+  var fresh=shuffle(PAIRS.filter(function(p){return seen.indexOf(p.n)<0}));
+  var old=shuffle(PAIRS.filter(function(p){return seen.indexOf(p.n)>=0}));
+  var pool=fresh.concat(old).slice(0,MN);
+  M.last=pool.map(function(p){return p.n});
+  M.left=shuffle(pool);M.right=shuffle(pool);
+  /* 右邊避免和左邊完全同序 */
+  if(M.left.every(function(p,i){return p===M.right[i]}))M.right.reverse();
+  M.sel=null;M.got={};M.miss=0;M.order=[];mRender();
 }
 function mRender(){
   var hard=$('#m-hard').checked;var mt=$('#match');mt.replaceChildren();
@@ -1208,21 +1228,44 @@ function mRender(){
     var done=M.got[p.n];
     var kids=[h('span',{class:'em'},em)];
     if(!hard||done)kids.push(h('span',{class:'en',text:en}));
-    return h('button',{class:'mbtn'+(done?' done':'')+(M.sel&&M.sel.side===side&&M.sel.n===p.n?' sel':''),disabled:!!done,onclick:function(){mPick(p,side)}},kids);
+    return h('button',{class:'mbtn'+(done?' done':'')+(M.sel&&M.sel.side===side&&M.sel.n===p.n?' sel':''),disabled:!!done,'aria-label':(side==='a'?'動物 ':'東西 ')+(hard&&!done?'':en),onclick:function(){mPick(p,side)}},kids);
   }
   mt.append(h('div',{class:'col'},M.left.map(function(p){return btn(p,'a')})));
   mt.append(h('div',{class:'col'},M.right.map(function(p){return btn(p,'b')})));
-  var c=Object.keys(M.got).length;$('#m-msg').textContent=c+' / 6';
+  var c=Object.keys(M.got).length;
+  $('#m-msg').textContent='已配對 '+c+' / '+MN+'　失誤 '+M.miss;
+  $('#m-bar').style.width=(c/MN*100)+'%';
+  $('#m-hint').textContent=c===MN?'全部配對完成！':(M.sel?'再點右邊：牠在遇言裡遇見的東西':'下一步：點左邊的動物');
+  /* 已配對清單 */
+  var log=$('#m-log');log.replaceChildren();
+  M.order.forEach(function(n){
+    var p=PAIRS.filter(function(q){return q.n===n})[0];
+    log.append(h('button',{type:'button',onclick:function(){speak(p.a+'. '+p.b+'.',0.85)}},
+      h('span',{class:'mn',text:'第 '+ZH[p.n]+' 首'}),
+      h('span',{class:'me',text:p.a+' ＆ '+p.b}),
+      h('span',{class:'mn',text:p.za+' 遇見 '+p.zb+'　🔊'})));
+  });
+  var dn=$('#m-done');
+  if(c===MN){
+    var best=S.matchBest;
+    dn.hidden=false;
+    dn.textContent=(M.miss===0?'🎉 全對！一次都沒配錯。':'完成！失誤 '+M.miss+' 次。')+(best!=null?'　最佳紀錄：失誤 '+best+' 次。':'')+'　按「換一組」再玩一輪（困難模式更有挑戰）。';
+  }else dn.hidden=true;
 }
 function mPick(p,side){
   if(M.got[p.n])return;
-  if(side==='b'&&!M.sel){toast('先點左邊的動物');return}
+  if(side==='b'&&!M.sel){toast('先點左邊的動物');$('#m-hint').textContent='先點左邊的動物，再點右邊的東西';return}
   if(side==='a'){M.sel={side:'a',n:p.n};mRender();speak(p.a,0.85);return}
   if(p.n===M.sel.n){
-    M.got[p.n]=true;M.sel=null;mRender();speak(p.b,0.85);
-    if(Object.keys(M.got).length===6){toast('6 組全配對成功！');S.done.pairs=true;save()}
+    M.got[p.n]=true;M.order.push(p.n);M.sel=null;
+    var c=Object.keys(M.got).length;
+    if(c===MN){
+      if(S.matchBest==null||M.miss<S.matchBest)S.matchBest=M.miss;
+      S.done.pairs=true;save();toast(M.miss===0?'7 組全對！':'7 組全配對成功！');
+    }
+    mRender();speak(p.b,0.85);
   }else{
-    toast('這個東西不是牠遇見的');M.sel=null;mRender();
+    M.miss++;M.sel=null;mRender();toast('這個東西不是牠遇見的，再試一次');
     $$('#match .mbtn').forEach(function(b){b.classList.add('shake')});
   }
 }
