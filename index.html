@@ -589,6 +589,12 @@ html.is-app body{overscroll-behavior-y:none}
 .phf.wide img{max-height:440px;object-position:30% 50%}
 #full-art .phf img{max-height:none;object-fit:contain;background:#fff}
 @media(max-width:560px){.phf{border-radius:14px}.phf figcaption{font-size:12.5px;padding:8px 12px}}
+.bwred{color:var(--crimson);font-weight:700}
+.bwhint{font-family:var(--font-en);letter-spacing:.06em;color:var(--muted);font-size:15px;margin-top:6px;padding:4px 10px;border:1px dashed var(--line);border-radius:8px}
+.bwhint[hidden],.bws .bwit .bwmdl[hidden]{display:none}
+.bwtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.bws .bwit .bwsc.full{color:var(--leaf);font-weight:700}
+.bws textarea{font-family:var(--font-en);font-size:16px}
 </style>
 </head><body>
 
@@ -1007,10 +1013,13 @@ html.is-app body{overscroll-behavior-y:none}
 
     <div class="card mt">
       <h3>④ 擴寫與默寫（老鼠遇言）</h3>
+      <p class="note">對應紙本《慢慢長大養寓言》第 01 課「中／大老鼠遇言默寫學習單」：中遇言是每句加一個連接詞（紅字），大遇言是文法完整版。先聽、再寫、最後核對。</p>
       <div class="zbarb" role="group" aria-label="練習方式">
-        <button class="btn sm" type="button" data-bm="a" aria-pressed="true">擴寫：看短句，自己寫長句</button>
-        <button class="btn sm ghost" type="button" data-bm="d" aria-pressed="false">默寫：讀過後憑記憶寫</button>
+        <button class="btn sm" type="button" data-bm="m" aria-pressed="true">中遇言默寫</button>
+        <button class="btn sm ghost" type="button" data-bm="d" aria-pressed="false">大遇言默寫</button>
+        <button class="btn sm ghost" type="button" data-bm="a" aria-pressed="false">擴寫：中→大</button>
       </div>
+      <div class="bwtop" id="big-score"></div>
       <p class="lead" id="big-wl" style="margin:8px 0"></p>
       <div id="big-write"></div>
     </div>
@@ -2284,7 +2293,7 @@ var BIGU={"2": ["Once upon a time in a land which is REALLY far, far away, there
 var BIGK=[[1, "老鼠", "起司", "starvation", "meditation", "Suddenly", "Unfortunately", "necessity", "ate"], [2, "牛", "掃帚", "starvation", "VEGETATION", "Suddenly", "Unfortunately", "—", "—"], [3, "小熊", "小熊", "immigration", "immigration", "Suddenly", "Fortunately", "FAMILIARITY", "hugged"], [4, "兔子", "帽子", "standing-ovation", "being late", "Suddenly", "Unfortunately", "functionality", "hid"], [5, "龍", "雲", "incineration", "floatation", "Unexpectedly", "Fortunately", "benignity", "helped"], [6, "蛇", "笛子", "manipulation", "orchestration", "Suddenly", "Unfortunately", "gaiety", "played"], [7, "小馬", "玉米", "migration", "fruition", "Suddenly", "Luckily", "solidarity", "saved"], [8, "羊", "燈", "navigation", "illumination", "Suddenly", "Fortunately", "cordiality", "guided"], [9, "猴子", "香蕉", "starvation", "stagnation", "Unexpectedly", "Unfortunately", "animosity", "touched（none）"], [10, "雞", "樹枝", "self-admiration", "accumulation", "Suddenly", "Fortunately", "viability", "completed"], [11, "狗", "牽繩", "dejection", "desolation", "Suddenly", "Fortunately", "sentimentality", "held"], [12, "豬", "松露", "investigation", "seclusion", "Suddenly", "Unfortunately", "tenacity", "saved"], [13, "鷹", "信", "aviation", "composition", "Suddenly", "Fortunately", "partiality", "carried"], [14, "熊", "島", "suppression", "negligence", "Suddenly", "Fortunately", "piety", "loved"]];
 var BIGS=[["Once upon a time,", "開場：很久以前（交代第一位主角）"], ["At the same time,", "同一時間（交代第二位主角）"], ["So:", "小結：把兩位主角放在一起"], ["Or:", "換個順序再說一次"], ["Anyway,", "言歸正傳：進入主角的困境"], ["He had …", "第一位主角缺什麼"], ["By the way,", "順帶一提：切換到另一位主角"], ["It had …", "第二位主角缺什麼"], ["Suddenly,", "突然：相遇的起點"], ["Unfortunately,", "轉折副詞：（不）幸地，也可換 Fortunately / Luckily / Unexpectedly"], ["Subsequently,", "隨後：事情接著發生"], ["Ultimately,", "最終：結局的動作"], ["And so,", "於是：收尾"], ["In fact,", "事實上：到今天仍是個謎"]];
 var BIGP=["Once upon a time, a mouse.", "At the same time, a cheese.", "So: A mouse and a cheese.", "Or: A cheese and a mouse.", "Anyway the mouse was hungry.", "He had nothing to eat.", "By the way the cheese was there.", "It had nowhere to go.", "Suddenly, the mouse saw the cheese.", "Unfortunately, the cheese saw the mouse.", "Subsequently, they saw each other.", "Ultimately, one ate the other.", "And so, happily ever after.", "In fact, happily in each other."];
-var BG={n:1,v:'cmp',m:'a'},BGTOK=0;
+var BG={n:1,v:'cmp',m:'m'},BGTOK=0;
 function bgState(){if(!S.big||typeof S.big!=='object')S.big={};if(!S.big.w)S.big.w={};return S.big}
 function bgBlocks(us){var b=[[],[],[],[]],k=0;us.forEach(function(u,i){if(/^Anyway/.test(u))k=1;if(/^(Suddenly|Unexpectedly)/.test(u))k=2;if(/^And so/.test(u))k=3;b[k].push(i)});return b.filter(function(x){return x.length})}
 function bgMarks(us,ls){
@@ -2344,38 +2353,56 @@ function bgDiff(a,b){
   var i2=0,j2=0,hit={};while(i2<n&&j2<m){if(A[i2]===B[j2]){hit[i2]=1;i2++;j2++}else if(L[i2+1][j2]>=L[i2][j2+1])i2++;else j2++}
   return {A:A,hit:hit,ok:Object.keys(hit).length,total:A.length,extra:m-Object.keys(hit).length};
 }
+function bgRed(full,core){ /* 把句子裡屬於原詩的那段標紅 */
+  var c=core.replace(/[.:!]+$/,'').trim(),i=full.toLowerCase().lastIndexOf(c.toLowerCase());
+  if(!c||i<0)return [full];
+  return [full.slice(0,i),h('span',{class:'bwred',text:full.slice(i,i+c.length)}),full.slice(i+c.length)];
+}
+function bgHint(t){return t.replace(/[A-Za-z’'-]+/g,function(w){return w[0]+w.slice(1).replace(/[A-Za-z]/g,'_')})}
 function bgWrite(){
-  var box=$('#big-write');box.replaceChildren();var mode=BG.m,W=bgState().w,U1=BIGU[1];
-  $('#big-wl').textContent=mode==='a'?'左邊是短句提示，請用 14 個連接詞把它寫成完整的長句。寫完可以看範例，對照自己寫得怎麼樣。':'先讀過「老鼠遇言：大文法完整版」，再按「遮住範例」，憑記憶把句子寫出來，按「核對」看差在哪裡。';
+  var box=$('#big-write');box.replaceChildren();var mode=BG.m,W=bgState().w,U1=BIGU[1],P1=lines(1);
+  var MS={m:'中遇言默寫：先按 ▶ 聽，再把整句寫出來（連接詞也要寫）。卡住可以按「提示」看每個字的第一個字母，寫完按「核對」。',
+          d:'大遇言默寫：先在上面②讀熟「大文法完整版」，再按 ▶ 聽、憑記憶寫出整句。長句可以分段寫，按「核對」看哪些字漏了。',
+          a:'擴寫：看中遇言的短句，自己加上時間、原因、細節，寫成大遇言的長句。寫完按「看範例」對照。'};
+  $('#big-wl').textContent=MS[mode];
   document.querySelectorAll('[data-bm]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.bm===mode));b.classList.toggle('ghost',b.dataset.bm!==mode)});
-  var wrap=h('div',{class:'bws'});
+  var wrap=h('div',{class:'bws'}),checks=[],score=$('#big-score');score.replaceChildren();
+  var res={};
+  function upd(){var ok=0,tot=0,n=0;Object.keys(res).forEach(function(k){ok+=res[k][0];tot+=res[k][1];n++});
+    score.replaceChildren(h('span',{class:'pill',text:n?'已核對 '+n+' / 14 句　答對 '+ok+' / '+tot+' 個字（'+Math.round(ok/tot*100)+'%）':'還沒核對'}),
+      mode!=='a'?h('button',{class:'btn sm',type:'button',text:'全部核對',onclick:function(){checks.forEach(function(f){f()})}}):null)}
   for(var i=0;i<14;i++)(function(i){
-    var key=mode+i,ta=h('textarea',{rows:'2','aria-label':'第 '+(i+1)+' 句',placeholder:mode==='a'?'在這裡寫長句…':'在這裡默寫…'});ta.value=W[key]||'';
+    var ans=mode==='m'?BIGP[i]:U1[i],key=mode+i;
+    var ta=h('textarea',{rows:mode==='m'?'1':'2',lang:'en',spellcheck:'false',autocapitalize:'sentences','aria-label':'第 '+(i+1)+' 句',placeholder:mode==='a'?'在這裡寫長句…':'在這裡默寫…'});ta.value=W[key]||'';
     ta.addEventListener('input',function(){W[key]=ta.value;save()});
-    var fb=h('div',{class:'bwfb'}),mdl=h('div',{class:'bwmdl',hidden:mode==='d'});mdl.textContent=U1[i];
-    var it=h('div',{class:'bwit'},h('div',{class:'bwno',text:'第 '+(i+1)+' 句　'+BIGS[i][0]}));
+    var fb=h('div',{class:'bwfb'}),mdl=h('div',{class:'bwmdl',hidden:true,lang:'en'}),hint=h('div',{class:'bwhint',hidden:true,lang:'en',text:bgHint(ans)});
+    mdl.append.apply(mdl,bgRed(ans,mode==='m'?BIGS[i][0]:P1[i]));
+    if(mode==='m'){mdl.replaceChildren(h('span',{class:'bwred',text:ans.slice(0,BIGS[i][0].length)}),ans.slice(BIGS[i][0].length))}
+    var it=h('div',{class:'bwit'},h('div',{class:'bwno',text:(i+1)+'.　'+(mode==='m'?'原詩：'+P1[i]:BIGS[i][0])}));
     if(mode==='a')it.append(h('div',{class:'bwpr',lang:'en',text:BIGP[i]}));
-    else{mdl.hidden=false;it.append(mdl)}
     it.append(ta);
     var bar=h('div',{class:'bwbar'});
+    bar.append(h('button',{class:'btn sm ghost',type:'button',text:'▶ 聽',onclick:function(){bgStop();say(ans.replace(/…/g,','))}}));
+    function chk(){
+      if(!ta.value.trim()){fb.replaceChildren(h('div',{class:'bwsc',text:'還沒寫喔'}));return}
+      var d=bgDiff(ans,ta.value);fb.replaceChildren();
+      var pct=d.total?Math.round(d.ok/d.total*100):0;res[i]=[d.ok,d.total];
+      fb.append(h('div',{class:'bwsc'+(pct===100?' full':''),text:(pct===100?'💯 全對！':'答對 '+d.ok+' / '+d.total+' 個字（'+pct+'%）')+(d.extra>0?'，多寫 '+d.extra+' 個字':'')}));
+      if(pct<100){var line=h('div',{lang:'en'});d.A.forEach(function(w,k){if(k)line.append(' ');line.append(h('span',{class:d.hit[k]?'ok':'miss',text:w}))});fb.append(line)}
+      if(d.ok>0){S.done.big=true;save()}upd();
+    }
     if(mode==='a'){
       bar.append(h('button',{class:'btn sm ghost',type:'button',text:'看範例',onclick:function(){mdl.hidden=!mdl.hidden;if(!mdl.hidden){S.done.big=true;save()}}}));
-      it.append(bar,mdl);
     }else{
-      bar.append(h('button',{class:'btn sm ghost',type:'button',text:'遮住 / 顯示範例',onclick:function(){mdl.hidden=!mdl.hidden}}));
-      bar.append(h('button',{class:'btn sm',type:'button',text:'核對',onclick:function(){
-        var d=bgDiff(U1[i],ta.value);fb.replaceChildren();
-        var pct=d.total?Math.round(d.ok/d.total*100):0;
-        fb.append(h('div',{class:'bwsc',text:'答對 '+d.ok+' / '+d.total+' 個字（'+pct+'%）'+(d.extra>0?'，多寫 '+d.extra+' 個字':'')}));
-        var line=h('div');d.A.forEach(function(w,k){if(k)line.append(' ');line.append(h('span',{class:d.hit[k]?'ok':'miss',text:w}))});fb.append(line);
-        if(d.ok>0){S.done.big=true;save()}
-      }}));
+      checks.push(chk);
+      bar.append(h('button',{class:'btn sm ghost',type:'button',text:'提示',onclick:function(){hint.hidden=!hint.hidden}}),
+        h('button',{class:'btn sm ghost',type:'button',text:'偷看答案',onclick:function(){mdl.hidden=!mdl.hidden}}),
+        h('button',{class:'btn sm',type:'button',text:'核對',onclick:chk}));
     }
-    bar.append(h('button',{class:'btn sm ghost',type:'button',text:'▶ 聽範例',onclick:function(){bgStop();say(U1[i].replace(/…/g,','))}}));
-    if(mode==='d')it.append(bar,fb);
+    it.append(bar,hint,mdl,fb);
     wrap.append(it);
   })(i);
-  box.append(wrap);
+  upd();box.append(wrap);
 }
 renders.big=function(){
   var tb=$('#big-steps');if(!tb.children.length){
