@@ -616,7 +616,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
   </section>
 
   <!-- WORKSHOP -->
-  <style>.fulltext{display:grid;gap:10px;margin-top:6px}.fulltext .fs{padding:8px 12px;border-left:3px solid var(--crimson);background:var(--crimson-soft);border-radius:6px}.fulltext .fl{font-size:19px;line-height:1.7;font-family:var(--font-en);cursor:pointer;border-radius:6px;padding:0 6px;margin:0 -6px;display:flex;gap:8px;align-items:baseline}.fulltext .fl:hover{background:rgba(255,255,255,.5)}.fulltext .fl .pl{font-size:12px;color:var(--crimson);flex:none;width:1.2em}.fulltext .fl.on{background:rgba(255,196,60,.28)}.fulltext .fl .w{border-radius:4px;padding:0 2px;transition:background .08s}.fulltext .fl .w.on{background:#ffd54a;color:#1d2530}.fulltext .fl:focus-visible{outline:2px solid var(--btn)}.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}.fbar small{color:var(--muted)}</style>
+  <style>.fulltext{display:grid;gap:10px;margin-top:6px}.fulltext .fs{padding:8px 12px;border-left:3px solid var(--crimson);background:var(--crimson-soft);border-radius:6px}.fulltext .fl{font-size:19px;line-height:1.7;font-family:var(--font-en);cursor:pointer;border-radius:6px;padding:0 6px;margin:0 -6px;display:flex;gap:8px;align-items:baseline}.fulltext .fl:hover{background:rgba(255,255,255,.5)}.fulltext .fl .pl{font-size:12px;color:var(--crimson);flex:none;width:1.2em}.fulltext .fl.on{background:rgba(255,196,60,.28)}.fulltext .fl .fw{display:inline;border-radius:4px;padding:0 2px;transition:background .08s}.fulltext .fl .fw.on{background:#ffd54a;color:#1d2530}.fulltext .fl:focus-visible{outline:2px solid var(--btn)}.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}.fbar small{color:var(--muted)}</style>
   <section class="stage" id="s-shop" hidden>
     <h2>遇言工作坊</h2>
     <p class="lead">選一首，每個音節上面是語調記號，下面是 SoR專利注音積木。先自己標語調，再「對答案」；聽、哼、唸、錄四件事都做過就蓋一個章。</p>
@@ -1519,8 +1519,8 @@ function renderFull(){
 }
 var HLTOK=0,SEQTOK=0;
 function fullRow(li,text){
-  var ws=text.split(/\s+/).filter(Boolean),kids=[h('span',{class:'pl','aria-hidden':'true',text:'▶'})],tx=h('span',null);
-  ws.forEach(function(w,i){if(i)tx.append(' ');tx.append(h('span',{class:'w',text:w}))});
+  var ws=text.split(/\s+/).filter(Boolean),kids=[h('span',{class:'pl','aria-hidden':'true',text:'▶'})],tx=h('span',{style:'flex:1;min-width:0'});
+  ws.forEach(function(w,i){if(i)tx.append(' ');tx.append(h('span',{class:'fw',text:w}))});
   kids.push(tx);
   var row=h('div',{class:'fl',lang:'en',role:'button',tabindex:'0','aria-label':'播放這一句：'+text,onclick:function(){SEQTOK++;stopSay();fullPlay(li)},onkeydown:function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();SEQTOK++;stopSay();fullPlay(li)}}},kids);
   return row;
@@ -1529,7 +1529,7 @@ function clearHL(){var q=document.querySelectorAll('#full-text .on');for(var i=0
 function fullPlay(li,done){
   var row=$('#full-text').querySelectorAll('.fl')[li];if(!row){if(done)done();return}
   var tok=++HLTOK;clearHL();row.classList.add('on');
-  var ws=row.querySelectorAll('.w'),wt=[],tot=0;
+  var ws=row.querySelectorAll('.fw'),wt=[],tot=0;
   for(var i=0;i<ws.length;i++){tot+=Math.max(2,ws[i].textContent.replace(/[^A-Za-z]/g,'').length);wt.push(tot)}
   var n=cur,a=0,b=2;
   if(LCLIP[n]&&LCLIP[n][li]){a=LCLIP[n][li][0];b=LCLIP[n][li][1]}
