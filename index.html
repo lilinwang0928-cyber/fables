@@ -1050,7 +1050,7 @@ function say(text,done,noReal){
   sayTTS(text,done)
 }
 /* 單獨的 the/a/to：優先用 Kokoro 預錄的弱讀音 /ðə ə tə/（自然的女聲），沒有才退回改拼 */
-function weakSay(k,rate,done){if(KD[k]){try{window.speechSynthesis.cancel()}catch(e){}playK(KD[k],done,function(){speak(RESP[k],rate,done)})}else speak(RESP[k],rate,done)}
+function weakSay(k,rate,done){if(k==='the'&&KD[k]){try{window.speechSynthesis.cancel()}catch(e){}playK(KD[k],done,function(){speak(RESP[k],rate,done)})}else speak(RESP[k],rate,done)}
 function sayTTS(text,done){
   var m=MODES[mode()];queueStop=false;
   if(m.word){
