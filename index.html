@@ -219,6 +219,7 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .edmsg{margin:0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:14px;line-height:1.6}.edmsg.ok{border-left:5px solid var(--leaf)}.edmsg.no{border-left:5px solid var(--crimson)}.edmsg[hidden]{display:none}
 @media(max-width:560px){.edr{display:block}.tpl .edr{display:table-cell}}
 .ocb{display:inline-flex;gap:8px;align-items:baseline;background:none;border:0;padding:4px 6px;margin:-4px -6px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:10px}.ocb:hover{background:var(--sky-soft)}.ocp{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-size:10px;transform:translateY(-2px)}
+.ocz{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-family:inherit}.ocn td{padding-top:0!important;font-size:13px;color:var(--muted);border-top:0}.tpl tr:has(+ .ocn) td{border-bottom:0}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -2732,11 +2733,14 @@ function edEnd(){
   var nx=$('#ed-next');nx.hidden=false;nx.textContent='再玩一輪';
 }
 
+var OCZ={'A cheese.':'一塊起司。','A piece of cheese.':'一塊起司。','A corn.':'一根玉米。','An ear of corn.':'一根玉米。','The dog was stray.':'那隻狗在流浪。','The dog was a stray.':'那隻狗是流浪狗。','None ate the other.':'誰也沒吃掉誰。','Neither ate the other.':'兩個都沒吃掉對方。'};
+var OCN={'A cheese.':'cheese 是不可數名詞，日常會說 a piece of cheese。','A corn.':'corn 也不可數，一根玉米說 an ear of corn。','The dog was stray.':'stray 當形容詞通常放在名詞前（a stray dog）；說「是一隻流浪狗」要用名詞 a stray。','None ate the other.':'none 多用在三者以上；只有兩個時，日常說 neither。'};
 document.querySelectorAll('#oc-tbl tr').forEach(function(tr){var td=tr.querySelectorAll('td');if(td.length!==2)return;
+  var t0=td[0].textContent.trim();if(OCN[t0])tr.after(h('tr',{class:'ocn'},h('td',{colspan:'2'},h('span',{text:'💡 '+OCN[t0]}))));
   [0,1].forEach(function(i){var c=td[i],t=c.textContent.trim();c.textContent='';
     var b=h('button',{class:'ocb',type:'button',lang:'en','aria-label':'聽 '+t,onclick:function(){try{stopSay()}catch(e){}
       if(i===0){for(var n=1;n<=14;n++){var L=lines(n);for(var j=0;j<L.length;j++){if(L[j].trim().toLowerCase()===t.toLowerCase()){sayLine(n,j,L[j]);return}}}}
-      say(t)}},h('span',{class:'ocp','aria-hidden':'true',text:'▶'}),h('span',{text:t}));c.append(b)})});
+      say(t)}},h('span',{class:'ocp','aria-hidden':'true',text:'▶'}),h('span',null,h('span',{text:t}),OCZ[t]?h('small',{class:'ocz',lang:'zh-Hant',text:OCZ[t]}):null));c.append(b)})});
 $('#ed-play').addEventListener('click',function(){edSay()});
 $('#ed-slow').addEventListener('click',function(){edSay(true)});
 $('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
