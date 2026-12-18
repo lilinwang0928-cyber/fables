@@ -116,6 +116,23 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .mbtn.sel{border-color:var(--crimson);background:var(--crimson-soft)}
 .mbtn.done{border-color:var(--leaf);background:var(--leaf-soft);cursor:default}
 .mbtn.shake{animation:sh .3s}
+.zhc{margin-top:16px;border:0;color:#fff7e0;background:linear-gradient(135deg,#1f5a5e 0%,#173f46 60%,#d6ad50 220%);border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.zhc h3{color:#ffe08a;margin:0 0 4px;font-size:20px}.zhc .zs{margin:0 0 14px;font-size:13px;opacity:.85}
+.zhc .zhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.zhc .zhead .zimg{display:flex;gap:6px}.zhc .zhead .zimg .ico{width:64px;height:64px}
+.zhc .zcover{font-family:var(--font-en);font-size:30px;font-weight:800;letter-spacing:.2em;color:#ffe08a}
+.zhc .zbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.zhc .zbar .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35)}
+.zhc .zbar .btn.on{background:#ffe08a;color:#173f46;border-color:#ffe08a}
+.zhc .zst{border-left:4px solid #ffe08a;padding-left:12px;margin:12px 0;display:grid;gap:4px}
+.zhc .zr{appearance:none;font:inherit;text-align:left;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:10px;padding:9px 12px;cursor:pointer}
+.zhc .zr:hover{background:rgba(255,255,255,.16)}
+.zhc .zr.on{background:#ffe08a;color:#173f46}
+.zhc .zr .c{font-size:20px;font-weight:700;letter-spacing:.12em}
+.zhc .zr .e{font-family:var(--font-en);font-size:17px}
+.zhc.mode-c .zr .e,.zhc.mode-e .zr .c{visibility:hidden}
+.zhc .zfoot{font-size:12px;opacity:.8;margin-top:10px}
+@media(max-width:560px){.zhc .zr{grid-template-columns:1fr;gap:2px}.zhc .zr .c{font-size:18px}}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--teal,var(--ink))}
@@ -654,6 +671,20 @@ h2{font-size:clamp(21px,3.4vw,27px)}
         <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">🎧 蕭博士朗讀音檔（真人）：先聽一遍，再往下用積木跟著唸。整首與「▶ 整首」鈕播的是這個音檔。逐行「▶ 聽」也是真人音檔（取自「跟讀小助手」網頁的逐句音檔，已內嵌，不需連網）；單字按鈕仍是電腦語音。</p>
         <audio id="aud-el" controls preload="none" style="width:100%"></audio>
       </div>
+    </div>
+    <div class="zhc mt" id="zh-card" hidden>
+      <h3>✨ 驚豔版：中文翻譯唸遇言</h3>
+      <p class="zs">中文翻譯：蕭文乾博士。中文一句對一句英文，節奏一樣，用中文就能帶著唸出英文遇言。</p>
+      <div class="zhead"><div class="zimg" id="zh-img"></div><div class="zcover" aria-label="一耗 一起">一耗　一起</div></div>
+      <div class="zbar" role="group" aria-label="顯示方式">
+        <button class="btn sm on" type="button" data-m="b">中英對照</button>
+        <button class="btn sm" type="button" data-m="c">只看中文（說英文）</button>
+        <button class="btn sm" type="button" data-m="e">只看英文（說中文）</button>
+        <button class="btn sm" type="button" id="zh-play">▶ 連播（英文→中文）</button>
+        <button class="btn sm" type="button" id="zh-stop">■ 停止</button>
+      </div>
+      <div id="zh-rows"></div>
+      <p class="zfoot">點任何一列：先聽英文（真人），再念中文。「只看中文」可以自己試著說出英文，再點一下核對。中文朗讀用你裝置的中文語音。</p>
     </div>
     <div class="card mt">
       <h3 id="shop-title"></h3>
@@ -1835,6 +1866,49 @@ function wToggle(){
 }
 var _rf=renderFull;renderFull=function(){_rf();wrecRender()};
 
+/* ---------- 驚豔版：第 1 首 中文翻譯唸遇言 ---------- */
+var ZH1=[['一耗，','A mouse.'],['一起；','A cheese.'],['一耗又一起，','A mouse and a cheese.'],['一起跟一耗。','A cheese and a mouse.'],
+['那耗空腹哩，','The mouse was hungry.'],['毫無朵頤；','Nothing to eat.'],['那起縮那，','The cheese was there.'],['毫無可躲。','Nowhere to go.'],
+['那耗見到起，','The mouse saw the cheese.'],['那耗起見到；','The cheese saw the mouse.'],['對到眼睛了，','They saw each other.'],['我變不餓了；','One ate the other.'],
+['歡天地幸福快樂，','Happily ever after.'],['歡喜地因已融了！','Happily in each other.']];
+var ZHTOK=0;
+function zhSpeak(t,done){
+  try{var u=new SpeechSynthesisUtterance(t.replace(/[，；。！]/g,'，'));u.lang='zh-TW';u.rate=0.9;
+    var vs=speechSynthesis.getVoices().filter(function(v){return /zh[-_]TW|cmn-Hant|zh-Hant/i.test(v.lang)});if(vs[0])u.voice=vs[0];
+    u.onend=function(){if(done)done()};u.onerror=function(){if(done)done()};speechSynthesis.speak(u)}catch(e){if(done)done()}
+}
+function zhRowPlay(i,done){
+  var rows=document.querySelectorAll('#zh-rows .zr'),r=rows[i];if(!r){if(done)done();return}
+  var tok=++ZHTOK;rows.forEach(function(x){x.classList.remove('on')});r.classList.add('on');
+  stopSay();pauseAllAudio();
+  sayLine(1,i,ZH1[i][1],function(){
+    if(tok!==ZHTOK)return;
+    zhSpeak(ZH1[i][0],function(){if(tok!==ZHTOK)return;r.classList.remove('on');if(done)done()});
+  });
+}
+function zhStop(){ZHTOK++;stopSay();try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('#zh-rows .zr').forEach(function(x){x.classList.remove('on')})}
+function zhRender(){
+  var c=$('#zh-card');if(!c)return;
+  if(cur!==1){c.hidden=true;return}
+  c.hidden=false;
+  var img=$('#zh-img');img.replaceChildren();img.append(ic(PAIRS[0],'big'));var eb=h('span',{style:'font-size:44px;line-height:64px',text:PAIRS[0].eb});img.append(eb);
+  var box=$('#zh-rows');box.replaceChildren();
+  STZ.forEach(function(r){var st=h('div',{class:'zst'});
+    for(var i=r[0];i<=r[1];i++)(function(i){st.append(h('button',{class:'zr',type:'button','aria-label':ZH1[i][0]+' '+ZH1[i][1],onclick:function(){zhRowPlay(i)}},
+      h('span',{class:'c',text:ZH1[i][0]}),h('span',{class:'e',lang:'en',text:ZH1[i][1]})))})(i);
+    box.append(st)});
+}
+(function(){
+  var c=$('#zh-card');
+  c.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){
+    c.querySelectorAll('[data-m]').forEach(function(x){x.classList.toggle('on',x===b)});
+    c.classList.remove('mode-c','mode-e');if(b.dataset.m!=='b')c.classList.add('mode-'+b.dataset.m)})});
+  $('#zh-stop').addEventListener('click',zhStop);
+  $('#zh-play').addEventListener('click',function(){
+    var i=0;(function next(){if(i>=ZH1.length)return;var k=i++;zhRowPlay(k,function(){setTimeout(next,250)})})();
+  });
+})();
+var _rf2=renderFull;renderFull=function(){_rf2();zhRender()};
 /* save helper */
 function saveFile(name,blob,okMsg){
   var done=function(){toast(okMsg||'已儲存')};
