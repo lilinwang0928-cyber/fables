@@ -610,13 +610,14 @@ h2{font-size:clamp(21px,3.4vw,27px)}
   </section>
 
   <!-- WORKSHOP -->
-  <style>.fulltext{display:grid;gap:10px;margin-top:6px}.fulltext .fs{padding:8px 12px;border-left:3px solid var(--crimson);background:var(--crimson-soft);border-radius:6px}.fulltext .fl{font-size:19px;line-height:1.7;font-family:var(--font-en)}</style>
+  <style>.fulltext{display:grid;gap:10px;margin-top:6px}.fulltext .fs{padding:8px 12px;border-left:3px solid var(--crimson);background:var(--crimson-soft);border-radius:6px}.fulltext .fl{font-size:19px;line-height:1.7;font-family:var(--font-en);cursor:pointer;border-radius:6px;padding:0 6px;margin:0 -6px;display:flex;gap:8px;align-items:baseline}.fulltext .fl:hover{background:rgba(255,255,255,.5)}.fulltext .fl .pl{font-size:12px;color:var(--crimson);flex:none;width:1.2em}.fulltext .fl.on{background:rgba(255,196,60,.28)}.fulltext .fl .w{border-radius:4px;padding:0 2px;transition:background .08s}.fulltext .fl .w.on{background:#ffd54a;color:#1d2530}.fulltext .fl:focus-visible{outline:2px solid var(--btn)}.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 6px}.fbar small{color:var(--muted)}</style>
   <section class="stage" id="s-shop" hidden>
     <h2>遇言工作坊</h2>
     <p class="lead">選一首，每個音節上面是語調記號，下面是 SoR專利注音積木。先自己標語調，再「對答案」；聽、哼、唸、錄四件事都做過就蓋一個章。</p>
     <div class="pillbar" id="pills" role="group" aria-label="選擇第幾首"></div>
     <div class="card mt" id="full-card">
       <h3>📖 全文：<span id="full-title"></span></h3>
+      <div class="fbar"><button class="btn sm" id="full-play" type="button">▶ 逐句播放（逐字高亮）</button><button class="btn sm ghost" id="full-stop" type="button">■ 停止</button><small>也可以直接點任何一句，單獨聽那一句。逐字高亮是依字母長度估算的。</small></div>
       <div id="full-text" class="fulltext"></div>
       <div id="aud-wrap" class="mt" hidden>
         <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">🎧 蕭博士朗讀音檔（真人）：先聽一遍，再往下用積木跟著唸。整首與「▶ 整首」鈕播的是這個音檔。逐行「▶ 聽」也是真人音檔（取自「跟讀小助手」網頁的逐句音檔，已內嵌，不需連網）；單字按鈕仍是電腦語音。</p>
@@ -1501,7 +1502,42 @@ function sayLine(n,li,text,done){
 function renderFull(){
   $('#full-title').textContent='第 '+ZH[cur]+' 首 · '+PAIRS[cur-1].t;
   var box=$('#full-text');box.replaceChildren();var ls=lines(cur);
-  STZ.forEach(function(r){var st=h('div',{class:'fs'});for(var li=r[0];li<=r[1];li++)if(ls[li])st.append(h('div',{class:'fl',lang:'en',text:ls[li]}));box.append(st)});
+  STZ.forEach(function(r){var st=h('div',{class:'fs'});for(var li=r[0];li<=r[1];li++)if(ls[li])st.append(fullRow(li,ls[li]));box.append(st)});
+}
+var HLTOK=0,SEQTOK=0;
+function fullRow(li,text){
+  var ws=text.split(/\s+/).filter(Boolean),kids=[h('span',{class:'pl','aria-hidden':'true',text:'▶'})],tx=h('span',null);
+  ws.forEach(function(w,i){if(i)tx.append(' ');tx.append(h('span',{class:'w',text:w}))});
+  kids.push(tx);
+  var row=h('div',{class:'fl',lang:'en',role:'button',tabindex:'0','aria-label':'播放這一句：'+text,onclick:function(){SEQTOK++;stopSay();fullPlay(li)},onkeydown:function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();SEQTOK++;stopSay();fullPlay(li)}}},kids);
+  return row;
+}
+function clearHL(){var q=document.querySelectorAll('#full-text .on');for(var i=0;i<q.length;i++)q[i].classList.remove('on')}
+function fullPlay(li,done){
+  var row=$('#full-text').querySelectorAll('.fl')[li];if(!row){if(done)done();return}
+  var tok=++HLTOK;clearHL();row.classList.add('on');
+  var ws=row.querySelectorAll('.w'),wt=[],tot=0;
+  for(var i=0;i<ws.length;i++){tot+=Math.max(2,ws[i].textContent.replace(/[^A-Za-z]/g,'').length);wt.push(tot)}
+  var n=cur,a=0,b=2;
+  if(LCLIP[n]&&LCLIP[n][li]){a=LCLIP[n][li][0];b=LCLIP[n][li][1]}
+  else if(LR[n]&&LR[n][1][li]){var q=LR[n][1][li];b=q[2]-q[1]+0.06}
+  var seen=null,last=-1;
+  (function tick(){
+    if(tok!==HLTOK)return;
+    var au=clipA;
+    if(au){seen=au;var fr=Math.max(0,Math.min(1,(au.currentTime-a)/Math.max(0.2,b-a))),idx=0;
+      while(idx<wt.length-1&&wt[idx]/tot<fr)idx++;
+      if(idx!==last){if(last>=0)ws[last].classList.remove('on');ws[idx].classList.add('on');last=idx}}
+    else if(seen){clearHL();return}
+    requestAnimationFrame(tick)
+  })();
+  sayLine(n,li,ls0(n,li),function(){if(tok===HLTOK)clearHL();if(done)done()});
+}
+function ls0(n,li){return lines(n)[li]}
+function fullSeq(){
+  var tok=++SEQTOK;stopSay();
+  (function nx(i){if(tok!==SEQTOK||i>=14)return;fullPlay(i,function(){if(tok===SEQTOK)setTimeout(function(){nx(i+1)},300)})})(0);
+  try{P(cur).flags.listen=true;save();renderChecklist()}catch(e){}
 }
 function renderVid(){
   var v=VID[cur],c=$('#vid-card');c.hidden=!v;if(!v)return;
@@ -1533,6 +1569,8 @@ $('#p-all').addEventListener('click',function(){
   speakQueue(ls,0.9,null,function(){P(cur).flags.listen=true;save();renderChecklist()});
 });
 $('#p-stop').addEventListener('click',stopSay);
+$('#full-play').addEventListener('click',fullSeq);
+$('#full-stop').addEventListener('click',function(){SEQTOK++;stopSay();HLTOK++;clearHL()});
 $('#say-toggle').addEventListener('click',function(){var f=P(cur).flags;f.say=!f.say;save();renderChecklist()});
 
 /* ---------- STAMPS ---------- */
