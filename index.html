@@ -572,6 +572,17 @@ html.is-app .page{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 html.is-app #refresh{display:inline-flex}
 html.is-app{-webkit-tap-highlight-color:transparent}
 html.is-app body{overscroll-behavior-y:none}
+
+@media(max-width:560px){
+  .shero{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;padding:12px}
+  .shero .pet img.pbody{width:92px;max-height:110px}
+  .shero .thing{display:none}
+  .shero .bub{padding:10px 12px}
+  .shero .bub .en{font-size:19px;line-height:1.3}.shero .bub .zh{font-size:14px}
+}
+:root[data-theme="dark"] .shero .bub{color:var(--ink);border-color:rgba(255,255,255,.14)}
+.cntbtn{color:var(--ink);background:var(--card)}
+.shero .bub .en .ln{display:inline-block;white-space:nowrap;margin-right:.6em}
 </style>
 </head><body>
 
@@ -1997,7 +2008,7 @@ function renderShopHero(){
     var ls=lines(cur);stopSay();say(ls[0],function(){say(ls[1])})}},bd(p),h('span',{class:'hr','aria-hidden':'true',text:'💛'}));
   box.append(pet,
     h('div',{class:'bub'},h('div',{class:'no',text:'第 '+ZH[cur]+' 首 · '+p.t}),
-      h('div',{class:'en',lang:'en',text:lines(cur)[0]+'　'+lines(cur)[1]}),
+      h('div',{class:'en',lang:'en'},h('span',{class:'ln',text:lines(cur)[0]}),' ',h('span',{class:'ln',text:lines(cur)[1]})),
       h('div',{class:'zh',text:p.za+' 遇見 '+p.zb}),
       h('div',{class:'tip',text:'點一下'+p.za+'，聽牠說話'})),
     h('div',{class:'thing','aria-hidden':'true'},ic(p,'ring')));
@@ -2081,6 +2092,8 @@ $('#reset-go').addEventListener('click',function(){
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function paintTheme(){var d=isDark();$('#theme-txt').textContent=d?'淺色版面':'深色版面';$('.theme-ico').textContent=d?'☀️':'🌙'}
 if(S.theme==='dark'||S.theme==='light')document.documentElement.setAttribute('data-theme',S.theme);
+/* 沒手動選過深淺色時，跟著裝置設定；也把結果寫到 data-theme，讓所有深色專用的樣式都套得到 */
+else{try{var _mq=window.matchMedia('(prefers-color-scheme: dark)');var _ap=function(){if(S.theme==='dark'||S.theme==='light')return;document.documentElement.setAttribute('data-theme',_mq.matches?'dark':'light');try{paintTheme()}catch(e){}};_ap();(_mq.addEventListener?_mq.addEventListener('change',_ap):_mq.addListener(_ap))}catch(e){}}
 (function(){var sel=$('#src-sel');sel.value=srcMode();sel.addEventListener('change',function(){S.src=sel.value;save();stopSay();toast('英文語音：'+sel.options[sel.selectedIndex].text);try{show(S.tab||'home')}catch(e){}})})();
 
 /* ---------- v3: daily check-in, whole-poem recording, backup file, 1-minute tour ---------- */
