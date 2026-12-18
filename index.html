@@ -208,6 +208,16 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .cntbtn{cursor:pointer;font:inherit}.cntbtn[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .cntlist{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px 12px;border-radius:12px;background:var(--sky-soft);font-size:14px;align-items:baseline}
 .cntlist[hidden]{display:none}.cntw .cw{font-weight:700;font-family:var(--font-en)}.cntw small{color:var(--muted)}
+.edk{white-space:nowrap;width:56px}.edr{font-size:13px;color:var(--muted)}
+.edw{background:none;border:0;padding:2px 3px;font:inherit;font-family:var(--font-en);color:var(--ink);text-decoration:underline dotted var(--muted);text-underline-offset:4px;cursor:pointer;border-radius:6px}.edw:hover{background:var(--sky-soft)}
+.edhow{margin:6px 0 10px;padding-left:22px;font-size:14px;line-height:1.7;color:var(--muted)}
+.edbox{background:var(--sky-soft);border-radius:18px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px}
+.edtop{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.edword{text-align:center;font-family:var(--font-en);font-size:38px;font-weight:700;color:var(--ink);min-height:48px}
+.edbtns{justify-content:center;gap:10px}.edb{min-width:76px;font-size:18px}
+.edb.edok{background:var(--leaf);color:#fff;border-color:var(--leaf)}.edb.edno{background:var(--crimson);color:#fff;border-color:var(--crimson)}.edb:disabled{opacity:1}
+.edmsg{margin:0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:14px;line-height:1.6}.edmsg.ok{border-left:5px solid var(--leaf)}.edmsg.no{border-left:5px solid var(--crimson)}.edmsg[hidden]{display:none}
+@media(max-width:560px){.edr{display:block}.tpl .edr{display:table-cell}}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -941,16 +951,25 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <div class="card mt2">
       <h3>-ed 的三種發音</h3>
       <div class="tblwrap"><table class="tpl">
-        <tr><td><b>/t/</b></td><td>helped、touched</td></tr>
-        <tr><td><b>/d/</b></td><td>hugged、played、saved、loved、carried</td></tr>
-        <tr><td><b>/ɪd/</b></td><td>guided、completed</td></tr>
+        <tr><td class="edk"><b>/t/</b></td><td class="edws" data-ed="helped,touched,jumped,looked"></td><td class="edr">字尾是無聲音（p、k、s、sh、ch、f）</td></tr>
+        <tr><td class="edk"><b>/d/</b></td><td class="edws" data-ed="hugged,played,saved,loved,carried"></td><td class="edr">字尾是有聲音（母音、b、g、v、l、m、n、r）</td></tr>
+        <tr><td class="edk"><b>/ɪd/</b></td><td class="edws" data-ed="guided,completed,wanted,needed"></td><td class="edr">字尾本來就是 t 或 d，多一拍</td></tr>
       </table></div>
-      <p class="note">先聽出規律，再看見規則，最後能夠運用。</p>
+      <p class="note">點任何一個字就能聽。先聽出規律，再看見規則，最後能夠運用。</p>
       <h3 class="mt">分類小遊戲</h3>
-      <p>聽一聽、看一看，這個字的 -ed 唸哪一種？</p>
-      <div class="big-s" id="ed-word" style="text-align:center"></div>
-      <div class="row" style="justify-content:center" id="ed-btns"></div>
-      <p class="pill" id="ed-msg" role="status" style="margin-top:12px" hidden></p>
+      <ol class="edhow">
+        <li>按「▶ 再聽一次」聽這個字（題目出現時會自動唸一次）。</li>
+        <li>注意字尾 -ed 的聲音：是輕輕的 /t/、帶聲的 /d/，還是多一拍的 /ɪd/？</li>
+        <li>按下你的答案，會告訴你對錯和原因，再按「下一題」。一輪 10 題。</li>
+      </ol>
+      <div class="edbox">
+        <div class="edtop"><span id="ed-prog">第 1 / 10 題</span><span id="ed-score">答對 0</span></div>
+        <div class="edword" id="ed-word" lang="en"></div>
+        <div class="row" style="justify-content:center"><button class="btn sm ghost" type="button" id="ed-play">▶ 再聽一次</button><button class="btn sm ghost" type="button" id="ed-slow">🐢 慢速</button></div>
+        <div class="row edbtns" id="ed-btns"></div>
+        <p class="edmsg" id="ed-msg" role="status" hidden></p>
+        <div class="row" style="justify-content:center"><button class="btn" type="button" id="ed-next" hidden>下一題 ▶</button></div>
+      </div>
     </div>
 
     <div class="card mt">
@@ -2660,45 +2679,65 @@ $('#rb-check').addEventListener('click',function(){
 /* ---- find ---- */
 var FD={ln:11,mask:false};
 var VERBS=[['help','helped','helping'],['save','saved','saving'],['guide','guided','guiding'],['hold','held','holding'],['carry','carried','carrying'],['love','loved','loving']];
-var EDW=[['helped','/t/'],['touched','/t/'],['hugged','/d/'],['played','/d/'],['saved','/d/'],['loved','/d/'],['carried','/d/'],['guided','/ɪd/'],['completed','/ɪd/']];
-var ED={cur:null,ok:0,n:0};
-function wkey(w){return w.replace(/[^A-Za-z']/g,'').toLowerCase()}
+var EDW=[['helped','/t/','help 字尾 p 是無聲音'],['touched','/t/','touch 字尾 ch 是無聲音'],['jumped','/t/','jump 字尾 p 是無聲音'],['looked','/t/','look 字尾 k 是無聲音'],['washed','/t/','wash 字尾 sh 是無聲音'],['kissed','/t/','kiss 字尾 s 是無聲音'],
+['hugged','/d/','hug 字尾 g 是有聲音'],['played','/d/','play 字尾是母音，有聲'],['saved','/d/','save 字尾 v 是有聲音'],['loved','/d/','love 字尾 v 是有聲音'],['carried','/d/','carry 字尾是母音，有聲'],['smiled','/d/','smile 字尾 l 是有聲音'],['cleaned','/d/','clean 字尾 n 是有聲音'],
+['guided','/ɪd/','guide 字尾是 d，要多一拍'],['completed','/ɪd/','complete 字尾是 t，要多一拍'],['wanted','/ɪd/','want 字尾是 t，要多一拍'],['needed','/ɪd/','need 字尾是 d，要多一拍'],['painted','/ɪd/','paint 字尾是 t，要多一拍']];
+var ED={cur:null,ok:0,n:0,q:[]};
+function fdKey(w){return w.replace(/[^A-Za-z']/g,'').toLowerCase()}
 function findRender(){
   var ln=FD.ln;
   var pb=$('#fd-pills');pb.replaceChildren();
   for(var i=0;i<14;i++)(function(i){pb.append(h('button',{class:'pn',type:'button','aria-pressed':i===ln?'true':'false',text:'第 '+(i+1)+' 行',onclick:function(){FD.ln=i;findRender()}}))})(i);
   $('#fd-ln').textContent=String(ln+1);
   var cnt={};
-  for(var n=1;n<=14;n++){var seen={};lines(n)[ln].split(' ').forEach(function(w){var k=wkey(w);if(k&&!seen[k]){seen[k]=1;cnt[k]=(cnt[k]||0)+1}})}
+  for(var n=1;n<=14;n++){var seen={};lines(n)[ln].split(' ').forEach(function(w){var k=fdKey(w);if(k&&!seen[k]){seen[k]=1;cnt[k]=(cnt[k]||0)+1}})}
   var tb=$('#fd-body');tb.replaceChildren();
   for(n=1;n<=14;n++)(function(n){
     var text=lines(n)[ln],p=PAIRS[n-1],td=h('td',{class:'enline'});
     text.split(' ').forEach(function(w,j){
-      var rare=(cnt[wkey(w)]||0)<=3;
-      var node=rare?h('b',{text:w}):h('span',{class:FD.mask?'fx':'',text:FD.mask?'＿'.repeat(Math.max(2,wkey(w).length)):w});
+      var rare=(cnt[fdKey(w)]||0)<=3;
+      var node=rare?h('b',{text:w}):h('span',{class:FD.mask?'fx':'',text:FD.mask?'＿'.repeat(Math.max(2,fdKey(w).length)):w});
       if(j)td.append(' ');td.append(node);
     });
     tb.append(h('tr',null,h('td',{class:'emo'},ic(p,'big')),h('td',{text:'第 '+ZH[n]+' 首'}),td,
       h('td',null,h('button',{class:'btn sm ghost',text:'▶',title:vtag(text),'aria-label':'聽這一行',onclick:function(){sayLine(n,ln,text)}}))));
   })(n);
 }
+function edSay(slow){if(!ED.cur)return;try{stopSay()}catch(e){}if(slow&&'speechSynthesis' in window){var u=new SpeechSynthesisUtterance(ED.cur[0]);u.lang='en-US';u.rate=.6;try{var v=pickVoice();if(v)u.voice=v}catch(e){}speechSynthesis.speak(u)}else say(ED.cur[0])}
+function edStart(){var L=EDW.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}ED.q=L.slice(0,10);ED.ok=0;ED.n=0;edNew()}
 function edNew(){
-  var c;do{c=EDW[Math.floor(Math.random()*EDW.length)]}while(ED.cur&&c[0]===ED.cur[0]);
-  ED.cur=c;$('#ed-word').textContent=c[0];
-  var m=$('#ed-msg');m.hidden=true;
+  if(!ED.q.length){edEnd();return}
+  var c=ED.q.shift();ED.cur=c;ED.ans=false;
+  $('#ed-word').textContent=c[0];$('#ed-prog').textContent='第 '+(ED.n+1)+' / 10 題';$('#ed-score').textContent='答對 '+ED.ok;
+  $('#ed-msg').hidden=true;$('#ed-next').hidden=true;
   var bx=$('#ed-btns');bx.replaceChildren();
-  ['/t/','/d/','/ɪd/'].forEach(function(s){bx.append(h('button',{class:'btn',type:'button',text:s,onclick:function(){
-    ED.n++;var ok=s===c[1];if(ok)ED.ok++;
-    m.hidden=false;m.textContent=(ok?'答對了！':'這個是 '+c[1]+'。')+' '+c[0]+' 的 -ed 唸 '+c[1]+'（目前 '+ED.ok+' / '+ED.n+'）';
-    say(c[0]);
-    setTimeout(function(){edNew();m.hidden=false},1600);
-  }}))});
+  ['/t/','/d/','/ɪd/'].forEach(function(s){var b=h('button',{class:'btn edb',type:'button',text:s,onclick:function(){
+    if(ED.ans)return;ED.ans=true;ED.n++;var ok=s===c[1];if(ok)ED.ok++;
+    bx.querySelectorAll('button').forEach(function(x){x.disabled=true;if(x.textContent===c[1])x.classList.add('edok');else if(x===b)x.classList.add('edno')});
+    var m=$('#ed-msg');m.hidden=false;m.className='edmsg '+(ok?'ok':'no');
+    m.textContent=(ok?'✔ 答對了！':'✘ 這個是 '+c[1]+'。')+c[2]+'，所以 '+c[0]+' 的 -ed 唸 '+c[1]+'。';
+    $('#ed-score').textContent='答對 '+ED.ok;
+    var nx=$('#ed-next');nx.hidden=false;nx.textContent=ED.q.length?'下一題 ▶':'看成績';
+    edSay();
+  }});bx.append(b)});
+  setTimeout(function(){edSay()},250);
 }
+function edEnd(){
+  ED.cur=null;$('#ed-word').textContent=ED.ok+' / 10';$('#ed-prog').textContent='這一輪完成';
+  $('#ed-btns').replaceChildren();var m=$('#ed-msg');m.hidden=false;m.className='edmsg '+(ED.ok>=8?'ok':'');
+  m.textContent=ED.ok>=8?'太厲害了！-ed 三種發音你都聽得出來。':'再玩一輪，先點上面表格的字多聽幾次，會更準。';
+  if(ED.ok>=8){S.done.ed=1;save()}
+  var nx=$('#ed-next');nx.hidden=false;nx.textContent='再玩一輪';
+}
+$('#ed-play').addEventListener('click',function(){edSay()});
+$('#ed-slow').addEventListener('click',function(){edSay(true)});
+$('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
+document.querySelectorAll('.edws').forEach(function(td){td.dataset.ed.split(',').forEach(function(w,i){if(i)td.append('、');td.append(h('button',{class:'edw',type:'button',lang:'en',text:w,onclick:function(){try{stopSay()}catch(e){}say(w)}}))})});
 renders.find=function(){
   $('#fd-mask').checked=FD.mask;findRender();
   var vb=$('#vb-body');vb.replaceChildren();
   VERBS.forEach(function(v){vb.append(h('tr',null,h('td',{text:v[0]}),h('td',{text:v[1]}),h('td',{text:v[2]}),h('td',null,h('button',{class:'btn sm ghost',text:'▶',onclick:function(){say(v[0]+', '+v[1]+', '+v[2])},'aria-label':'唸這組動詞'}))))});
-  if(!ED.cur)edNew();
+  if(!ED.cur&&!ED.n)edStart();
 };
 $('#fd-mask').addEventListener('change',function(){FD.mask=this.checked;findRender()});
 
