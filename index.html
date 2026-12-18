@@ -992,9 +992,9 @@ function ctx(){
 function hum(seq,done){
   var a=ctx();if(!a){toast('這個瀏覽器不支援哼唱示範');return}
   if(!seq.length){toast('這句還沒有音節可哼');return}
-  var t=a.currentTime+0.05;
+  var t=a.currentTime+0.12;
   seq.forEach(function(m){
-    var sp=m===4?{f:392,d:.44,g:.32,gl:-70}:m===1?{f:311,d:.3,g:.24,gl:0}:{f:220,d:.2,g:.1,gl:0};
+    var sp=m===4?{f:392,d:.44,g:.38,gl:-70}:m===1?{f:311,d:.3,g:.3,gl:0}:{f:220,d:.22,g:.22,gl:0};
     var o=a.createOscillator(),g=a.createGain();
     o.type='triangle';o.frequency.setValueAtTime(sp.f,t);
     if(sp.gl)o.frequency.linearRampToValueAtTime(sp.f+sp.gl,t+sp.d);
@@ -1383,7 +1383,7 @@ function lineRow(n,li,text){
   var key=n+':'+li;
   var acts=h('div',{class:'acts'},
     h('button',{class:'btn sm',text:hasLine(n,li)?'▶ 聽（真人）':'▶ 聽（電腦語音・'+MODES[mode()].name+'）',onclick:function(){sayLine(n,li,text);p.flags.listen=true;save();renderChecklist()}}),
-    h('button',{class:'btn sm ghost',text:'🎵 哼',onclick:function(){hum(seqD(n,li,marks));p.flags.hum=true;save();renderChecklist()}}),
+    h('button',{class:'btn sm ghost',text:'🎵 哼',onclick:function(){var any=false;for(var k in marks){if(marks[k])any=true}var mk=any?marks:refMarks(n,li);toast(any?'哼出你標的語調…':'你還沒標記，先哼標準語調給你聽…');hum(seqD(n,li,mk));p.flags.hum=true;save();renderChecklist()}}),
     h('button',{class:'btn sm ghost'+(EXPN[key]?' on':''),text:'🔍 自然語流',onclick:function(){EXPN[key]=!EXPN[key];renderStanzas()}}),
     h('button',{class:'btn sm ghost'+(CHK[key]?' on':''),text:'✔ 對答案',onclick:function(){CHK[key]=!CHK[key];renderStanzas()}}),
     h('button',{class:'btn sm ghost',text:'參考語調',onclick:function(){p.marks[li]=refMarks(n,li);CHK[key]=false;save();renderStanzas()}}),
