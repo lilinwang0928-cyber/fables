@@ -53,7 +53,7 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .stage{display:block}
 .lead{color:var(--muted);max-width:62ch;margin-top:6px}
 .stage>h2{margin-bottom:2px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:18px}
 .card{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card);min-width:0}
 .card.tint-gold{background:var(--gold-soft);border-color:transparent}
 .card.tint-sky{background:var(--sky-soft);border-color:transparent}
@@ -75,7 +75,7 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .m.n1{border:1.5px solid var(--leaf);color:var(--leaf);background:var(--leaf-soft)}
 .m.n4{border:1.5px solid var(--crimson);color:var(--crimson);background:var(--crimson-soft)}
 .m.static{cursor:default}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-top:12px}
 .legend .it{display:flex;gap:12px;align-items:flex-start}
 .legend .it p{margin:0;color:var(--muted);font-size:14px}
 .legend .it b{color:var(--ink)}
@@ -90,7 +90,7 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .chip.sel{border-color:var(--crimson);background:var(--crimson-soft)}
 .chip.ok{border-color:var(--leaf);background:var(--leaf-soft)}
 .chip.bad{border-color:var(--crimson);background:var(--crimson-soft)}
-.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}
 .bucket{border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--card)}
 .bucket.ready{border-color:var(--crimson)}
 .bucket .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -306,7 +306,7 @@ label.ck{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-size
 .cs ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7}
 .cs .tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:999px;margin-right:4px;border:1px solid var(--line)}
 /* sound cards + quiz */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px;margin-top:14px}
 .sc{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
 .sc h3{font-family:var(--font-en);font-size:19px}
 .sc p{color:var(--muted);font-size:14px;margin:0}
@@ -441,7 +441,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--leaf),var(--gold));border-radius:99px}
 .lsrow .ph{font-size:12.5px;color:var(--muted);margin-top:4px;grid-column:1/-1}
 @media (max-width:640px){.lsrow{grid-template-columns:1fr auto}.lsrow .bwrap{grid-column:1/-1}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin-top:14px}
 /* chunk lab */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .opt2{appearance:none;font:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px}
@@ -517,7 +517,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
 .tabs.sr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 .tabs.sl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
 .tabs.sl.sr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 14px}
+.cta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:0 0 14px}
 .cta .ct{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,var(--sky-soft),var(--gold-soft));text-align:left;font:inherit;color:var(--ink);cursor:pointer;appearance:none}
 .cta .ct:hover{border-color:var(--btn)}.cta .ct .ico{width:54px;height:54px;flex:none}
 .cta .ct small{display:block;color:var(--muted);font-size:12px}.cta .ct b{display:block;font-size:16px;margin:1px 0}.cta .ct span.go{color:var(--btn);font-weight:700;font-size:13px}
@@ -531,6 +531,32 @@ h2{font-size:clamp(21px,3.4vw,27px)}
 .stage>h2{border-bottom:3px solid var(--gold-soft)}
 .lead{line-height:1.75}
 @media(max-width:560px){.mast{gap:10px}.tabs{border-radius:12px}}
+</style>
+<style>
+/* ---- 手機版面整理 ---- */
+.two>*{min-width:0}.two input[type=text],.two input:not([type]){width:100%;max-width:100%;box-sizing:border-box}
+.wkt td:last-child .btn,.wkt td:first-child{white-space:nowrap}
+#fd-body td:nth-child(2){white-space:nowrap}
+@media(max-width:560px){
+  .mast{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:14px 16px 12px;gap:2px 12px;border-radius:18px}
+  .mast .glyph{font-size:50px;line-height:1;grid-row:1}
+  .mast .eyebrow,.mast .stats{display:none}
+  .mast h1{font-size:26px;margin:0}.mast .sub{font-size:13px;margin-top:2px}
+  .mast .tools{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:6px;margin-top:8px;align-items:center}
+  .mast .tools .srcsel{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px}
+  .mast .tools .srcsel span{white-space:nowrap;font-size:12px}.mast .tools .srcsel select{min-width:0;flex:1;width:auto}
+  .mast .tools .btn{flex:none;padding-left:10px;padding-right:10px}
+  .mast .tl,#theme-txt{display:none}
+  .wkt thead{display:none}
+  .wkt tr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .wkt td{display:block;border:0!important;padding:0!important}
+  .wkt td:nth-child(3),.wkt td:nth-child(4){grid-column:1/-1;font-size:13px;color:var(--muted)}
+  .wkt td:nth-child(3)::before{content:"聲音｜";color:var(--ink);font-weight:700}
+  .wkt td:nth-child(4)::before{content:"語言｜";color:var(--ink);font-weight:700}
+  .wkt td:nth-child(5){grid-column:3;grid-row:1}
+  #fd-body td.emo .ico{width:30px;height:30px}
+  #fd-body td:nth-child(2){font-size:12px}
+}
 </style>
 </head><body>
 
@@ -547,8 +573,8 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <div class="tools">
       <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">真人</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
       <button class="btn sm ghost" id="theme-btn" aria-label="切換深色或淺色版面"><span class="theme-ico" aria-hidden="true">🌙</span> <span id="theme-txt">深色版面</span></button>
-      <button class="btn sm ghost" id="tour-btn" aria-label="1 分鐘導覽">？ 導覽</button>
-      <button class="btn sm ghost" id="refresh" aria-label="重新整理這一頁">↻ 重新整理</button>
+      <button class="btn sm ghost" id="tour-btn" aria-label="1 分鐘導覽">？<span class="tl"> 導覽</span></button>
+      <button class="btn sm ghost" id="refresh" aria-label="重新整理這一頁">↻<span class="tl"> 重新整理</span></button>
     </div>
   </header>
 
@@ -628,7 +654,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
   <section class="stage" id="s-map" hidden>
     <h2>16 週學習地圖</h2>
     <p class="lead">一週一篇，14 週走完 14 篇，再加兩週：第 15 週跨篇比較，第 16 週寫出自己的遇言。每次集中修整一到兩個聲音就好。</p>
-    <div class="tblwrap mt"><table class="tpl">
+    <div class="tblwrap mt"><table class="tpl wkt">
       <thead><tr><th>週次</th><th>遇言主角</th><th>聲音練習重點</th><th>語言學習重點</th><th></th></tr></thead>
       <tbody id="wk-body"></tbody>
       <tbody>
@@ -2504,7 +2530,7 @@ function cardDefs(){
   var st=Object.keys(S.stamps||{}).length,days=Object.keys(dkData()).length,ls=longestStreak(),recs=0;
   for(var n=1;n<=14;n++){if(S.poems&&S.poems[n]&&S.poems[n].flags&&S.poems[n].flags.rec)recs++}
   var wr=0;try{var W=(S.big&&S.big.w)||{};Object.keys(W).forEach(function(k){if(W[k]&&W[k].trim())wr++})}catch(e){}
-  var cr=0;try{Object.keys(S.create||{}).forEach(function(k){var v=S.create[k];if(v&&(typeof v==='string'?v.trim():JSON.stringify(v).length>20))cr++})}catch(e){}
+  var cr=(S.create&&Array.isArray(S.create.l)&&S.create.l.filter(function(x){return String(x||'').trim()}).length>=4)?1:0;
   var wkFull=false;try{var P=plan();for(var w=1;w<=52&&!wkFull;w++){var mon=addD(fromIso(P.start),(w-1)*7),pl=0,dn=0;if(mon>new Date())break;for(var i=0;i<7;i++){var d=addD(mon,i),x=plDay(d);if(x&&x.practice){pl++;if(plDoneOn(d))dn++}}if(pl&&dn>=pl)wkFull=true}}catch(e){}
   var L=[];
   PAIRS.forEach(function(p){L.push({id:'an'+p.n,kind:'animal',r:p.n===14?3:2,poem:p.n,t:p.a+' ＆ '+p.b,d:'第 '+ZH[p.n]+' 首蓋章',got:!!S.stamps[p.n]})});
@@ -2518,7 +2544,7 @@ function cardDefs(){
   A('pr',1,'🎯','配對高手','完成一次十四對配對挑戰',!!S.done.pairs,S.done.pairs?1:0,1);A('pr0',2,'💯','零失誤','配對挑戰一次都沒配錯',S.matchBest===0,S.matchBest===0?1:0,1);
   A('bg1',1,'🧭','大遇言探險家','使用擴寫或默寫練習',!!S.done.big,S.done.big?1:0,1);A('bg10',2,'✍️','小作家','在擴寫默寫寫下 10 句',wr>=10,wr,10);
   A('wk',2,'📆','週週不缺','一週的計畫練習日全部打卡',wkFull,wkFull?1:0,1);
-  A('cr',2,'🌈','我的遇言','在創作坊寫下自己的遇言',cr>=1,cr,1);
+  A('cr',2,'🌈','我的遇言','在創作坊寫下至少 4 行自己的遇言',cr>=1,cr,1);
   return L;
 }
 function cardEl(c,opts){
