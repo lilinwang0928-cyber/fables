@@ -1448,6 +1448,7 @@ function playK(uri,done,fail){
   var p=au.play();if(p&&p.catch)p.catch(function(){if(au.onerror)au.onerror()});
 }
 function say(text,done,noReal){
+  if(/^\s*the[.!?]?\s*$/i.test(String(text)))text='the mouse'; /* 單獨的 the 一律唸 the mouse（不再截切） */
   var m=srcMode(),k=normT(text);
   if(m==='real'&&!noReal){var f=findLine(text);if(f){sayLine(f[0],f[1],text,done);return}}
   if(m==='kokoro'&&KD[k]){playK(KD[k],done,function(){sayTTS(text,done)});return}
@@ -1480,7 +1481,7 @@ function theCut(done){
   setTimeout(function(){try{ss.speak(u)}catch(e){}},60);
   setTimeout(function(){if(!fin&&!cut&&curU===u&&!ss.speaking){end()}},2500);
 }
-function weakSay(k,rate,done){if(k==='the'&&srcMode()!=='gb'){theCut(done)}else speak(RESP[k],rate,done)}
+function weakSay(k,rate,done){if(k==='the'){speak('the mouse',rate,done)}else speak(RESP[k],rate,done)}
 function sayTTS(text,done){
   var m=MODES[mode()];queueStop=false;
   if(m.word){
@@ -1489,7 +1490,7 @@ function sayTTS(text,done){
       if(queueStop)return;
       if(i>=ws.length){if(done)done();return}
       var wk=weakKey(ws[i],ws[i+1]),cb=function(){setTimeout(next,650)};i++;
-      if(wk)weakSay(wk,m.rate,cb);else speak(ws[i-1],m.rate,cb);
+      if(wk==='the'&&ws[i]){var nx=ws[i];i++;speak('the '+nx,m.rate,cb)}else if(wk)weakSay(wk,m.rate,cb);else speak(ws[i-1],m.rate,cb);
     })();
   }else{var wk=weakKey(text.trim());if(wk&&text.trim().split(/\s+/).length===1)weakSay(wk,m.rate,done);else speak(text,m.rate,done)}
 }
