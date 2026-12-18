@@ -1,0 +1,30 @@
+{
+ "name": "言所遇言互動學習單",
+ "short_name": "言所遇言",
+ "description": "十四則遇言發音團練：從聲音到語感，從模仿到創作",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fbf8f2",
+ "theme_color": "#1f5f63",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
