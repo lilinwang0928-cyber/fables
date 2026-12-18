@@ -149,6 +149,25 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .bws .bwit .bwmdl{font-family:var(--font-en);color:var(--ink);background:var(--leaf-soft);border-radius:8px;padding:6px 10px;margin-top:6px}
 .bighead{display:flex;gap:18px;align-items:center;margin:8px 0 14px}.bighead img{width:150px;height:auto;border-radius:16px;flex:none;box-shadow:var(--shadow,0 4px 14px rgba(0,0,0,.15))}
 @media(max-width:560px){.bighead{flex-direction:column;align-items:flex-start}.bighead img{width:120px}}
+.plrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0}.plrow input,.plrow select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.pldays{display:flex;gap:6px;flex-wrap:wrap}.pldays button{appearance:none;font:inherit;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pldays button[aria-pressed="true"]{background:var(--teal,#1f5a5e);color:#fff;border-color:transparent}
+.plsum{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.plhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.plhead h3{margin:0;flex:1;min-width:180px}
+.plday{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:8px;background:var(--card)}
+.plday.today{border-color:var(--crimson);box-shadow:0 0 0 2px var(--crimson-soft)}.plday.rest{opacity:.55}.plday.done{background:var(--leaf-soft);border-color:var(--leaf)}
+.plday .dt{font-weight:700;font-size:14px}.plday .dt small{display:block;font-weight:400;color:var(--muted)}
+.plday .tk{font-size:14px}.plday .tk b{color:var(--crimson)}.plday .act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.plcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}.plcal .hd{font-size:12px;color:var(--muted);text-align:center}
+.plcal .c{min-height:62px;border:1px solid var(--line);border-radius:10px;padding:4px;background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink)}
+.plcal .c.off{visibility:hidden}.plcal .c.plan{background:var(--sky-soft,#e6f1f3)}.plcal .c.done{background:var(--leaf-soft);border-color:var(--leaf)}
+.plcal .c.today{border:2px solid var(--crimson)}.plcal .c.sel{outline:2px solid var(--teal,#1f5a5e)}
+.plcal .c .n{font-size:12px}.plcal .c .ico{width:22px;height:22px}.plcal .c .ck{font-size:12px;color:var(--leaf)}
+.plyr{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin:8px 0}
+.plyr .wk{appearance:none;font:inherit;border:1px solid var(--line);border-radius:10px;padding:4px 2px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px}
+.plyr .wk .ico{width:22px;height:22px}.plyr .wk.done{background:var(--leaf-soft);border-color:var(--leaf)}.plyr .wk.part{background:#fff3d6;border-color:#d6ad50}.plyr .wk.miss{background:var(--crimson-soft)}.plyr .wk.cur{outline:2px solid var(--crimson)}
+.plrd{margin:14px 0 2px;font-weight:700}.plmo{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.plmo div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:13px}.plmo b{display:block;font-size:14px}
+@media(max-width:560px){.plday{grid-template-columns:1fr}.plday .act{justify-content:flex-start}}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--teal,var(--ink))}
@@ -462,6 +481,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <button class="tab" data-target="big">大遇言</button>
     <button class="tab" data-target="create">創作坊</button>
     <span class="tg">成果</span>
+    <button class="tab" data-target="plan">學習日程</button>
     <button class="tab" data-target="stamps">成果檢核</button>
   </nav>
 
@@ -903,6 +923,27 @@ h2{font-size:clamp(21px,3.4vw,27px)}
   </section>
 
   <!-- STAMPS -->
+  <section class="stage" id="s-plan" hidden>
+    <h2>學習日程：週、月、年規劃</h2>
+    <p class="lead">先決定從哪一天開始、每週練哪幾天、每次多久，系統會排出一整年的建議日程：第一輪認識與跟讀（16 週）、第二輪大遇言深化、第三輪創作與分享。每天做完可以直接打卡。</p>
+    <div class="card">
+      <h3>① 我的計畫</h3>
+      <div class="plrow"><label>開始日期　<input type="date" id="pl-start"></label><small>會自動對齊到那一週的星期一</small></div>
+      <div class="plrow"><span>每週練習日</span><span id="pl-days" class="pldays" role="group" aria-label="每週練習日"></span></div>
+      <div class="plrow"><label>每次　<select id="pl-min"><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option></select> 分鐘</label>
+        <button class="btn sm" type="button" id="pl-today">從這一週開始</button>
+        <button class="btn sm ghost" type="button" id="pl-ics">📆 匯出到行事曆（.ics）</button></div>
+      <div id="pl-sum" class="plsum"></div>
+    </div>
+    <div class="zbarb" role="group" aria-label="切換週月年" style="margin-top:14px">
+      <button class="btn sm" type="button" data-pv="w" aria-pressed="true">週</button>
+      <button class="btn sm ghost" type="button" data-pv="m" aria-pressed="false">月</button>
+      <button class="btn sm ghost" type="button" data-pv="y" aria-pressed="false">年</button>
+    </div>
+    <div class="card" id="pl-view"></div>
+    <p class="note">這份日程是依照 16 週學習地圖與「大遇言」章節排出的建議，每一輪的內容可以依學生進度自行調整。換了開始日期或練習日，整年日程會跟著重排。</p>
+  </section>
+
   <section class="stage" id="s-stamps" hidden>
     <h2>成果檢核</h2>
     <p class="lead" id="stamp-lead"></p>
@@ -1808,7 +1849,7 @@ renders.stamps=function(){
     box.append(h('button',{class:'seal'+(got?' got':''),'aria-label':'第'+ZH[p.n]+'首'+(got?'已蓋章':'未蓋章'),onclick:function(){cur=p.n;show('shop')}},
       h('div',{class:'ring'},ic(p,'ring')),h('b',{text:'第 '+ZH[p.n]+' 首'}),h('small',{text:got||p.t})));
   });
-  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{}};
+  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{},plan:S.plan||{}};
   $('#exp').value=JSON.stringify(data);
 };
 $('#exp-copy').addEventListener('click',function(){
@@ -1821,7 +1862,7 @@ function doImport(txt){
   try{
     var d=JSON.parse(txt);
     if(!d||typeof d!=='object')throw new Error('x');
-    ['stamps','done','poems','ls','assess','create','daily','big'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
+    ['stamps','done','poems','ls','assess','create','daily','big','plan'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
     if(typeof d.quizBest==='number')S.quizBest=Math.max(S.quizBest||0,d.quizBest);
     if(Array.isArray(d.chunks))S.chunks=d.chunks.filter(function(c){return c&&typeof c.t==='string'}).slice(0,30);
     save();m.textContent='匯入完成';renders.stamps();
@@ -1832,7 +1873,7 @@ var resetArmed=false;
 $('#reset-go').addEventListener('click',function(){
   var m=$('#imp-msg');m.hidden=false;
   if(!resetArmed){resetArmed=true;m.textContent='再按一次「清除全部進度」才會清除';setTimeout(function(){resetArmed=false},4000);return}
-  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};S.big={};save();resetArmed=false;m.textContent='已清除';renders.stamps();
+  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};S.big={};S.plan={};save();resetArmed=false;m.textContent='已清除';renders.stamps();
 });
 
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
@@ -2100,6 +2141,160 @@ document.querySelectorAll('[data-bv]').forEach(function(b){b.addEventListener('c
 document.querySelectorAll('[data-bm]').forEach(function(b){b.addEventListener('click',function(){BG.m=b.dataset.bm;bgWrite()})});
 $('#big-play').addEventListener('click',function(){bgStop();bgPlayAll()});
 $('#big-stop').addEventListener('click',bgStop);
+/* ---------- 學習日程（週／月／年）---------- */
+var PL_WD=['一','二','三','四','五','六','日'];
+var PL_SEL={1:[3],2:[0,3],3:[0,3,5],4:[0,1,3,5],5:[0,1,2,3,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+var PLV={v:'w',w:1,m:null,sel:null};
+function fromIso(t){var a=String(t).split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function addD(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x}
+function mondayOf(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function plan(){
+  if(!S.plan||typeof S.plan!=='object')S.plan={};var P=S.plan;
+  if(!P.start)P.start=iso(mondayOf(new Date()));
+  if(!Array.isArray(P.days)||!P.days.length)P.days=[0,1,2,3,4];
+  if(!P.min)P.min=15;
+  return P;
+}
+function plWeekOf(d){var P=plan(),st=fromIso(P.start);return Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-st)/604800000+1e-6)+1}
+function plWeek(w){ /* 第 w 週的主題與 7 個建議任務 */
+  var T=function(t,tab,poem){return {t:t,tab:tab,poem:poem||0}};
+  if(w<=14){var p=PAIRS[w-1],wk=WEEKS[w-1];return {round:1,title:'第 '+ZH[w]+' 首 '+p.a+' ＆ '+p.b,sub:'聲音：'+wk[2]+'　語言：'+wk[3],poem:w,tasks:[
+    T('聽全文與蕭博士朗讀，跟著逐句聽','shop',w),T('用積木看發音，標語調記號、哼一哼','tone',w),T('咬字練功房：練「'+wk[2]+'」相關的字','sound',w),
+    T('整首跟讀並錄音，回放比較','shop',w),T('語塊實驗室：換掉主角造句','chunk',w),T('十四對配對挑戰＋小測驗','pairs',w),T('輕鬆複習：全篇朗讀聽一遍','home',w)]}}
+  if(w===15)return {round:1,title:'遇言大發現',sub:'跨篇比較、語塊歸納',poem:0,tasks:[T('選一行，比較 14 篇哪些字不變','find'),T('語塊實驗室：歸納反覆出現的語塊','chunk'),T('配對挑戰：隨機抽 7 組','pairs'),T('讀「大遇言」的 14 步骨架','big'),T('挑 3 首最喜歡的再聽一遍','home'),T('十四對看圖說英文','pairs'),T('休息或自由聽','home')]};
+  if(w===16)return {round:1,title:'我的遇言',sub:'自創十四行詩，朗誦與發表',poem:0,tasks:[T('創作坊：選一個動物和一個東西','create'),T('寫前 7 行','create'),T('寫後 7 行並修改','create'),T('錄音朗誦，回放修正','create'),T('發表給家人或同學聽','create'),T('成果檢核：蓋章','stamps'),T('慶祝一下！','home')]};
+  if(w<=32){var n=w-16;if(n<=14){var q=PAIRS[n-1];return {round:2,title:'大遇言：'+q.a+' ＆ '+q.b,sub:'把 14 行長成一篇故事',poem:n,tasks:[
+    T('讀「長大版」，看紅字對照原詩','big',n),T('逐句朗讀長大版','big',n),T('看 14 步骨架，圈出連接詞','big',n),T(n===1?'擴寫：看短句寫長句':'在紙上用 14 步骨架寫這首的長句','big',n),T(n===1?'默寫：遮住範例憑記憶寫':'默寫其中 5 句','big',n),T('回頭用積木與語調唸短詩','shop',n),T('整首錄音回放','shop',n)]}}
+    if(n===15)return {round:2,title:'語塊與關鍵字',sub:'整理 14 篇的關鍵字對照',poem:0,tasks:[T('看十四篇關鍵字對照表','big'),T('語塊實驗室','chunk'),T('遇言大發現','find'),T('配對挑戰','pairs'),T('複習最難的 3 首','shop'),T('全篇朗讀','home'),T('休息','home')]};
+    return {round:2,title:'第二輪成果',sub:'錄音與備份',poem:0,tasks:[T('挑一首整首錄音','shop'),T('回放並自評','shop'),T('匯出備份檔','stamps'),T('看打卡紀錄','stamps'),T('成果檢核','stamps'),T('分享給朋友','home'),T('休息','home')]}}
+  if(w<=48){var m=w-32;if(m<=14){var r=PAIRS[m-1];return {round:3,title:'創作與分享：'+r.a+' ＆ '+r.b,sub:'複習這首，再仿寫自己的版本',poem:m,tasks:[
+    T('全篇朗讀，輕鬆複習','shop',m),T('語調哼唱，唱出自然語流','tone',m),T('語塊實驗室：換掉主角','chunk',m),T('創作坊：仿這首的句型，換成自己的動物與東西','create',m),T('改寫並錄音','create',m),T('念給一個人聽','create',m),T('休息','home',m)]}}
+    if(m===15)return {round:3,title:'遇言大發現（二）',sub:'再比一次，看看有什麼新發現',poem:0,tasks:[T('遇言大發現','find'),T('語塊實驗室','chunk'),T('配對挑戰','pairs'),T('大遇言骨架','big'),T('挑最愛的一首','home'),T('全篇朗讀','home'),T('休息','home')]};
+    return {round:3,title:'我的遇言發表',sub:'選一首自創作品，正式發表',poem:0,tasks:[T('選出最滿意的一首','create'),T('修改定稿','create'),T('錄音','create'),T('發表','create'),T('蓋章','stamps'),T('慶祝','home'),T('休息','home')]}}
+  var k=w-48;return {round:4,title:'年度回顧',sub:'整理一年的成果',poem:0,tasks:[T('看成果檢核與打卡紀錄','stamps'),T('匯出備份檔','stamps'),T('挑最愛的三首重聽','home'),T('讀一篇長大版','big'),T('創作一首新的','create'),T('寫下這一年的收穫','stamps'),T('休息','home')]};
+}
+function plDay(d){ /* d: Date → {w,wd,practice,task,info} 或 null */
+  var w=plWeekOf(d);if(w<1||w>52)return null;
+  var P=plan(),wd=(d.getDay()+6)%7,info=plWeek(w),sel=P.days.slice().sort(),pi=sel.indexOf(wd);
+  if(pi<0)return {w:w,wd:wd,practice:false,info:info};
+  var pick=PL_SEL[Math.min(7,sel.length)],idx=pick[Math.min(pi,pick.length-1)];
+  return {w:w,wd:wd,practice:true,task:info.tasks[idx],info:info};
+}
+function plGo(t){if(t.poem){cur=t.poem;if(t.tab==='big')BG.n=t.poem}show(t.tab)}
+function plDoneOn(d){return !!dkData()[iso(d)]}
+function plCheck(d,t){var D=dkData(),P=plan();D[iso(d)]={m:P.min,p:t&&t.poem||0,note:(t&&t.t||'').slice(0,60),t:Date.now()};save();plRender();dkRender();toast('已打卡')}
+function plStats(){
+  var P=plan(),st=fromIso(P.start),today=new Date(),tot=0,done=0,past=0,pastDone=0;
+  for(var i=0;i<364;i++){var d=addD(st,i),x=plDay(d);if(x&&x.practice){tot++;var dn=plDoneOn(d);if(dn)done++;if(d<new Date(today.getFullYear(),today.getMonth(),today.getDate())||iso(d)===iso(today)){past++;if(dn)pastDone++}}}
+  return {tot:tot,done:done,past:past,pastDone:pastDone};
+}
+function plSumRender(){
+  var P=plan(),w=plWeekOf(new Date()),s=plStats(),box=$('#pl-sum');box.replaceChildren();
+  box.append(h('span',{class:'pill',text:w<1?'還沒開始（'+P.start+' 開始）':w>52?'這份日程已結束':'現在是第 '+w+' 週'}));
+  box.append(h('span',{class:'pill',text:'全年計畫 '+s.tot+' 天'}));
+  box.append(h('span',{class:'pill',text:'已完成 '+s.done+' 天'}));
+  if(s.past)box.append(h('span',{class:'pill',text:'到今天完成率 '+Math.round(s.pastDone/s.past*100)+'%'}));
+}
+function plRender(){
+  var P=plan();
+  $('#pl-start').value=P.start;$('#pl-min').value=String(P.min);
+  var db=$('#pl-days');db.replaceChildren();
+  PL_WD.forEach(function(n,i){db.append(h('button',{type:'button','aria-pressed':String(P.days.indexOf(i)>=0),'aria-label':'星期'+n,text:n,onclick:function(){
+    var k=P.days.indexOf(i);if(k>=0){if(P.days.length>1)P.days.splice(k,1)}else P.days.push(i);P.days.sort();save();plRender()}}))});
+  plSumRender();
+  document.querySelectorAll('[data-pv]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pv===PLV.v));b.classList.toggle('ghost',b.dataset.pv!==PLV.v)});
+  var box=$('#pl-view');box.replaceChildren();
+  (PLV.v==='w'?plWeekView:PLV.v==='m'?plMonthView:plYearView)(box);
+}
+function plDayRow(d,x){
+  var today=iso(d)===iso(new Date()),dn=plDoneOn(d);
+  var row=h('div',{class:'plday'+(today?' today':'')+(x&&x.practice?'':' rest')+(dn?' done':'')});
+  row.append(h('div',{class:'dt'},(d.getMonth()+1)+'/'+d.getDate()+'（'+PL_WD[(d.getDay()+6)%7]+'）',h('small',{text:today?'今天':''})));
+  if(x&&x.practice){
+    row.append(h('div',{class:'tk'},h('b',{text:x.task.t})));
+    var act=h('div',{class:'act'},h('button',{class:'btn sm ghost',type:'button',text:'去練習',onclick:function(){plGo(x.task)}}));
+    if(dn)act.append(h('span',{class:'pill',text:'✓ 已打卡'}));
+    else act.append(h('button',{class:'btn sm',type:'button',text:'打卡',onclick:function(){plCheck(d,x.task)}}));
+    row.append(act);
+  }else{row.append(h('div',{class:'tk',text:'休息日'+(dn?'（仍有打卡 ✓）':'')}));row.append(h('div'))}
+  return row;
+}
+function plWeekView(box){
+  var P=plan(),w=Math.max(1,Math.min(52,PLV.w)),info=plWeek(w),mon=addD(fromIso(P.start),(w-1)*7);
+  var head=h('div',{class:'plhead'},
+    h('button',{class:'btn sm ghost',type:'button',text:'◀ 上一週',onclick:function(){PLV.w=Math.max(1,w-1);plRender()}}),
+    h('h3',{text:'第 '+w+' 週　'+(mon.getMonth()+1)+'/'+mon.getDate()+' – '+addD(mon,6).getMonth()+'/'.slice(0,0)}),
+    h('button',{class:'btn sm ghost',type:'button',text:'回到本週',onclick:function(){var c=plWeekOf(new Date());PLV.w=c<1?1:c>52?52:c;plRender()}}),
+    h('button',{class:'btn sm ghost',type:'button',text:'下一週 ▶',onclick:function(){PLV.w=Math.min(52,w+1);plRender()}}));
+  var e=addD(mon,6);head.children[1].textContent='第 '+w+' 週　'+(mon.getMonth()+1)+'/'+mon.getDate()+' – '+(e.getMonth()+1)+'/'+e.getDate();
+  box.append(head);
+  box.append(h('p',{class:'lead',style:'margin:0 0 4px'},info.poem?ic(PAIRS[info.poem-1]):'',' ',h('b',{text:['','第一輪・認識與跟讀','第二輪・大遇言深化','第三輪・創作與分享','年終'][info.round]+'　'+info.title}),h('br'),info.sub));
+  for(var i=0;i<7;i++){var d=addD(mon,i);box.append(plDayRow(d,plDay(d)))}
+}
+function plMonthView(box){
+  var now=new Date(),m=PLV.m||new Date(now.getFullYear(),now.getMonth(),1);PLV.m=m;
+  var head=h('div',{class:'plhead'},
+    h('button',{class:'btn sm ghost',type:'button',text:'◀',onclick:function(){PLV.m=new Date(m.getFullYear(),m.getMonth()-1,1);PLV.sel=null;plRender()}}),
+    h('h3',{text:m.getFullYear()+' 年 '+(m.getMonth()+1)+' 月'}),
+    h('button',{class:'btn sm ghost',type:'button',text:'本月',onclick:function(){PLV.m=null;PLV.sel=null;plRender()}}),
+    h('button',{class:'btn sm ghost',type:'button',text:'▶',onclick:function(){PLV.m=new Date(m.getFullYear(),m.getMonth()+1,1);PLV.sel=null;plRender()}}));
+  box.append(head);
+  var cal=h('div',{class:'plcal'});PL_WD.forEach(function(n){cal.append(h('div',{class:'hd',text:n}))});
+  var first=new Date(m.getFullYear(),m.getMonth(),1),lead=(first.getDay()+6)%7,days=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),planned=0,done=0;
+  for(var i=0;i<lead;i++)cal.append(h('div',{class:'c off'}));
+  for(var dd=1;dd<=days;dd++)(function(dd){
+    var d=new Date(m.getFullYear(),m.getMonth(),dd),x=plDay(d),dn=plDoneOn(d),pr=x&&x.practice;
+    if(pr){planned++;if(dn)done++}
+    var c=h('button',{type:'button',class:'c'+(pr?' plan':'')+(dn?' done':'')+(iso(d)===iso(now)?' today':'')+(PLV.sel===iso(d)?' sel':''),'aria-label':(m.getMonth()+1)+'月'+dd+'日',onclick:function(){PLV.sel=iso(d);plRender()}},
+      h('span',{class:'n',text:String(dd)}),pr&&x.info.poem?ic(PAIRS[x.info.poem-1]):null,dn?h('span',{class:'ck',text:'✓'}):null);
+    cal.append(c);
+  })(dd);
+  box.append(cal);
+  box.append(h('div',{class:'plsum'},h('span',{class:'pill',text:'本月計畫 '+planned+' 天'}),h('span',{class:'pill',text:'已打卡 '+done+' 天'})));
+  if(PLV.sel){var d=fromIso(PLV.sel),x=plDay(d);box.append(h('h4',{style:'margin:12px 0 0',text:(d.getMonth()+1)+'/'+d.getDate()+' 的安排'}));
+    box.append(x?plDayRow(d,x):h('p',{class:'lead',text:'這一天不在這份日程裡（開始日期之前，或已超過一年）。'}));
+    if(x)box.append(h('p',{class:'note',text:'第 '+x.w+' 週：'+x.info.title}))}
+}
+function plYearView(box){
+  var P=plan(),st=fromIso(P.start),curW=plWeekOf(new Date()),today=new Date(today0());
+  function today0(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+  today=today0();
+  box.append(h('div',{class:'plhead'},h('h3',{text:'一年 52 週（'+P.start+' 起）'})));
+  var names=['','第一輪：認識與跟讀（第 1–16 週）','第二輪：大遇言深化（第 17–32 週）','第三輪：創作與分享（第 33–48 週）','年終回顧（第 49–52 週）'],lastR=0,grid=null;
+  for(var w=1;w<=52;w++){
+    var info=plWeek(w);
+    if(info.round!==lastR){lastR=info.round;box.append(h('div',{class:'plrd',text:names[lastR]}));grid=h('div',{class:'plyr'});box.append(grid)}
+    var mon=addD(st,(w-1)*7),pl=0,dn=0,pastAll=true;
+    for(var i=0;i<7;i++){var d=addD(mon,i),x=plDay(d);if(x&&x.practice){pl++;if(plDoneOn(d))dn++}}
+    var future=mon>today,cls='wk'+(w===curW?' cur':'')+(!future&&pl&&dn>=pl?' done':!future&&dn>0?' part':!future&&addD(mon,6)<today&&pl?' miss':'');
+    (function(w){grid.append(h('button',{type:'button',class:cls,'aria-label':'第 '+w+' 週',title:info.title+'：'+dn+'/'+pl,onclick:function(){PLV.w=w;PLV.v='w';plRender()}},
+      info.poem?ic(PAIRS[info.poem-1]):h('span',{style:'font-size:18px;line-height:22px',text:info.round===4?'🌟':'⭐'}),h('span',{text:'W'+w}),h('span',{text:dn+'/'+pl})))})(w);
+  }
+  box.append(h('div',{class:'plrd',text:'每個月'}));
+  var mo=h('div',{class:'plmo'});
+  for(var k=0;k<12;k++){var ms=new Date(st.getFullYear(),st.getMonth()+k,1),me=new Date(ms.getFullYear(),ms.getMonth()+1,0),pl2=0,dn2=0;
+    for(var dd=1;dd<=me.getDate();dd++){var d2=new Date(ms.getFullYear(),ms.getMonth(),dd),x2=plDay(d2);if(x2&&x2.practice){pl2++;if(plDoneOn(d2))dn2++}}
+    mo.append(h('div',null,h('b',{text:ms.getFullYear()+'/'+(ms.getMonth()+1)}),'計畫 '+pl2+' 天，完成 '+dn2+' 天'))}
+  box.append(mo);
+  box.append(h('p',{class:'note',text:'顏色：綠＝該週全部完成，黃＝完成一部分，紅＝已過去但沒做，白＝還沒到。點一週可以看那一週的每天安排。'}));
+}
+function plIcs(){
+  var P=plan(),st=fromIso(P.start),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//yansuoyuyan//plan//ZH','CALSCALE:GREGORIAN','X-WR-CALNAME:言所遇言學習日程'];
+  function ymd(d){return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2)}
+  function esc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+  var stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),n=0;
+  for(var i=0;i<364;i++){var d=addD(st,i),x=plDay(d);if(!x||!x.practice)continue;n++;
+    L.push('BEGIN:VEVENT','UID:yysy-'+ymd(d)+'@yansuoyuyan','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(addD(d,1)),
+      'SUMMARY:'+esc('言所遇言（'+P.min+' 分鐘）：'+x.task.t),'DESCRIPTION:'+esc('第 '+x.w+' 週　'+x.info.title+'　'+x.info.sub),'TRANSP:TRANSPARENT','END:VEVENT')}
+  L.push('END:VCALENDAR');
+  saveFile('yansuoyuyan-plan-'+P.start+'.ics',new Blob([L.join('\r\n')],{type:'text/calendar'}),'已儲存行事曆檔（共 '+n+' 天）');
+}
+renders.plan=function(){var c=plWeekOf(new Date());if(!PLV.touched){PLV.w=c<1?1:c>52?52:c;PLV.touched=true}plRender()};
+$('#pl-start').addEventListener('change',function(){var v=this.value;if(!v)return;S.plan=plan();S.plan.start=iso(mondayOf(fromIso(v)));save();PLV.w=1;PLV.m=null;plRender()});
+$('#pl-min').addEventListener('change',function(){plan().min=+this.value;save();plRender()});
+$('#pl-today').addEventListener('click',function(){plan().start=iso(mondayOf(new Date()));save();PLV.w=1;PLV.m=null;plRender();toast('日程從本週開始')});
+$('#pl-ics').addEventListener('click',plIcs);
+document.querySelectorAll('[data-pv]').forEach(function(b){b.addEventListener('click',function(){PLV.v=b.dataset.pv;plRender()})});
 /* save helper */
 function saveFile(name,blob,okMsg){
   var done=function(){toast(okMsg||'已儲存')};
@@ -2112,7 +2307,7 @@ function saveFile(name,blob,okMsg){
   }else fallback();
 }
 /* backup file */
-function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{}};$('#exp').value=JSON.stringify(data)}
+function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{},plan:S.plan||{}};$('#exp').value=JSON.stringify(data)}
 $('#exp-copy').addEventListener('click',refreshExport,true);
 $('#exp-file').addEventListener('click',function(){
   refreshExport();saveFile('yansuoyuyan-backup-'+iso()+'.json',new Blob([$('#exp').value],{type:'application/json'}),'已儲存備份檔');
