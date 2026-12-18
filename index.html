@@ -184,6 +184,27 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .shero .thing{flex:none}
 :root[data-theme="dark"] .shero{background:linear-gradient(135deg,#1c3a3f,#3a3320)}:root[data-theme="dark"] .shero .bub,:root[data-theme="dark"] .shero .bub::before{background:#22303a}
 @media(max-width:560px){.shero{flex-direction:column;align-items:flex-start}.shero .bub::before{display:none}.shero .pet img.pbody{width:110px}}
+.tn:not(:empty){display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:var(--gold);color:#3a2a00;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-left:2px}
+.cdsum{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}.cdsum .bwrap{flex:1;min-width:160px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.cdsum .bwrap i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--leaf));width:0;transition:width .4s}
+.cdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:10px}
+.cdc{position:relative;border-radius:18px;padding:10px 10px 12px;background:var(--card);border:3px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
+.cdc .rk{position:absolute;top:8px;left:8px;font-size:10px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:99px;background:var(--line);color:var(--ink)}
+.cdc .art{width:100%;height:120px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--sky-soft);margin-top:18px}
+.cdc .art img.pbody{max-height:112px;width:auto;max-width:90%;object-fit:contain}.cdc .art .em{font-size:60px;line-height:1}
+.cdc h4{margin:4px 0 0;font-size:15px}.cdc p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}
+.cdc .nw{position:absolute;top:8px;right:8px;font-size:11px;background:var(--crimson);color:#fff;border-radius:99px;padding:1px 8px}
+.cdc.r1{border-color:#8fb7c4}.cdc.r2{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-soft)}.cdc.r3{border-color:#a259d8;background:linear-gradient(160deg,var(--card),#f1e6fb);box-shadow:0 0 14px rgba(162,89,216,.35)}
+:root[data-theme="dark"] .cdc.r3{background:linear-gradient(160deg,var(--card),#2a1f3a)}
+.cdc.r1 .rk{background:#dcebf0;color:#245}.cdc.r2 .rk{background:var(--gold);color:#3a2a00}.cdc.r3 .rk{background:#a259d8;color:#fff}
+.cdc.lock{filter:grayscale(1);opacity:.62}.cdc.lock .art img.pbody{filter:brightness(0) opacity(.35)}.cdc.lock .art .em{filter:brightness(0) opacity(.3)}
+.cdc .pg{width:100%;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:2px}.cdc .pg i{display:block;height:100%;background:var(--leaf)}
+.cdov{position:fixed;inset:0;background:rgba(10,20,30,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.cdov[hidden]{display:none}
+.cdbox{background:var(--card);border-radius:24px;padding:22px 22px 18px;max-width:300px;width:100%;text-align:center;animation:cdin .5s cubic-bezier(.2,1.4,.4,1)}
+.cdbox .big{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--crimson)}.cdbox .cdc{margin:0 auto 12px;max-width:220px}
+.cdbox .bar2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@keyframes cdin{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cdbox{animation:none}}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -524,6 +545,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <button class="tab" data-target="create">創作坊</button>
     <span class="tg">成果</span>
     <button class="tab" data-target="plan">學習日程</button>
+    <button class="tab" data-target="cards">獎卡 <span id="cards-n" class="tn"></span></button>
     <button class="tab" data-target="stamps">成果檢核</button>
   </nav>
 
@@ -988,6 +1010,21 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <div class="card" id="pl-view"></div>
     <p class="note">這份日程是依照 16 週學習地圖與「大遇言」章節排出的建議，每一輪的內容可以依學生進度自行調整。換了開始日期或練習日，整年日程會跟著重排。</p>
   </section>
+
+  <section class="stage" id="s-cards" hidden>
+    <h2>獎卡收藏冊</h2>
+    <p class="lead">練習有成果就會得到獎卡：蓋章可以收集 14 張動物卡，連續打卡、錄音、配對、大遇言和創作都有成就卡。集滿全部，就是遇言大師。</p>
+    <div class="cdsum" id="cd-sum"></div>
+    <div class="zbarb" role="group" aria-label="篩選獎卡" id="cd-filter">
+      <button class="btn sm" type="button" data-cf="all" aria-pressed="true">全部</button>
+      <button class="btn sm ghost" type="button" data-cf="animal" aria-pressed="false">動物卡</button>
+      <button class="btn sm ghost" type="button" data-cf="ach" aria-pressed="false">成就卡</button>
+      <button class="btn sm ghost" type="button" data-cf="got" aria-pressed="false">已獲得</button>
+      <button class="btn sm ghost" type="button" data-cf="todo" aria-pressed="false">還沒獲得</button>
+    </div>
+    <div class="cdgrid" id="cd-grid"></div>
+  </section>
+  <div class="cdov" id="cd-ov" hidden role="dialog" aria-modal="true" aria-label="獲得新獎卡"><div class="cdbox" id="cd-box"></div></div>
 
   <section class="stage" id="s-stamps" hidden>
     <h2>成果檢核</h2>
@@ -1906,7 +1943,7 @@ renders.stamps=function(){
     box.append(h('button',{class:'seal'+(got?' got':''),'aria-label':'第'+ZH[p.n]+'首'+(got?'已蓋章':'未蓋章'),onclick:function(){cur=p.n;show('shop')}},
       h('div',{class:'ring'},ic(p,'ring')),h('b',{text:'第 '+ZH[p.n]+' 首'}),h('small',{text:got||p.t})));
   });
-  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{},plan:S.plan||{}};
+  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{},plan:S.plan||{},cards:S.cards||{},matchBest:S.matchBest};
   $('#exp').value=JSON.stringify(data);
 };
 $('#exp-copy').addEventListener('click',function(){
@@ -1919,7 +1956,7 @@ function doImport(txt){
   try{
     var d=JSON.parse(txt);
     if(!d||typeof d!=='object')throw new Error('x');
-    ['stamps','done','poems','ls','assess','create','daily','big','plan'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
+    ['stamps','done','poems','ls','assess','create','daily','big','plan','cards'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
     if(typeof d.quizBest==='number')S.quizBest=Math.max(S.quizBest||0,d.quizBest);
     if(Array.isArray(d.chunks))S.chunks=d.chunks.filter(function(c){return c&&typeof c.t==='string'}).slice(0,30);
     save();m.textContent='匯入完成';renders.stamps();
@@ -1930,7 +1967,7 @@ var resetArmed=false;
 $('#reset-go').addEventListener('click',function(){
   var m=$('#imp-msg');m.hidden=false;
   if(!resetArmed){resetArmed=true;m.textContent='再按一次「清除全部進度」才會清除';setTimeout(function(){resetArmed=false},4000);return}
-  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};S.big={};S.plan={};save();resetArmed=false;m.textContent='已清除';renders.stamps();
+  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};S.big={};S.plan={};S.cards=null;S.matchBest=null;save();resetArmed=false;m.textContent='已清除';renders.stamps();
 });
 
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
@@ -2382,6 +2419,67 @@ function shopAnch(){
   });
 }
 var _rs=renderShop;renderShop=function(){_rs();shopAnch()};renders.shop=renderShop;
+/* ---------- 獎卡獎勵 ---------- */
+function longestStreak(){var D=Object.keys(dkData()).sort(),best=0,run=0,prev=null;D.forEach(function(k){var d=fromIso(k);if(prev&&Math.round((d-prev)/86400000)===1)run++;else run=1;if(run>best)best=run;prev=d});return best}
+function cardDefs(){
+  var st=Object.keys(S.stamps||{}).length,days=Object.keys(dkData()).length,ls=longestStreak(),recs=0;
+  for(var n=1;n<=14;n++){if(S.poems&&S.poems[n]&&S.poems[n].flags&&S.poems[n].flags.rec)recs++}
+  var wr=0;try{var W=(S.big&&S.big.w)||{};Object.keys(W).forEach(function(k){if(W[k]&&W[k].trim())wr++})}catch(e){}
+  var cr=0;try{Object.keys(S.create||{}).forEach(function(k){var v=S.create[k];if(v&&(typeof v==='string'?v.trim():JSON.stringify(v).length>20))cr++})}catch(e){}
+  var wkFull=false;try{var P=plan();for(var w=1;w<=52&&!wkFull;w++){var mon=addD(fromIso(P.start),(w-1)*7),pl=0,dn=0;if(mon>new Date())break;for(var i=0;i<7;i++){var d=addD(mon,i),x=plDay(d);if(x&&x.practice){pl++;if(plDoneOn(d))dn++}}if(pl&&dn>=pl)wkFull=true}}catch(e){}
+  var L=[];
+  PAIRS.forEach(function(p){L.push({id:'an'+p.n,kind:'animal',r:p.n===14?3:2,poem:p.n,t:p.a+' ＆ '+p.b,d:'第 '+ZH[p.n]+' 首蓋章',got:!!S.stamps[p.n]})});
+  function A(id,r,em,t,d,got,cur,max){L.push({id:id,kind:'ach',r:r,em:em,t:t,d:d,got:!!got,cur:cur,max:max})}
+  A('st1',1,'🌱','初試啼聲','蓋下第 1 個章',st>=1,st,1);A('st5',1,'🌿','五首達人','蓋滿 5 個章',st>=5,st,5);A('st10',2,'🌳','十首高手','蓋滿 10 個章',st>=10,st,10);A('st14',3,'🏆','遇言大師','十四首全部蓋章',st>=14,st,14);
+  A('dk1',1,'📅','第一次打卡','完成第 1 次每日打卡',days>=1,days,1);
+  A('sk3',1,'🔥','三日不間斷','連續打卡 3 天',ls>=3,ls,3);A('sk7',2,'⚡','七日勇士','連續打卡 7 天',ls>=7,ls,7);A('sk14',2,'🌟','兩週堅持','連續打卡 14 天',ls>=14,ls,14);A('sk30',3,'👑','三十日傳奇','連續打卡 30 天',ls>=30,ls,30);
+  A('dd10',1,'🗓','十天練習','累計打卡 10 天',days>=10,days,10);A('dd30',2,'📚','三十天練習','累計打卡 30 天',days>=30,days,30);A('dd100',3,'💎','百日練習','累計打卡 100 天',days>=100,days,100);
+  A('rc1',1,'🎙','小小錄音師','錄下 1 首整首朗讀',recs>=1,recs,1);A('rc7',2,'🎧','錄音達人','錄下 7 首',recs>=7,recs,7);
+  A('qz',1,'📝','小測驗過關','咬字小測驗答對 8 題以上',(S.quizBest||0)>=8,S.quizBest||0,8);
+  A('pr',1,'🎯','配對高手','完成一次十四對配對挑戰',!!S.done.pairs,S.done.pairs?1:0,1);A('pr0',2,'💯','零失誤','配對挑戰一次都沒配錯',S.matchBest===0,S.matchBest===0?1:0,1);
+  A('bg1',1,'🧭','大遇言探險家','使用擴寫或默寫練習',!!S.done.big,S.done.big?1:0,1);A('bg10',2,'✍️','小作家','在擴寫默寫寫下 10 句',wr>=10,wr,10);
+  A('wk',2,'📆','週週不缺','一週的計畫練習日全部打卡',wkFull,wkFull?1:0,1);
+  A('cr',2,'🌈','我的遇言','在創作坊寫下自己的遇言',cr>=1,cr,1);
+  return L;
+}
+function cardEl(c,opts){
+  opts=opts||{};var rk=['','一般','稀有','傳說'][c.r];
+  var art=h('div',{class:'art'});
+  if(c.kind==='animal')art.append(bd(PAIRS[c.poem-1]));else art.append(h('span',{class:'em','aria-hidden':'true',text:c.em}));
+  var el=h('div',{class:'cdc r'+c.r+(c.got?'':' lock')},h('span',{class:'rk',text:rk}),opts.isNew?h('span',{class:'nw',text:'NEW'}):null,art,
+    h('h4',{text:c.got||c.kind==='animal'||true?c.t:'？？？'}),h('p',{text:c.d}));
+  if(!c.got&&c.max>1)el.append(h('div',{class:'pg'},h('i',{style:'width:'+Math.min(100,Math.round((c.cur||0)/c.max*100))+'%'})),h('p',{text:(c.cur||0)+' / '+c.max}));
+  return el;
+}
+var CF='all',CARD_Q=[];
+function cardsRender(){
+  var L=cardDefs(),got=L.filter(function(c){return c.got}).length,seen=(S.cards||{});
+  var sm=$('#cd-sum');sm.replaceChildren(h('span',{class:'pill',text:'已收集 '+got+' / '+L.length+' 張'}),h('div',{class:'bwrap'},h('i',{style:'width:'+Math.round(got/L.length*100)+'%'})),
+    h('span',{class:'pill',text:'動物卡 '+L.filter(function(c){return c.kind==='animal'&&c.got}).length+' / 14'}));
+  document.querySelectorAll('[data-cf]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cf===CF));b.classList.toggle('ghost',b.dataset.cf!==CF)});
+  var g=$('#cd-grid');g.replaceChildren();
+  L.filter(function(c){return CF==='all'||(CF==='animal'&&c.kind==='animal')||(CF==='ach'&&c.kind==='ach')||(CF==='got'&&c.got)||(CF==='todo'&&!c.got)}).forEach(function(c){g.append(cardEl(c,{isNew:c.got&&seen[c.id]&&Date.now()-seen[c.id]<86400000}))});
+  var n=$('#cards-n');if(n)n.textContent=got?String(got):'';
+}
+function cardsCheck(){
+  if(!S.cards||typeof S.cards!=='object'){S.cards={};cardDefs().forEach(function(c){if(c.got)S.cards[c.id]=Date.now()-864e5*2});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cardsRender();return}
+  var fresh=[];cardDefs().forEach(function(c){if(c.got&&!S.cards[c.id]){S.cards[c.id]=Date.now();fresh.push(c)}});
+  if(fresh.length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}CARD_Q=CARD_Q.concat(fresh);cardsPop()}
+  var n=$('#cards-n');if(n){var got=cardDefs().filter(function(c){return c.got}).length;n.textContent=got?String(got):''}
+}
+function cardsPop(){
+  var ov=$('#cd-ov');if(!ov.hidden||!CARD_Q.length)return;
+  var c=CARD_Q.shift(),box=$('#cd-box');box.replaceChildren(h('div',{class:'big',text:'🎁 獲得新獎卡！'}),cardEl(c),
+    h('div',{class:'bar2'},h('button',{class:'btn sm',type:'button',text:CARD_Q.length?'太棒了（還有 '+CARD_Q.length+' 張）':'太棒了',onclick:function(){ov.hidden=true;cardsPop()}}),
+      h('button',{class:'btn sm ghost',type:'button',text:'看收藏冊',onclick:function(){ov.hidden=true;CARD_Q=[];show('cards')}})));
+  ov.hidden=false;
+}
+var _sv=save,_cck=0;save=function(){_sv();clearTimeout(_cck);_cck=setTimeout(function(){try{cardsCheck()}catch(e){}},200)};
+renders.cards=function(){cardsCheck();cardsRender()};
+document.querySelectorAll('[data-cf]').forEach(function(b){b.addEventListener('click',function(){CF=b.dataset.cf;cardsRender()})});
+$('#cd-ov').addEventListener('click',function(e){if(e.target===this){this.hidden=true;cardsPop()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#cd-ov').hidden){$('#cd-ov').hidden=true;cardsPop()}});
+setTimeout(function(){try{cardsCheck()}catch(e){}},600);
 /* save helper */
 function saveFile(name,blob,okMsg){
   var done=function(){toast(okMsg||'已儲存')};
@@ -2394,7 +2492,7 @@ function saveFile(name,blob,okMsg){
   }else fallback();
 }
 /* backup file */
-function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{},plan:S.plan||{}};$('#exp').value=JSON.stringify(data)}
+function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{},plan:S.plan||{},cards:S.cards||{},matchBest:S.matchBest};$('#exp').value=JSON.stringify(data)}
 $('#exp-copy').addEventListener('click',refreshExport,true);
 $('#exp-file').addEventListener('click',function(){
   refreshExport();saveFile('yansuoyuyan-backup-'+iso()+'.json',new Blob([$('#exp').value],{type:'application/json'}),'已儲存備份檔');
