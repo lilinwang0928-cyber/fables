@@ -1455,17 +1455,27 @@ function say(text,done,noReal){
 }
 /* 單獨的 the/a/to：優先用 Kokoro 預錄的弱讀音 /ðə ə tə/（自然的女聲），沒有才退回改拼 */
 /* 美式 the：用瀏覽器的美式聲音唸「the mouse」，一聽到 mouse 開始就立刻停掉，只留下 the（ðə，前面接子音的自然弱讀） */
+/* 美式 the：唸「the cat」，在 cat 開頭就停掉。cat 開頭的 /k/ 有一小段無聲的閉氣，就算停得慢一點也不會聽到下一個字。
+   桌機 Chrome 預設的 Google 線上聲音不回報字詞位置、開始時間也不準，所以這裡優先改用裝置內建（本機）的美式聲音。 */
+function theVoice(){
+  var v=pickVoice();if(v&&v.localService)return v;
+  try{var L=accVoices('us').filter(function(x){return x.localService});
+    var pref=[/Samantha|Ava|Allison|Aria|Jenny|Zira|Guy|David|Alex|Susan/i];
+    for(var i=0;i<L.length;i++)if(pref[0].test(L[i].name))return L[i];if(L.length)return L[0]}catch(e){}
+  return v;
+}
 function theCut(done){
   if(!('speechSynthesis' in window)){if(done)done();return}
-  var ss=window.speechSynthesis,v=pickVoice(),fin=false,cut=false,tm=null;
+  var ss=window.speechSynthesis,v=theVoice(),fin=false,cut=false,tm=null,gotB=false;
   try{ss.cancel()}catch(e){}
-  var u=new SpeechSynthesisUtterance('the mouse');
+  var u=new SpeechSynthesisUtterance('the cat');
   if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
   u.rate=1;u.volume=1;curU=u;
   function end(){if(fin)return;fin=true;clearTimeout(tm);if(done)done()}
   function stop(){if(cut)return;cut=true;try{ss.cancel()}catch(e){}setTimeout(end,30)}
-  u.onboundary=function(e){if(e.name==='word'&&e.charIndex>=3)stop()};
-  u.onstart=function(){tm=setTimeout(stop,330)}; /* 沒有 boundary 事件的聲音：約 0.33 秒後截斷 */
+  u.onboundary=function(e){gotB=true;if(e.charIndex>=4)stop()};
+  /* 沒有字詞位置事件的聲音：用時間估計，「the」約 0.2 秒 */
+  u.onstart=function(){tm=setTimeout(function(){if(!gotB||!cut)stop()},v&&v.localService?260:210)};
   u.onend=end;u.onerror=end;
   setTimeout(function(){try{ss.speak(u)}catch(e){}},60);
   setTimeout(function(){if(!fin&&!cut&&curU===u&&!ss.speaking){end()}},2500);
