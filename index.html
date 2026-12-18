@@ -134,6 +134,19 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .zhc .zfoot{font-size:12px;opacity:.8;margin-top:10px}
 @media(max-width:560px){.zhc .zr{grid-template-columns:1fr;gap:2px}.zhc .zr .c{font-size:18px}}
 .hero-fig{margin:0 0 18px;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(40,60,70,.18)}.hero-fig img{display:block;width:100%;height:auto}
+.zbarb{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.zbarb .btn[aria-pressed="true"]{background:var(--teal,#1f5a5e);color:#fff;border-color:transparent}
+.bigtext{display:grid;gap:12px}.bigtext .bb{border-left:4px solid var(--line);padding-left:12px;display:grid;gap:3px}
+.bigtext .bu{appearance:none;font:inherit;font-family:var(--font-en);text-align:left;background:none;border:0;border-radius:8px;padding:4px 8px;color:var(--ink);cursor:pointer;line-height:1.6}
+.bigtext .bu:hover{background:var(--card-soft,rgba(0,0,0,.04))}.bigtext .bu.on{background:var(--crimson-soft)}
+.bigtext .bu mark{background:none;color:var(--crimson);font-weight:700}
+.bigtext .bu.sh{display:none}.bigtext.v-short .bu .lg{display:none}
+.bigtext.v-long .bu mark{color:inherit;font-weight:inherit}
+.bws{display:grid;gap:12px;margin-top:6px}.bws .bwit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.bws .bwit .bwno{font-weight:700;color:var(--muted);font-size:13px}.bws .bwit .bwpr{font-family:var(--font-en);font-size:16px;margin:2px 0 6px}
+.bws .bwit textarea{width:100%;min-height:64px;font:inherit;font-family:var(--font-en);padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg,#fff);color:var(--ink);resize:vertical;box-sizing:border-box}
+.bws .bwit .bwbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.bws .bwit .bwfb{font-family:var(--font-en);margin-top:6px;line-height:1.7}
+.bws .bwit .bwfb .ok{color:var(--leaf)}.bws .bwit .bwfb .miss{color:var(--crimson);text-decoration:underline wavy}.bws .bwit .bwsc{font-weight:700;font-family:inherit;margin-bottom:2px}
+.bws .bwit .bwmdl{font-family:var(--font-en);color:var(--ink);background:var(--leaf-soft);border-radius:8px;padding:6px 10px;margin-top:6px}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--teal,var(--ink))}
@@ -444,6 +457,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <span class="tg">延伸</span>
     <button class="tab" data-target="chunk">語塊實驗室</button>
     <button class="tab" data-target="find">遇言大發現</button>
+    <button class="tab" data-target="big">大遇言</button>
     <button class="tab" data-target="create">創作坊</button>
     <span class="tg">成果</span>
     <button class="tab" data-target="stamps">成果檢核</button>
@@ -508,6 +522,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
       <tbody id="wk-body"></tbody>
       <tbody>
         <tr><td>15</td><td>🔍 遇言大發現</td><td>跨篇比較、語塊歸納</td><td>隨機抽讀</td><td><button class="btn sm ghost" data-target="find">去看看</button></td></tr>
+        <tr><td>延伸</td><td>📚 大遇言</td><td>從 14 行長成一篇故事</td><td>擴寫、默寫、骨架句型</td><td><button class="btn sm ghost" data-target="big">去看看</button></td></tr>
         <tr><td>16</td><td>✍️ 我的遇言</td><td>自創十四行詩</td><td>朗誦及成果發表</td><td><button class="btn sm ghost" data-target="create">去創作</button></td></tr>
       </tbody>
     </table></div>
@@ -772,6 +787,49 @@ h2{font-size:clamp(21px,3.4vw,27px)}
   </section>
 
   <!-- FIND -->
+  <section class="stage" id="s-big" hidden>
+    <h2>大遇言：從 14 行長成一篇故事</h2>
+    <p class="lead">「貌似 mouse 的文法，其實 cheese 的文氣。」短詩只有 14 行，卻藏著一篇完整故事的骨架。這一章把十四首遇言「長大」：看故事怎麼從開場、困境、相遇，一路寫到結局。</p>
+
+    <div class="card">
+      <h3>① 14 步骨架：每一首都用同一套句型</h3>
+      <p class="lead" style="margin:0 0 6px">先認識這 14 個連接詞（紅色），再看它們怎麼把短詩撐成故事。點 ▶ 聽老鼠遇言的長句。</p>
+      <div class="tblwrap"><table class="tpl"><thead><tr><th>#</th><th>連接詞</th><th>作用</th><th>老鼠遇言的長句</th><th></th></tr></thead><tbody id="big-steps"></tbody></table></div>
+    </div>
+
+    <div class="card mt">
+      <h3>② 讀長大版</h3>
+      <div class="pillbar" id="big-pills" role="group" aria-label="選擇第幾首"></div>
+      <div class="zbarb" role="group" aria-label="顯示方式">
+        <button class="btn sm" type="button" data-bv="cmp" aria-pressed="true">對照（紅字是原詩）</button>
+        <button class="btn sm ghost" type="button" data-bv="long" aria-pressed="false">只看長篇</button>
+        <button class="btn sm ghost" type="button" data-bv="short" aria-pressed="false">只看短詩 14 行</button>
+        <button class="btn sm" type="button" id="big-play">▶ 逐句朗讀</button>
+        <button class="btn sm ghost" type="button" id="big-stop">■ 停止</button>
+      </div>
+      <h4 id="big-title" style="margin:10px 0 4px"></h4>
+      <div id="big-text" class="bigtext"></div>
+      <p class="note" id="big-note"></p>
+    </div>
+
+    <div class="card mt">
+      <h3>③ 十四篇關鍵字對照</h3>
+      <p class="lead" style="margin:0 0 6px">骨架不變，只換幾個字：起因的名詞、轉折副詞、最後的「out of ___」和那個動作。</p>
+      <div class="tblwrap"><table class="tpl"><thead><tr><th>遇言</th><th>after Lord-knows-how-long of …（兩位主角）</th><th>轉折副詞</th><th>Ultimately, out of …</th><th>one ___ the other</th></tr></thead><tbody id="big-key"></tbody></table></div>
+    </div>
+
+    <div class="card mt">
+      <h3>④ 擴寫與默寫（老鼠遇言）</h3>
+      <div class="zbarb" role="group" aria-label="練習方式">
+        <button class="btn sm" type="button" data-bm="a" aria-pressed="true">擴寫：看短句，自己寫長句</button>
+        <button class="btn sm ghost" type="button" data-bm="d" aria-pressed="false">默寫：讀過後憑記憶寫</button>
+      </div>
+      <p class="lead" id="big-wl" style="margin:8px 0"></p>
+      <div id="big-write"></div>
+    </div>
+    <p class="note">教材取自「大遇言檔案」：蕭博士《老鼠遇言：大文法完整版》與十四篇長大版，以及老鼠遇言默寫學習單。第 2 首的原教材寫到「Subsequently」為止，後面還沒有寫完。</p>
+  </section>
+
   <section class="stage" id="s-find" hidden>
     <h2>遇言大發現</h2>
     <p class="lead">把 14 篇放在一起橫向看。選一行，看 14 篇的同一行：哪些字永遠不變？哪些字每篇不同？</p>
@@ -1170,6 +1228,7 @@ renders.home=function(){
   var items=[
     ['結構 4442 分類',!!S.done.struct],
     ['十四對配對',!!S.done.pairs],
+    ['大遇言：擴寫或默寫',!!S.done.big],
     ['語調哼唱',!!S.done.tone],
     ['咬字小測驗（答對 8 題以上）',(S.quizBest||0)>=8],
     ['100LS 跟讀：共 '+ls+' 次',ls>=100],
@@ -1730,7 +1789,7 @@ renders.stamps=function(){
     box.append(h('button',{class:'seal'+(got?' got':''),'aria-label':'第'+ZH[p.n]+'首'+(got?'已蓋章':'未蓋章'),onclick:function(){cur=p.n;show('shop')}},
       h('div',{class:'ring'},ic(p,'ring')),h('b',{text:'第 '+ZH[p.n]+' 首'}),h('small',{text:got||p.t})));
   });
-  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{}};
+  var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{}};
   $('#exp').value=JSON.stringify(data);
 };
 $('#exp-copy').addEventListener('click',function(){
@@ -1743,7 +1802,7 @@ function doImport(txt){
   try{
     var d=JSON.parse(txt);
     if(!d||typeof d!=='object')throw new Error('x');
-    ['stamps','done','poems','ls','assess','create','daily'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
+    ['stamps','done','poems','ls','assess','create','daily','big'].forEach(function(k){if(d[k]&&typeof d[k]==='object')S[k]=Object.assign(S[k]||{},d[k])});
     if(typeof d.quizBest==='number')S.quizBest=Math.max(S.quizBest||0,d.quizBest);
     if(Array.isArray(d.chunks))S.chunks=d.chunks.filter(function(c){return c&&typeof c.t==='string'}).slice(0,30);
     save();m.textContent='匯入完成';renders.stamps();
@@ -1754,7 +1813,7 @@ var resetArmed=false;
 $('#reset-go').addEventListener('click',function(){
   var m=$('#imp-msg');m.hidden=false;
   if(!resetArmed){resetArmed=true;m.textContent='再按一次「清除全部進度」才會清除';setTimeout(function(){resetArmed=false},4000);return}
-  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};save();resetArmed=false;m.textContent='已清除';renders.stamps();
+  S.poems={};S.stamps={};S.done={};S.quizBest=0;S.ls={};S.assess={};S.create={};S.chunks=[];S.daily={};S.big={};save();resetArmed=false;m.textContent='已清除';renders.stamps();
 });
 
 function isDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';try{return window.matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
@@ -1913,6 +1972,115 @@ function zhRender(){
   });
 })();
 var _rf2=renderFull;renderFull=function(){_rf2();zhRender()};
+/* ---------- 大遇言（延伸）---------- */
+var BIGU={"2": ["Once upon a time in a land which is REALLY far, far away, there lived, among others, like BULLS, MAVS, and OXEN, a COW.", "At just about the EXACT same time, in a land that is not so far away from this land, there lived among others, like FLOORS, STAIRS, and ROOFTOPS, a BROOM.", "So there you have it: a COW and a BROOM.", "Or, if you’re into that whole “alphabetical order” thingy: a BROOM and a COW.", "Anyway, one day, after Lord-knows-how-long of starvation the COW was hungry.", "He TRIED, and TRIED, and TRIED BUT had … nothing to eat.", "By the way, on that same day, after Lord-knows-how-long of VEGETATION the BROOM was there.", "It BINGED, and BORED, and BROKE and had … nowhere to go.", "Suddenly, out of nowhere, the COW saw the BROOM.", "Unfortunately, out of curiosity, the BROOM saw the COW.", "Subsequently, out of logicality, they saw each other."], "3": ["Once a long time ago, in a jungle, which is REALLY far, far away, there lived, among others, like Pi, PANDAS, and DRAGONS a CUB.", "At just about the same time, in a grassland that is not so far away from the jungle, there lived among others, like SCARECROWS, MEERKATS, and WARDROBES a CUB.", "So there you have it: a CUB and a CUB", "Or, if you’re into that whole “plural” thingy: two CUBS", "Anyway, one day, after who-knows-how-long of immigration the CUB was not hungry.", "It SAILED, and FOUGHT, and CROUCHED but had … nothing to hug.", "By the way, on that same day, after who-knows-how-long of immigration the CUB was not hungry it TRAVELED, and RAN, and ROARED but had … no one to hug.", "Suddenly, out of nowhere, the CUB saw the CUB.", "Fortunately, out of curiosity, the CUB saw the CUB.", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of FAMILIARITY, one hugged the other.", "And so we have it … A lonely CUB and a lonely CUB lived happily ever after.", "In fact, till this day, it is no mystery in the LOVING fashion at which they managed to live happily, ON each other."], "4": ["Long long ago, in a distant country far, far away, there lived, among others, like caterpillars (Alice in Wonderland), chocolates (The Easter bunny), and coyotes (Bugs Bunny), a hare.", "Just as long ago, in a castle far, far away, there lived, among others, like wizards (Harry Potter), witches (The Wizard of Oz) and cats (Cat in the Hat), a hat.", "So there you have it: A hare and a hat.", "Or if you’re NOT into that whole “alphabetical” thingy: A hat and a hare", "Anyway, one day, after Lord-knows-how-long of standing-ovation. The hat was hungry.", "It SORTED, and SORTED and PERFORMED but had … no way to eat.", "By the way, on the same day, after Lord-knows-how-long of being late. The hare was there.", "It HOPPED, and PLAYED, and PRANKED but … no one could see.", "Suddenly, out of nowhere, the hare saw the hat.", "Unfortunately, out of curiosity, the hat saw the hare.", "Inevitably, out of logicality, they saw each other.", "Ultimately, out of functionality, one hid the other.", "And so we have it a late hare and a dramatic hat lived happily ever after.", "In fact, till this day, it is no mystery in the magical fashion at which they managed to live happily inside each other."], "5": ["Once upon a time, in a castle which is miles and miles away, there lived, among others, like princesses (Shrek/Sleeping beauty), princes (Shrek/Sleeping beauty) and tigers (臥虎藏龍), a dragon", "At just about the same time, in a sky that is not so far away from this castle, there lived, among others, like cotton candy (棉花糖), souffles (舒芙雷), and dumplings (八方雲集), a cloud", "So there you have it: A dragon and a cloud.", "Or, if you’re into that whole “alphabetical order” thingy: A cloud and a dragon", "Anyway, one day, after Lord-knows-how-long of incineration, the dragon was sleepless", "He called, and asked, and begged but … no one could help", "By the way, on that same day, after Lord-knows-how-long of floatation, the cloud was sleepy.", "It wandered, and wandered, and wandered and had … no one to help", "Unexpectedly, out of nowhere, the dragon saw the cloud", "Fortunately, out of curiosity, the cloud saw the dragon", "Subsequently, out of logicality, they saw each other", "Ultimately, out of benignity, one helped the other", "And so we have it … An exhausted dragon and a fluffy cloud lived happily ever after", "In fact, till this day, it remains a mystery in what symbiotic fashion they managed to live happily helping each other"], "6": ["Once upon a time, in a land far, far away, there lived, among others, like Adam, Eve, and apples (bible) A snake.", "At about the same time, in a land that is not so far away from this land, there lived, among others, like oboes, clarinets, and bassoons, a flute.", "So there you have it: A snake and a flute.", "Or, if you’re into that whole “alphabetical order” thingy: A flute and a snake.", "Anyway, one day, after Lord-knows-how-long of manipulation The snake was bored.", "He slithered, and slithered, and slithered but had … no one to play with.", "By the way, on that same day, after Lord-knows-how-long of orchestration The flute was there.", "It whispered, and whistled, and wafted but had … no one to play it.", "Suddenly, out of nowhere, the snake saw the flute.", "Unfortunately, out of curiosity, the flute saw the snake.", "Subsequently, out of logicality, they saw each other.", "Eventually, out of gaiety One played the other.", "And so we have it … A deceptive snake and a gullible flute lived happily ever after.", "In fact, till this day, it remains a mystery in what TOXIC fashion they managed to live happily playing each other."], "7": ["Long long ago, in a land far, far away. There lived, among others, like mares, stallions, and mustangs, a pony.", "At about the same time, in a land that is not so far away from this land, there lived, among others, like corn flakes, corn starch, and corn syrup, a corn.", "So there you have it: A pony and a corn.", "Or, if you’re into that whole “alphabetical order” thingy: A corn and a pony.", "Anyway, one day, after Lord-knows-how-long of migration The pony was weak.", "He galloped, then slowed, then crawled and had … no energy.", "By the way, on that same day, after Lord-knows-how-long of fruition The corn was there.", "It grew, and grew and grew but had … no destiny.", "Suddenly, out of nowhere, the pony saw the corn.", "Luckily, out of curiosity, the corn saw the pony.", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of solidarity, one saved the other.", "And so we have it … A powerless pony and a powerful corn lived happily ever after.", "In fact, till this day, it remains a mystery in what energetic fashion they managed to live happily saving each other."], "8": ["Once upon a time, in a ranch far, far away, there lived, among others, like ewes, rams, and sheep, a lamb.", "At about the exact same time, in a land that is not so far away from this ranch, there lived, among others, like matches, candles, and light bulbs A lamp.", "So there you have it: A lamb and a lamp.", "Or, if you’re not into that whole “alphabetical order” thingy: A lamp and a lamb.", "Anyway, one day, after Lord-knows-how-long of navigation. The lamb was lost.", "He cried, and baaed, and bleated but had … no one to guide.", "By the way, on the same day, after Lord-knows-how-long of illumination The lamp was out.", "It waited, and waited and waited but had … no one to guide.", "Suddenly, out of nowhere, the lamb saw the lamp.", "Fortunately, out of curiosity, the lamp saw the lamb.", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of cordiality One guided the other.", "And so we have it … A lost lamb and a found lamp lived happily ever after.", "In fact, till this day, it is no mystery in the mutualistic fashion at which they managed to live happily guiding each other."], "9": ["Once, a long long time ago, in forest far, far away, there lived, among others, like chimpanzees, gorillas, and orangutans, a monkey.", "At about the same time, in a land that is not so far away from this forest, there lived, among others, like grapes, tomatoes, and cucumbers, (these fruit all belong in the berry family) A banana.", "So there you have it: A monkey and a banana.", "Or if you’re into that whole “alphabetical order” thingy: A banana and a monkey.", "Anyway, one day, after Lord-knows-how-long of starvation, the monkey was hungry.", "He climbed, and climbed and climbed but had … nothing to eat.", "By the way, on the same day, after Lord-knows-how-long of stagnation, the banana was bored.", "It sat, and waited and oxidized but had … no one to trip.", "Unexpectedly, out of nowhere, the monkey saw the banana.", "Unfortunately, out of curiosity, the banana saw the monkey.", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of animosity, none touched the other.", "And so we have it … A whimsical monkey and a mischievous banana lived happily ever after.", "In fact, till this day, it remains a mystery in what childish fashion they managed to live happily tempting each other."], "10": ["Once upon a time In a farm far, far away, there lived, among others, like chicks, hens, and roosters, a chicken", "At about the same time, in a land that is not so far away from this farm, there lived, among others, like leaves, grass, and soil, a stick", "So there you have it: A chicken and a stick", "Or, if you’re not into that whole “alphabetical order” thingy: A stick and a chicken", "Anyway, one day, after Lord-knows-how-long of self-admiration. The chicken was pretty", "He showered, and dressed, and strutted and had … no need to clean", "By the way, on the same day, after Lord-knows-how-long of accumulation The stick was dirty … It rolled, and rolled, and rolled and … had to clean up", "Suddenly, out of nowhere, the chicken saw the stick.", "Fortunately, out of curiosity, the stick saw the chicken.", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of viability, one completed the other", "And so we have it … A proud chicken and a humble stick lived happily ever after", "In fact, till this day, it remains a mystery in what sanitary fashion they managed to live happily cleaning all others."], "11": ["Once upon a time, on a street far, far away, there lived, among others, like rats, cats, and traps, a dog", "At about the same time, on a street that is not so far away from this street, there lived, among others, like ropes, cords, and strings, a leash", "So there you have it: A dog and a leash", "Or, if you’re not into the whole “alphabetical order” thingy: A leash and a dog", "Anyway, one day, after Lord-knows-how-long of dejection, the dog was stray", "He growled, and barked, and whined and had … nowhere to stay", "By the way, on the same day, after Lord-knows-how-long of desolation, the leash was there", "It waited, and waited, and waited and had … no one to hold", "Suddenly, out of nowhere, the dog saw the leash", "Fortunately, out of curiosity, the leash saw the dog", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of sentimentality One held the other", "And so we have it … An abandoned dog and a discarded leash lived happily ever after", "In fact, till this day, it is no mystery in the soothing fashion at which they managed to live happily holding each other"], "12": ["Once upon a time, in a farm far, far away There lived Among others, like figs, twigs, and wigs, a pig", "At about the same time, in a farm not so far away from this farm, there lived, among others, like enokis, shiitakes, and shimejis, a truffle", "So there you have it, a pig and a truffle", "Or, if you’re not into the whole “alphabetical order” thingy: A truffle and a pig", "Anyway, one day, after Lord-knows-how-long of investigation The pig was smelling", "He dug, and dug, and dug and was … trying to find", "By the way, on the same day, after Lord-knows-how-long of seclusion The truffle was there", "It burrowed, and burrowed, and burrowed and was … trying to hide.", "Suddenly, out of nowhere, the pig saw the truffle", "Unfortunately, out of curiosity, the truffle saw the pig", "Subsequently, out of logicality, they saw each other", "Ultimately, out of tenacity One saved the other", "And so we have it … A determined pig and a shy truffle lived happily ever after", "In fact, till this day, it remains a mystery in what commensalistic fashion they managed to live happily saving each other"], "13": ["Once, a long long time ago, at an airport far, far away, there lived Among others, like beagles, sea gulls, and pringles (大蒨的最愛) An eagle.", "At about the same time, in a mailbox not so far from this airport, there lived, among others, like postcards, presents, and paper planes (大蒨的最愛) A letter", "So there you have it, an eagle and a letter", "Or, if you’re not into the whole “alphabetical order” thingy: A letter and an eagle", "Anyway, one day, after Lord-knows-how-long of aviation The eagle was flying.", "He soared, and soared, and soared, but had … nothing to carry", "By the way, on the same day, after Lord-knows-how-long of composition The letter was there", "It yearned, and waited, and despaired, and had … no one to carry", "Suddenly, out of nowhere, the eagle saw the letter", "Fortunately, out of curiosity, the letter saw the eagle", "Subsequently, out of logicality, they saw each other", "Ultimately, out of partiality, one carried the other", "And so we have it, a soaring eagle and a written letter lived happily ever after", "In fact, Till this day, it remains a mystery in what spectacular fashion they managed to live happily carrying each other"], "14": ["Once upon a time, on a mountain far, far away, there lived, among others, like pineapples, mangoes, and yams, a bear", "At about the exact same time, on the Pacific Ocean that is not so far away from this mountain, there lived, among others, like continents, countries, and nations, an island", "So there you have it: A bear and an island", "Or, if you’re not into the whole “alphabetical order” thingy: An island and a bear", "Anyway, one day, after Lord-knows-how-long of suppression The bear was careful", "He won, and lost, and tied (平手 … ) so … few things were said", "By the way, on the same day, after Lord-knows-how-long of negligence The island was grateful", "It helped, and shared, and received and … most things were read", "Suddenly, out of nowhere, the bear saw the island", "Fortunately, out of curiosity, the island saw the bear", "Naturally, out of logicality They saw each other", "Ultimately, out of piety One loved the other", "And so we have it, a careful bear and a forgotten island lived happily ever after", "In fact, Till this day, it remains a mystery in what fashion they managed to live happily loving each other"], "1": ["Once upon a time, in a land which is far, far away, there lived, among others, like rats, cats, and bats, a mouse.", "At just about the same time, in a land that is not so far away from this land, there lived, among others, like cakes, crackers, and cameras, a cheese.", "So there you have it: A mouse and a cheese.", "Or, if you’re into that whole “alphabetical order” thingy: A cheese and a mouse.", "Anyway, one day, after Lord-knows-how-long of starvation, the mouse was hungry.", "He looked, and searched, and failed and had … nothing to eat.", "By the way, on that same day, after Lord-knows-how-long of meditation, the cheese was there.", "It sat, and breathed, and aged and had … nowhere to go.", "Suddenly, out of nowhere, the mouse saw the cheese.", "Unfortunately, out of curiosity, the cheese saw the mouse.", "Subsequently, out of logicality, they saw each other.", "Ultimately, out of necessity, one ate the other.", "And so we have it … A hungry mouse and an aging cheese lived happily ever after.", "In fact, till this day, it remains a mystery in what exact fashion they managed to live happily in each other."]};
+var BIGK=[[1, "老鼠", "起司", "starvation", "meditation", "Suddenly", "Unfortunately", "necessity", "ate"], [2, "牛", "掃帚", "starvation", "VEGETATION", "Suddenly", "Unfortunately", "—", "—"], [3, "小熊", "小熊", "immigration", "immigration", "Suddenly", "Fortunately", "FAMILIARITY", "hugged"], [4, "兔子", "帽子", "standing-ovation", "being late", "Suddenly", "Unfortunately", "functionality", "hid"], [5, "龍", "雲", "incineration", "floatation", "Unexpectedly", "Fortunately", "benignity", "helped"], [6, "蛇", "笛子", "manipulation", "orchestration", "Suddenly", "Unfortunately", "gaiety", "played"], [7, "小馬", "玉米", "migration", "fruition", "Suddenly", "Luckily", "solidarity", "saved"], [8, "羊", "燈", "navigation", "illumination", "Suddenly", "Fortunately", "cordiality", "guided"], [9, "猴子", "香蕉", "starvation", "stagnation", "Unexpectedly", "Unfortunately", "animosity", "touched（none）"], [10, "雞", "樹枝", "self-admiration", "accumulation", "Suddenly", "Fortunately", "viability", "completed"], [11, "狗", "牽繩", "dejection", "desolation", "Suddenly", "Fortunately", "sentimentality", "held"], [12, "豬", "松露", "investigation", "seclusion", "Suddenly", "Unfortunately", "tenacity", "saved"], [13, "鷹", "信", "aviation", "composition", "Suddenly", "Fortunately", "partiality", "carried"], [14, "熊", "島", "suppression", "negligence", "Suddenly", "Fortunately", "piety", "loved"]];
+var BIGS=[["Once upon a time,", "開場：很久以前（交代第一位主角）"], ["At the same time,", "同一時間（交代第二位主角）"], ["So:", "小結：把兩位主角放在一起"], ["Or:", "換個順序再說一次"], ["Anyway,", "言歸正傳：進入主角的困境"], ["He had …", "第一位主角缺什麼"], ["By the way,", "順帶一提：切換到另一位主角"], ["It had …", "第二位主角缺什麼"], ["Suddenly,", "突然：相遇的起點"], ["Unfortunately,", "轉折副詞：（不）幸地，也可換 Fortunately / Luckily / Unexpectedly"], ["Subsequently,", "隨後：事情接著發生"], ["Ultimately,", "最終：結局的動作"], ["And so,", "於是：收尾"], ["In fact,", "事實上：到今天仍是個謎"]];
+var BIGP=["Once upon a time, a mouse.", "At the same time, a cheese.", "So: A mouse and a cheese.", "Or: A cheese and a mouse.", "Anyway the mouse was hungry.", "He had nothing to eat.", "By the way the cheese was there.", "It had nowhere to go.", "Suddenly, the mouse saw the cheese.", "Unfortunately, the cheese saw the mouse.", "Subsequently, they saw each other.", "Ultimately, one ate the other.", "And so, happily ever after.", "In fact, happily in each other."];
+var BG={n:1,v:'cmp',m:'a'},BGTOK=0;
+function bgState(){if(!S.big||typeof S.big!=='object')S.big={};if(!S.big.w)S.big.w={};return S.big}
+function bgBlocks(us){var b=[[],[],[],[]],k=0;us.forEach(function(u,i){if(/^Anyway/.test(u))k=1;if(/^(Suddenly|Unexpectedly)/.test(u))k=2;if(/^And so/.test(u))k=3;b[k].push(i)});return b.filter(function(x){return x.length})}
+function bgMarks(us,ls){
+  var res=us.map(function(){return []}),u=0,pos=0;
+  ls.forEach(function(l){
+    var ws=l.toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);if(!ws.length)return;
+    var re=new RegExp(ws.join("[^a-z']+"),'i');
+    for(var k=u;k<us.length&&k<=u+3;k++){
+      var m=re.exec(us[k].slice(k===u?pos:0));
+      if(m){var st=(k===u?pos:0)+m.index;res[k].push([st,st+m[0].length]);u=k;pos=st+m[0].length;return}
+    }
+  });
+  return res;
+}
+function bgHL(str,rg){
+  var out=[],at=0;rg.forEach(function(r){if(r[0]>at)out.push(document.createTextNode(str.slice(at,r[0])));out.push(h('mark',{text:str.slice(r[0],r[1])}));at=r[1]});
+  if(at<str.length)out.push(document.createTextNode(str.slice(at)));return out;
+}
+function bgStop(){BGTOK++;stopSay();document.querySelectorAll('#big-text .bu.on').forEach(function(x){x.classList.remove('on')})}
+function bgSpeakUnit(i,done){
+  var us=BIGU[BG.n],units=document.querySelectorAll('#big-text .bu'),el=units[i];if(!el){if(done)done();return}
+  var tok=++BGTOK;units.forEach(function(x){x.classList.remove('on')});el.classList.add('on');stopSay();pauseAllAudio();
+  var txt=BG.v==='short'?lines(BG.n)[i]:us[i];
+  say(txt.replace(/…/g,','),function(){if(tok!==BGTOK)return;el.classList.remove('on');if(done)done()});
+}
+function bgRead(){
+  var n=BG.n,us=BIGU[n],ls=lines(n),box=$('#big-text');box.replaceChildren();
+  box.className='bigtext'+(BG.v==='short'?' v-short':BG.v==='long'?' v-long':'');
+  $('#big-title').textContent='第 '+ZH[n]+' 首 · '+PAIRS[n-1].t+'：'+PAIRS[n-1].a+' ＆ '+PAIRS[n-1].b;
+  if(BG.v==='short'){
+    var st=h('div',{class:'bb'});ls.forEach(function(l,i){st.append(h('button',{class:'bu',type:'button',onclick:function(){bgShortSay(i)}},l))});box.append(st);
+  }else{
+    var MK=bgMarks(us,ls);
+    bgBlocks(us).forEach(function(idx){
+      var bb=h('div',{class:'bb'});
+      idx.forEach(function(i){var u=us[i];bb.append(h('button',{class:'bu',type:'button','data-i':String(i),onclick:function(){bgSpeakUnit(i)}},BG.v==='cmp'?bgHL(u,MK[i]):u))});
+      box.append(bb);
+    });
+  }
+  $('#big-note').textContent=n===2?'第 2 首的原教材寫到「Subsequently」為止，後面還沒有寫完。':(n===5||n===13?'括號裡的中文是原教材的提示。':'');
+  var pb=$('#big-pills');pb.replaceChildren();
+  PAIRS.forEach(function(p){pb.append(h('button',{class:'pn',type:'button','aria-pressed':String(p.n===n),onclick:function(){bgStop();BG.n=p.n;bgRead()}},ic(p),h('span',{text:String(p.n)})))});
+  document.querySelectorAll('[data-bv]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.bv===BG.v));b.classList.toggle('ghost',b.dataset.bv!==BG.v)});
+}
+function bgShortSay(i){var tok=++BGTOK;var els=document.querySelectorAll('#big-text .bu');els.forEach(function(x){x.classList.remove('on')});els[i].classList.add('on');stopSay();pauseAllAudio();sayLine(BG.n,i,lines(BG.n)[i],function(){if(tok===BGTOK)els[i].classList.remove('on')})}
+function bgPlayAll(){
+  var els=document.querySelectorAll('#big-text .bu'),i=0;
+  (function next(){if(i>=els.length)return;var k=i++;
+    if(BG.v==='short'){var tok=++BGTOK;els.forEach(function(x){x.classList.remove('on')});els[k].classList.add('on');stopSay();sayLine(BG.n,k,lines(BG.n)[k],function(){if(tok!==BGTOK)return;els[k].classList.remove('on');setTimeout(next,250)})}
+    else bgSpeakUnit(parseInt(els[k].dataset.i,10),function(){setTimeout(next,250)});
+  })();
+}
+function bgDiff(a,b){
+  function toks(x){return x.toLowerCase().replace(/[…“”"]/g,' ').replace(/[’]/g,"'").replace(/[^a-z' -]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean)}
+  var A=toks(a),B=toks(b),n=A.length,m=B.length,L=[];for(var i=0;i<=n;i++){L.push(new Array(m+1).fill(0))}
+  for(i=n-1;i>=0;i--)for(var j=m-1;j>=0;j--)L[i][j]=A[i]===B[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  var i2=0,j2=0,hit={};while(i2<n&&j2<m){if(A[i2]===B[j2]){hit[i2]=1;i2++;j2++}else if(L[i2+1][j2]>=L[i2][j2+1])i2++;else j2++}
+  return {A:A,hit:hit,ok:Object.keys(hit).length,total:A.length,extra:m-Object.keys(hit).length};
+}
+function bgWrite(){
+  var box=$('#big-write');box.replaceChildren();var mode=BG.m,W=bgState().w,U1=BIGU[1];
+  $('#big-wl').textContent=mode==='a'?'左邊是短句提示，請用 14 個連接詞把它寫成完整的長句。寫完可以看範例，對照自己寫得怎麼樣。':'先讀過「老鼠遇言：大文法完整版」，再按「遮住範例」，憑記憶把句子寫出來，按「核對」看差在哪裡。';
+  document.querySelectorAll('[data-bm]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.bm===mode));b.classList.toggle('ghost',b.dataset.bm!==mode)});
+  var wrap=h('div',{class:'bws'});
+  for(var i=0;i<14;i++)(function(i){
+    var key=mode+i,ta=h('textarea',{rows:'2','aria-label':'第 '+(i+1)+' 句',placeholder:mode==='a'?'在這裡寫長句…':'在這裡默寫…'});ta.value=W[key]||'';
+    ta.addEventListener('input',function(){W[key]=ta.value;save()});
+    var fb=h('div',{class:'bwfb'}),mdl=h('div',{class:'bwmdl',hidden:mode==='d'});mdl.textContent=U1[i];
+    var it=h('div',{class:'bwit'},h('div',{class:'bwno',text:'第 '+(i+1)+' 句　'+BIGS[i][0]}));
+    if(mode==='a')it.append(h('div',{class:'bwpr',lang:'en',text:BIGP[i]}));
+    else{mdl.hidden=false;it.append(mdl)}
+    it.append(ta);
+    var bar=h('div',{class:'bwbar'});
+    if(mode==='a'){
+      bar.append(h('button',{class:'btn sm ghost',type:'button',text:'看範例',onclick:function(){mdl.hidden=!mdl.hidden;if(!mdl.hidden){S.done.big=true;save()}}}));
+      it.append(bar,mdl);
+    }else{
+      bar.append(h('button',{class:'btn sm ghost',type:'button',text:'遮住 / 顯示範例',onclick:function(){mdl.hidden=!mdl.hidden}}));
+      bar.append(h('button',{class:'btn sm',type:'button',text:'核對',onclick:function(){
+        var d=bgDiff(U1[i],ta.value);fb.replaceChildren();
+        var pct=d.total?Math.round(d.ok/d.total*100):0;
+        fb.append(h('div',{class:'bwsc',text:'答對 '+d.ok+' / '+d.total+' 個字（'+pct+'%）'+(d.extra>0?'，多寫 '+d.extra+' 個字':'')}));
+        var line=h('div');d.A.forEach(function(w,k){if(k)line.append(' ');line.append(h('span',{class:d.hit[k]?'ok':'miss',text:w}))});fb.append(line);
+        if(d.ok>0){S.done.big=true;save()}
+      }}));
+    }
+    bar.append(h('button',{class:'btn sm ghost',type:'button',text:'▶ 聽範例',onclick:function(){bgStop();say(U1[i].replace(/…/g,','))}}));
+    if(mode==='d')it.append(bar,fb);
+    wrap.append(it);
+  })(i);
+  box.append(wrap);
+}
+renders.big=function(){
+  var tb=$('#big-steps');if(!tb.children.length){
+    BIGS.forEach(function(st,i){tb.append(h('tr',null,h('td',{text:String(i+1)}),h('td',{style:'color:var(--crimson);font-weight:700;white-space:nowrap',text:st[0]}),h('td',{text:st[1]}),h('td',{lang:'en',style:'font-family:var(--font-en)',text:BIGU[1][i]}),h('td',null,h('button',{class:'btn sm ghost',type:'button',text:'▶',onclick:function(){bgStop();say(BIGU[1][i].replace(/…/g,','))}}))))});
+    var kb=$('#big-key');BIGK.forEach(function(k){var en=function(t){return h('td',{lang:'en',style:'font-family:var(--font-en)',text:t})};kb.append(h('tr',null,h('td',{text:'第 '+ZH[k[0]]+' 首 '+k[1]+'＆'+k[2]}),en(k[3]+' ／ '+k[4]),en(k[5]+' → '+k[6]),en(k[7]),en(k[8])))});
+  }
+  bgRead();bgWrite();
+};
+document.querySelectorAll('[data-bv]').forEach(function(b){b.addEventListener('click',function(){bgStop();BG.v=b.dataset.bv;bgRead()})});
+document.querySelectorAll('[data-bm]').forEach(function(b){b.addEventListener('click',function(){BG.m=b.dataset.bm;bgWrite()})});
+$('#big-play').addEventListener('click',function(){bgStop();bgPlayAll()});
+$('#big-stop').addEventListener('click',bgStop);
 /* save helper */
 function saveFile(name,blob,okMsg){
   var done=function(){toast(okMsg||'已儲存')};
@@ -1925,7 +2093,7 @@ function saveFile(name,blob,okMsg){
   }else fallback();
 }
 /* backup file */
-function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{}};$('#exp').value=JSON.stringify(data)}
+function refreshExport(){var data={stamps:S.stamps,done:S.done,quizBest:S.quizBest,poems:S.poems,ls:S.ls,assess:S.assess,create:S.create,chunks:S.chunks,daily:S.daily||{},big:S.big||{}};$('#exp').value=JSON.stringify(data)}
 $('#exp-copy').addEventListener('click',refreshExport,true);
 $('#exp-file').addEventListener('click',function(){
   refreshExport();saveFile('yansuoyuyan-backup-'+iso()+'.json',new Blob([$('#exp').value],{type:'application/json'}),'已儲存備份檔');
