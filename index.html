@@ -218,6 +218,7 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 .edb.edok{background:var(--leaf);color:#fff;border-color:var(--leaf)}.edb.edno{background:var(--crimson);color:#fff;border-color:var(--crimson)}.edb:disabled{opacity:1}
 .edmsg{margin:0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:14px;line-height:1.6}.edmsg.ok{border-left:5px solid var(--leaf)}.edmsg.no{border-left:5px solid var(--crimson)}.edmsg[hidden]{display:none}
 @media(max-width:560px){.edr{display:block}.tpl .edr{display:table-cell}}
+.ocb{display:inline-flex;gap:8px;align-items:baseline;background:none;border:0;padding:4px 6px;margin:-4px -6px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:10px}.ocb:hover{background:var(--sky-soft)}.ocp{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-size:10px;transform:translateY(-2px)}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -975,7 +976,8 @@ h2{font-size:clamp(21px,3.4vw,27px)}
     <div class="card mt">
       <h3>原作與日常英文</h3>
       <p>遇言為了節奏、結構與擬人化，有些說法和日常英文不完全一樣。這是詩的特色，不是錯。</p>
-      <div class="tblwrap"><table class="tpl">
+      <p class="note">按 ▶ 聽，左邊是遇言原句，右邊是日常英文說法，可以比一比差在哪裡。</p>
+      <div class="tblwrap"><table class="tpl" id="oc-tbl">
         <thead><tr><th>原作表達</th><th>日常英文延伸</th></tr></thead>
         <tr><td>A cheese.</td><td>A piece of cheese.</td></tr>
         <tr><td>A corn.</td><td>An ear of corn.</td></tr>
@@ -2729,6 +2731,12 @@ function edEnd(){
   if(ED.ok>=8){S.done.ed=1;save()}
   var nx=$('#ed-next');nx.hidden=false;nx.textContent='再玩一輪';
 }
+
+document.querySelectorAll('#oc-tbl tr').forEach(function(tr){var td=tr.querySelectorAll('td');if(td.length!==2)return;
+  [0,1].forEach(function(i){var c=td[i],t=c.textContent.trim();c.textContent='';
+    var b=h('button',{class:'ocb',type:'button',lang:'en','aria-label':'聽 '+t,onclick:function(){try{stopSay()}catch(e){}
+      if(i===0){for(var n=1;n<=14;n++){var L=lines(n);for(var j=0;j<L.length;j++){if(L[j].trim().toLowerCase()===t.toLowerCase()){sayLine(n,j,L[j]);return}}}}
+      say(t)}},h('span',{class:'ocp','aria-hidden':'true',text:'▶'}),h('span',{text:t}));c.append(b)})});
 $('#ed-play').addEventListener('click',function(){edSay()});
 $('#ed-slow').addEventListener('click',function(){edSay(true)});
 $('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
