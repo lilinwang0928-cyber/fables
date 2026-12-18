@@ -228,6 +228,7 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 @keyframes mgb{0%,100%{transform:scale(1)}40%{transform:scale(1.12) rotate(-3deg)}}
 @media(prefers-reduced-motion:reduce){.mgc.nw,.mgc.pl .mgi{animation:none}}
 .zhead2{display:grid;grid-template-columns:1.36fr 1fr;align-items:stretch;gap:10px;margin:0 0 12px}.zfig{margin:0;border-radius:16px;overflow:hidden;background:#777}.zfig img{display:block;width:100%;height:100%;object-fit:cover}.zfa img{aspect-ratio:1783/1315}.zfb img{object-position:30% 35%}@media(max-width:560px){.zhead2{grid-template-columns:1fr}.zfb img{aspect-ratio:16/9;object-position:40% 30%}}
+.zhc.mode-c .zr,.zhc.mode-e .zr{grid-template-columns:1fr}.zhc.mode-c .zr .e,.zhc.mode-e .zr .c{display:none}.zhc.mode-e .zr .e{font-size:20px}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -819,7 +820,7 @@ h2{font-size:clamp(21px,3.4vw,27px)}
         <button class="btn sm" type="button" id="zh-stop">■ 停止</button>
       </div>
       <div id="zh-rows"></div>
-      <p class="zfoot">點任何一列：先聽英文（真人），再念中文。「只看中文」可以自己試著說出英文，再點一下核對。中文朗讀用你裝置的中文語音。</p>
+      <p class="zfoot">點任何一列：先聽英文（真人），再念中文。「只看中文」可以自己試著說出英文，再點一下核對。中文朗讀用你裝置內建的臺灣中文語音（例如 iPhone、Mac 的「美佳」）；連播時會切回中英對照，一句一句亮起來。</p>
     </div>
     <div class="card mt">
       <h3 id="shop-title"></h3>
@@ -2150,14 +2151,29 @@ var ZH1=[['一耗，','A mouse.'],['一起；','A cheese.'],['一耗又一起，
 ['那耗見到起，','The mouse saw the cheese.'],['那耗起見到；','The cheese saw the mouse.'],['對到眼睛了，','They saw each other.'],['我變不餓了；','One ate the other.'],
 ['歡天地幸福快樂，','Happily ever after.'],['歡喜地因已融了！','Happily in each other.']];
 var ZHTOK=0;
+var ZHV=null;
+function zhVoice(){
+  if(ZHV)return ZHV;
+  try{var vs=speechSynthesis.getVoices()||[];
+    var tw=vs.filter(function(v){return /zh[-_]TW|cmn[-_]Hant[-_]TW|zh[-_]Hant/i.test(v.lang)});
+    var pref=tw.filter(function(v){return /Meijia|美佳|Hsiao|Yating|HanHan|Zhiwei|Google/i.test(v.name)});
+    ZHV=pref[0]||tw[0]||null}catch(e){}
+  return ZHV;
+}
+try{speechSynthesis.addEventListener('voiceschanged',function(){ZHV=null;zhVoice()})}catch(e){}
+/* iPhone/iPad 的瀏覽器只允許「使用者點擊當下」開始說話；先在點擊時用無聲的一句解鎖，之後英文播完再接中文才唸得出來 */
+function zhUnlock(){try{var u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='zh-TW';var v=zhVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function zhSpeak(t,done){
+  var fin=false;function end(){if(fin)return;fin=true;clearTimeout(tm);if(done)done()}
+  var tm=setTimeout(end,Math.max(2500,t.length*450));
   try{var u=new SpeechSynthesisUtterance(t.replace(/[，；。！]/g,'，'));u.lang='zh-TW';u.rate=0.9;
-    var vs=speechSynthesis.getVoices().filter(function(v){return /zh[-_]TW|cmn-Hant|zh-Hant/i.test(v.lang)});if(vs[0])u.voice=vs[0];
-    u.onend=function(){if(done)done()};u.onerror=function(){if(done)done()};speechSynthesis.speak(u)}catch(e){if(done)done()}
+    var v=zhVoice();if(v)u.voice=v;
+    u.onend=end;u.onerror=end;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){end()}
 }
 function zhRowPlay(i,done){
   var rows=document.querySelectorAll('#zh-rows .zr'),r=rows[i];if(!r){if(done)done();return}
   var tok=++ZHTOK;rows.forEach(function(x){x.classList.remove('on')});r.classList.add('on');
+  try{r.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}
   stopSay();pauseAllAudio();
   sayLine(1,i,ZH1[i][1],function(){
     if(tok!==ZHTOK)return;
@@ -2172,7 +2188,7 @@ function zhRender(){
   var img=$('#zh-img');img.replaceChildren();img.append(ic(PAIRS[0],'big'));var eb=h('span',{style:'font-size:44px;line-height:64px',text:PAIRS[0].eb});img.append(eb);
   var box=$('#zh-rows');box.replaceChildren();
   STZ.forEach(function(r){var st=h('div',{class:'zst'});
-    for(var i=r[0];i<=r[1];i++)(function(i){st.append(h('button',{class:'zr',type:'button','aria-label':ZH1[i][0]+' '+ZH1[i][1],onclick:function(){zhRowPlay(i)}},
+    for(var i=r[0];i<=r[1];i++)(function(i){st.append(h('button',{class:'zr',type:'button','aria-label':ZH1[i][0]+' '+ZH1[i][1],onclick:function(){zhUnlock();zhRowPlay(i)}},
       h('span',{class:'c',text:ZH1[i][0]}),h('span',{class:'e',lang:'en',text:ZH1[i][1]})))})(i);
     box.append(st)});
 }
@@ -2183,6 +2199,8 @@ function zhRender(){
     c.classList.remove('mode-c','mode-e');if(b.dataset.m!=='b')c.classList.add('mode-'+b.dataset.m)})});
   $('#zh-stop').addEventListener('click',zhStop);
   $('#zh-play').addEventListener('click',function(){
+    zhUnlock();
+    var bb=c.querySelector('[data-m="b"]');if(bb)bb.click();
     var i=0;(function next(){if(i>=ZH1.length)return;var k=i++;zhRowPlay(k,function(){setTimeout(next,250)})})();
   });
 })();
