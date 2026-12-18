@@ -757,6 +757,12 @@ h2{font-size:clamp(21px,3.4vw,27px)}
   <section class="stage" id="s-sound" hidden>
     <h2>咬字練功房</h2>
     <p class="lead">十七個遇言裡最容易唸歪的地方。點單字聽示範，翻完卡片再做小測驗。</p>
+    <div class="card mt sndvid">
+      <h3>🎬 影片：老鼠遇言很靠譜</h3>
+      <p>先看影片聽咬字，再往下翻卡片練習。</p>
+      <div class="mt" id="sv-box"><button class="btn" type="button" id="sv-load">▶ 載入影片</button></div>
+      <div class="row mt"><a class="btn sm ghost" href="https://youtu.be/IV5veKUwB-0" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">在 YouTube 開啟 ↗</a></div>
+    </div>
         <div class="cards mt" id="cards"></div>
 
     <h3 class="mt2">隨時可用的兩個招數</h3>
@@ -2741,6 +2747,7 @@ document.querySelectorAll('#oc-tbl tr').forEach(function(tr){var td=tr.querySele
     var b=h('button',{class:'ocb',type:'button',lang:'en','aria-label':'聽 '+t,onclick:function(){try{stopSay()}catch(e){}
       if(i===0){for(var n=1;n<=14;n++){var L=lines(n);for(var j=0;j<L.length;j++){if(L[j].trim().toLowerCase()===t.toLowerCase()){sayLine(n,j,L[j]);return}}}}
       say(t)}},h('span',{class:'ocp','aria-hidden':'true',text:'▶'}),h('span',null,h('span',{text:t}),OCZ[t]?h('small',{class:'ocz',lang:'zh-Hant',text:OCZ[t]}):null));c.append(b)})});
+$('#sv-load').addEventListener('click',function(){$('#sv-box').replaceChildren(h('iframe',{src:'https://www.youtube-nocookie.com/embed/IV5veKUwB-0?rel=0&autoplay=1',title:'老鼠遇言很靠譜',allow:'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',allowfullscreen:true,style:'width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000'}))});
 $('#ed-play').addEventListener('click',function(){edSay()});
 $('#ed-slow').addEventListener('click',function(){edSay(true)});
 $('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
