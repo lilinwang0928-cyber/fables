@@ -602,7 +602,7 @@ html.is-app body{overscroll-behavior-y:none}
 .nbsw{display:inline-flex;gap:4px;align-items:center}.nbsep{flex:0 0 1px;height:24px;background:var(--line);margin:0 2px}
 .nbcol{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.nbcol.on{box-shadow:0 0 0 3px var(--btn)}
 .nbsz{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.nbsz i{display:block;border-radius:50%;background:var(--ink)}.nbsz.on{box-shadow:0 0 0 2px var(--btn)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nbsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .nbbook{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;color:#1d2a3a}
 .nbleft{position:relative;border-right:1px solid #e3e3e3;background:#fff}
 .nbleft img{display:block;width:100%;height:auto}
@@ -629,6 +629,24 @@ html.is-app body{overscroll-behavior-y:none}
 @media(max-width:820px){.nbbook{grid-template-columns:1fr}.nbleft{border-right:0;border-bottom:1px dashed #ccc}.nbgrid{min-height:640px}.nbtools{top:56px}}
 @media(max-width:820px){.nbtools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nbtools::-webkit-scrollbar{display:none}.nbtools>*{flex:none}.nbleft.covered img{display:none}.nbleft.covered{min-height:96px}}
 @media(max-width:560px){.nbrow textarea{font-size:17px;line-height:40px}.nbn{font-size:22px;width:34px}.nbgrid{background-size:20px 20px;min-height:600px}.nbhdr input{width:70px}.nbbadge{height:32px}}
+
+/* 總覽 */
+.ovtab{font-weight:800;position:sticky;left:0;z-index:2;background:var(--btn)!important;color:var(--btn-ink)!important;box-shadow:6px 0 10px -4px rgba(0,0,0,.18)}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(10,20,30,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;overflow-y:auto}
+.ovl[hidden]{display:none}
+.ovbox{background:var(--bg,#fbf8f2);color:var(--ink);width:100%;max-width:880px;border-radius:22px;padding:18px 18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:cdin .3s ease-out}
+:root[data-theme="dark"] .ovbox{background:#1b2229}
+.ovtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.ovtop h2{margin:0;font-size:22px}
+.ovsum{margin:6px 0 4px;font-size:13px;color:var(--muted)}
+.ovg{margin:14px 0 8px;font-size:13px;letter-spacing:.12em;color:var(--muted)}
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px}
+.ovc{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:64px}
+.ovc:hover,.ovc:focus-visible{border-color:var(--btn);transform:translateY(-1px)}
+.ovc.on{border-color:var(--btn);box-shadow:0 0 0 2px var(--btn) inset}
+.ovi{font-size:28px;line-height:1;flex:none;width:36px;text-align:center}
+.ovt{display:flex;flex-direction:column;gap:2px;min-width:0}.ovt b{font-size:15px}.ovt small{font-size:12px;color:var(--muted);line-height:1.4}
+body.ovopen{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.ovbox{animation:none}}
 </style>
 </head><body>
 
@@ -646,11 +664,13 @@ html.is-app body{overscroll-behavior-y:none}
       <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">真人</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
       <button class="btn sm ghost" id="theme-btn" aria-label="切換深色或淺色版面"><span class="theme-ico" aria-hidden="true">🌙</span> <span id="theme-txt">深色版面</span></button>
       <button class="btn sm ghost" id="tour-btn" aria-label="1 分鐘導覽">？<span class="tl"> 導覽</span></button>
+      <button class="btn sm ghost" id="ov-btn" type="button" aria-label="打開總覽頁">☰<span class="tl"> 總覽</span></button>
       <button class="btn sm ghost" id="refresh" aria-label="重新整理這一頁">↻<span class="tl"> 重新整理</span></button>
     </div>
   </header>
 
   <nav class="tabs" id="tabs" aria-label="學習區">
+    <button class="tab ovtab" type="button" id="ov-tab" aria-label="打開總覽頁">☰ 總覽</button>
     <span class="tg">認識</span>
     <button class="tab" data-target="home">首頁</button>
     <button class="tab" data-target="map">學習地圖</button>
@@ -1214,7 +1234,14 @@ html.is-app body{overscroll-behavior-y:none}
     </div>
     <div class="cdgrid" id="cd-grid"></div>
   </section>
-  <div class="cdov" id="cd-ov" hidden role="dialog" aria-modal="true" aria-label="獲得新獎卡"><div class="cdbox" id="cd-box"></div></div>
+  <div class="ovl" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ov-h">
+  <div class="ovbox">
+    <div class="ovtop"><h2 id="ov-h">📚 總覽</h2><button class="btn sm ghost" type="button" id="ov-x" aria-label="關閉總覽">✕ 關閉</button></div>
+    <p class="ovsum" id="ov-sum"></p>
+    <div id="ov-list"></div>
+  </div>
+</div>
+<div class="cdov" id="cd-ov" hidden role="dialog" aria-modal="true" aria-label="獲得新獎卡"><div class="cdbox" id="cd-box"></div></div>
 
   <section class="stage" id="s-stamps" hidden>
     <h2>成果檢核</h2>
@@ -2997,7 +3024,7 @@ function nbSaveInk(){try{localStorage.setItem('yysy-note-ink',JSON.stringify(NB.
 var NBC=['#1d2a3a','#1f5fbf','#c0392b','#1e8449'],NBZ=[[2,'細'],[3.5,'中'],[6,'粗']];
 function nbTools(){
   var c=$('#nb-colors');c.replaceChildren();NBC.forEach(function(col){c.append(h('button',{type:'button',class:'nbcol'+(NB.color===col?' on':''),style:'background:'+col,'aria-label':'筆的顏色','aria-pressed':String(NB.color===col),onclick:function(){NB.color=col;NB.tool='pen';nbTools()}}))});
-  var z=$('#nb-sizes');z.replaceChildren();NBZ.forEach(function(x){z.append(h('button',{type:'button',class:'nbsz'+(NB.size===x[0]?' on':''),'aria-pressed':String(NB.size===x[0]),onclick:function(){NB.size=x[0];if(NB.tool!=='erase')NB.tool='pen';nbTools()}},h('i',{style:'width:'+(x[0]*2+2)+'px;height:'+(x[0]*2+2)+'px'}),h('span',{class:'sr',text:x[1]})))});
+  var z=$('#nb-sizes');z.replaceChildren();NBZ.forEach(function(x){z.append(h('button',{type:'button',class:'nbsz'+(NB.size===x[0]?' on':''),'aria-pressed':String(NB.size===x[0]),onclick:function(){NB.size=x[0];if(NB.tool!=='erase')NB.tool='pen';nbTools()}},h('i',{style:'width:'+(x[0]*2+2)+'px;height:'+(x[0]*2+2)+'px'}),h('span',{class:'nbsr',text:x[1]})))});
   document.querySelectorAll('[data-nt]').forEach(function(b){var on=b.dataset.nt===NB.tool;b.setAttribute('aria-pressed',String(on));b.classList.toggle('ghost',!on)});
   var g=$('#nb-grid');g.dataset.tool=NB.tool;
   document.querySelectorAll('#nb-rows textarea').forEach(function(t){t.readOnly=NB.tool!=='type';t.tabIndex=NB.tool==='type'?0:-1});
@@ -3066,6 +3093,28 @@ function nbPush(){try{NB.undo.push(nbCx.getImageData(0,0,nbCv.width,nbCv.height)
   var _rz=0;window.addEventListener('resize',function(){clearTimeout(_rz);_rz=setTimeout(function(){if(!$('#s-note').hidden)nbFit()},200)});
 })();
 renders.note=function(){nbRender()};
+
+/* ---------- 總覽頁 ---------- */
+var OVI={home:['🏠','首頁','今天從哪裡開始、全篇朗讀、每日打卡'],map:['🗺','學習地圖','16 週怎麼走'],struct:['🧱','結構 4442','每首 14 行的四段結構'],pairs:['🐭','十四對','14 隻動物遇見 14 個東西，配對挑戰'],
+ shop:['🛠','遇言工作坊','逐首練：全文、驚豔版、積木與語調、蓋章'],tone:['🎵','語調哼唱','先練音、再哼語調、再唸整句'],sound:['👄','咬字練功房','最容易唸歪的地方＋影片'],
+ chunk:['🧩','語塊實驗室','把句子切成語塊來唸'],find:['🔍','遇言大發現','文法、-ed 發音、原作與日常英文'],big:['📚','大遇言','從 14 行長成一篇故事、中／大默寫'],note:['📓','默寫筆記本','紙本學習單樣式，可手寫、可打字'],create:['✏️','創作坊','寫出自己的遇言'],
+ plan:['📅','學習日程','週、月、年計畫與行事曆'],cards:['🎁','獎卡','收集動物卡與成就卡'],stamps:['✅','成果檢核','看自己完成了哪些']};
+function ovOpen(){
+  var list=$('#ov-list');list.replaceChildren();var grp=null,g=null;
+  [].forEach.call(document.querySelectorAll('#tabs > *'),function(el){
+    if(el.classList.contains('tg')){grp=el.textContent;g=h('div',{class:'ovgrid'});list.append(h('h3',{class:'ovg',text:grp}),g);return}
+    var t=el.dataset.target;if(!t||!OVI[t]||!g)return;var o=OVI[t],cur=t===S.tab;
+    g.append(h('button',{type:'button',class:'ovc'+(cur?' on':''),'aria-current':cur?'page':null,onclick:function(){ovClose();show(t);try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}}},
+      h('span',{class:'ovi','aria-hidden':'true',text:o[0]}),h('span',{class:'ovt'},h('b',{text:o[1]}),h('small',{text:o[2]}))));
+  });
+  var st=Object.keys(S.stamps||{}).length;var days=0;try{days=Object.keys(dkData()).length}catch(e){}
+  $('#ov-sum').textContent='已蓋章 '+st+' / 14 首　·　打卡 '+days+' 天　·　目前在「'+((OVI[S.tab]||['',''])[1])+'」';
+  $('#ov').hidden=false;document.body.classList.add('ovopen');setTimeout(function(){var c=document.querySelector('.ovc.on')||document.querySelector('.ovc');if(c)c.focus()},50);
+}
+function ovClose(){$('#ov').hidden=true;document.body.classList.remove('ovopen')}
+$('#ov-btn').addEventListener('click',ovOpen);$('#ov-tab').addEventListener('click',ovOpen);$('#ov-x').addEventListener('click',ovClose);
+$('#ov').addEventListener('click',function(e){if(e.target===this)ovClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#ov').hidden)ovClose()});
 $('#ed-play').addEventListener('click',function(){edSay()});
 $('#ed-slow').addEventListener('click',function(){edSay(true)});
 $('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
