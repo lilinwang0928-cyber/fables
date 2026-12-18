@@ -220,6 +220,13 @@ h1{font-size:clamp(24px,4.6vw,34px);line-height:1.2;text-wrap:balance}
 @media(max-width:560px){.edr{display:block}.tpl .edr{display:table-cell}}
 .ocb{display:inline-flex;gap:8px;align-items:baseline;background:none;border:0;padding:4px 6px;margin:-4px -6px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;border-radius:10px}.ocb:hover{background:var(--sky-soft)}.ocp{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--btn-ink);font-size:10px;transform:translateY(-2px)}
 .ocz{display:block;font-size:13px;color:var(--muted);margin-top:2px;font-family:inherit}.ocn td{padding-top:0!important;font-size:13px;color:var(--muted);border-top:0}.tpl tr:has(+ .ocn) td{border-bottom:0}
+.mgot{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0 14px}.mgot[hidden]{display:none}
+.mgc{position:relative;appearance:none;font:inherit;cursor:pointer;border:2px solid var(--leaf);background:var(--leaf-soft);color:var(--ink);border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mgc:hover{transform:translateY(-2px)}.mgc.nw{animation:cdin .45s cubic-bezier(.2,1.4,.4,1)}.mgc.pl .mgi{animation:mgb .5s}
+.mgn{font-size:11px;color:var(--muted)}.mgi{height:84px;display:flex;align-items:center;justify-content:center}.mgi img.pbody{max-height:84px;width:auto;max-width:100%;object-fit:contain}
+.mge{font-family:var(--font-en);font-weight:700;font-size:15px}.mgz{font-size:12px;color:var(--muted)}.mgs{position:absolute;top:6px;right:8px;font-size:13px}
+@keyframes mgb{0%,100%{transform:scale(1)}40%{transform:scale(1.12) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.mgc.nw,.mgc.pl .mgi{animation:none}}
 .msteps{margin:6px 0 4px;padding-left:22px;color:var(--ink2,var(--ink));font-size:14px;line-height:1.7}
 .mprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.mprog i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
 .mhint{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--btn)}
@@ -703,13 +710,13 @@ h2{font-size:clamp(21px,3.4vw,27px)}
 
     <h3 class="mt2">配對挑戰</h3>
     <p class="lead">十四首遇言各有一組「動物 → 東西」，每次隨機抽 <b>7 組</b>來配對。</p>
-    <ol class="msteps"><li>點<b>左邊的動物</b>，會念出牠的英文。</li><li>再點<b>右邊牠在遇言裡遇見的東西</b>。</li><li>配對成功會列出「第幾首」和中文意思，點一下可再聽。</li></ol>
+    <ol class="msteps"><li>點<b>左邊的動物</b>，會念出牠的英文。</li><li>再點<b>右邊牠在遇言裡遇見的東西</b>。</li><li>配對成功會在上方出現圖卡，點圖卡就能聽這一組。</li></ol>
     <div class="row mt"><button class="btn sm ghost" id="m-new">🔀 換一組（盡量抽沒玩過的）</button><label class="ck"><input type="checkbox" id="m-hard"> 困難模式：隱藏英文字，只看圖示</label><span class="pill" id="m-msg" role="status">已配對 0 / 7</span></div>
     <div class="mprog" aria-hidden="true"><i id="m-bar"></i></div>
     <p class="mhint" id="m-hint" role="status">下一步：點左邊的動物</p>
+    <div class="mgot" id="m-log" aria-label="已配對的圖卡"></div>
     <div class="match" id="match"></div>
     <div class="mdone" id="m-done" hidden></div>
-    <div class="mlog" id="m-log"></div>
 
     <h3 class="mt2">大蒨老師的 Zoom out 總整理</h3>
     <p class="lead">把 14 首放在一起看，全套遇言總共有：</p>
@@ -1504,13 +1511,18 @@ function mRender(){
   $('#m-bar').style.width=(c/MN*100)+'%';
   $('#m-hint').textContent=c===MN?'全部配對完成！':(M.sel?'再點右邊：牠在遇言裡遇見的東西':'下一步：點左邊的動物');
   /* 已配對清單 */
-  var log=$('#m-log');log.replaceChildren();
-  M.order.forEach(function(n){
+  var log=$('#m-log');log.replaceChildren();log.hidden=!M.order.length;
+  M.order.forEach(function(n,k){
     var p=PAIRS.filter(function(q){return q.n===n})[0];
-    log.append(h('button',{type:'button',onclick:function(){speak(p.a+'. '+p.b+'.',0.85)}},
-      h('span',{class:'mn',text:'第 '+ZH[p.n]+' 首'}),
-      h('span',{class:'me',text:p.a+' ＆ '+p.b}),
-      h('span',{class:'mn',text:p.za+' 遇見 '+p.zb+'　🔊'})));
+    var cd=h('button',{type:'button',class:'mgc'+(k===M.order.length-1?' nw':''),'aria-label':'聽第 '+ZH[p.n]+' 首 '+p.a+' and '+p.b,onclick:function(){
+      cd.classList.remove('pl');void cd.offsetWidth;cd.classList.add('pl');
+      var L=lines(p.n);try{stopSay()}catch(e){}if(L&&L.length>1)say(L[0],function(){say(L[1])});else speak(p.a+'. '+p.b+'.',0.85)}},
+      h('span',{class:'mgn',text:'第 '+ZH[p.n]+' 首'}),
+      h('span',{class:'mgi'},bd(p)),
+      h('span',{class:'mge',lang:'en',text:p.a+' & '+p.b}),
+      h('span',{class:'mgz',text:p.za+' 遇見 '+p.zb}),
+      h('span',{class:'mgs','aria-hidden':'true',text:'🔊'}));
+    log.append(cd);
   });
   var dn=$('#m-done');
   if(c===MN){
