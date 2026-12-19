@@ -616,7 +616,7 @@ html.is-app body{overscroll-behavior-y:none}
 .nbbadge{margin-left:auto;height:40px;width:auto}
 .nbgrid{position:relative;flex:1;min-height:520px;--cell:calc(100% / 40);
   background-color:#fff;background-image:linear-gradient(#e6e9eb 1px,transparent 1px),linear-gradient(90deg,#e6e9eb 1px,transparent 1px);background-size:22px 22px}
-.nbrows{position:absolute;inset:0;display:grid;grid-template-rows:repeat(4,1fr)}
+.nbrows{position:absolute;inset:0;display:grid;grid-template-rows:repeat(4,minmax(0,1fr))}.nbrow{min-height:0;overflow:hidden;border-bottom:1px dashed rgba(140,201,154,.35)}.nbrow:last-child{border-bottom:0}.nbrow textarea{min-height:0}
 .nbrow{position:relative;display:flex;align-items:flex-start;padding:14px 10px 4px 12px;gap:8px}
 .nbn{font:700 26px/1 "Helvetica Neue",Arial,sans-serif;color:#8cc99a;flex:none;width:44px;padding-top:8px}
 .nbrow textarea{flex:1;height:100%;resize:none;border:0;background:transparent;outline:none;font-family:var(--font-en);font-size:20px;line-height:44px;color:#1d2a3a;padding:0 4px;box-shadow:none}
