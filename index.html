@@ -696,7 +696,7 @@ h2,h3,h4{text-wrap:balance}
       <div class="stats"><span>14 篇遇言</span><span>196 行詩</span><span>16 週學習旅程</span></div>
     </div>
     <div class="tools">
-      <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">真人</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
+      <label class="srcsel"><span>🔊 英文語音</span><select id="src-sel" aria-label="選擇英文語音"><option value="real">蕭博士</option><option value="us">美式英文</option><option value="gb">英式英文</option><option value="kokoro">Kokoro AI 錄音</option></select></label>
       <button class="btn sm ghost" id="theme-btn" aria-label="切換深色或淺色版面"><span class="theme-ico" aria-hidden="true">🌙</span> <span id="theme-txt">深色版面</span></button>
       <button class="btn sm ghost" id="tour-btn" aria-label="1 分鐘導覽">？<span class="tlk"> 導覽</span></button>
       <button class="btn sm ghost" id="ov-btn" type="button" aria-label="打開總覽頁">☰<span class="tl"> 總覽</span></button>
@@ -968,7 +968,7 @@ h2,h3,h4{text-wrap:balance}
       <div id="full-art"><figure class="phf poster"><button type="button" class="pzoom" id="full-zoom" aria-label="放大海報"><img id="full-poster" alt="" width="782" height="553"></button><figcaption id="full-cap"></figcaption></figure></div>
       <div class="wrec" id="wrec"></div>
       <div id="aud-wrap" class="mt" hidden>
-        <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">🎧 蕭博士朗讀音檔（真人）：先聽一遍，再往下用積木跟著唸。整首與「▶ 整首」鈕播的是這個音檔。逐行「▶ 聽」也是真人音檔（取自「跟讀小助手」網頁的逐句音檔，已內嵌，不需連網）；單字按鈕仍是電腦語音。</p>
+        <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">🎧 蕭博士朗讀音檔：先聽一遍，再往下用積木跟著唸。整首與「▶ 整首」鈕播的是這個音檔。逐行「▶ 聽」也是蕭博士音檔（取自「跟讀小助手」網頁的逐句音檔，已內嵌，不需連網）；單字按鈕仍是電腦語音。</p>
         <audio id="aud-el" controls preload="none" style="width:100%"></audio>
       </div>
     </div>
@@ -1006,7 +1006,7 @@ h2,h3,h4{text-wrap:balance}
       <label class="ck"><input type="checkbox" id="hl-neg"> 否定字</label>
       <label class="ck"><input type="checkbox" id="hl-th"> 吐舌音 th</label>
       <label class="ck"><input type="checkbox" id="hl-rr"> 捲舌 r（約略）</label>
-      <button class="btn sm ghost" id="p-all">▶ 整首（有真人音檔時播真人）</button>
+      <button class="btn sm ghost" id="p-all">▶ 整首（有蕭博士音檔時播蕭博士）</button>
       <button class="btn sm ghost" id="p-stop">■ 停止</button>
     </div>
     <div class="row mt" id="counts"></div>
@@ -1066,7 +1066,7 @@ h2,h3,h4{text-wrap:balance}
       <div class="big-s" id="rb-built" style="min-height:3.2em"></div>
       <div class="row"><button class="btn" id="rb-check">檢查</button><button class="btn ghost" id="rb-undo">退回一個</button></div>
     </div>
-    <p class="note">按鈕標「電腦語音」的是電腦合成的聲音，僅供參考；整首與每一行的「▶ 聽」是真人音檔（逐行音檔取自跟讀小助手，已內嵌，不需連網）。</p>
+    <p class="note">按鈕標「電腦語音」的是電腦合成的聲音，僅供參考；整首與每一行的「▶ 聽」是蕭博士音檔（逐行音檔取自跟讀小助手，已內嵌，不需連網）。</p>
   </section>
 
   <!-- FIND -->
@@ -2130,7 +2130,7 @@ function findLine(text){
   return LIDX[normT(text)]||null;
 }
 function sayReal(text,done){var f=findLine(text);if(f)sayLine(f[0],f[1],text,done);else say(text,done)}
-function vtag(text){var m=srcMode();if(m==='real'&&findLine(text))return '真人';if(m==='kokoro'&&KD[normT(text)])return 'Kokoro AI';return m==='gb'?'英式':'美式'}
+function vtag(text){var m=srcMode();if(m==='real'&&findLine(text))return '蕭博士';if(m==='kokoro'&&KD[normT(text)])return 'Kokoro AI';return m==='gb'?'英式':'美式'}
 function realLbl(text){return '▶ 聽（'+vtag(text)+'）'}
 function renderFull(){
   var fp=$('#full-poster');if(fp){fp.src=POSTER[cur-1];fp.alt='第 '+ZH[cur]+' 首海報：'+lines(cur).join(' ');$('#full-cap').textContent='🖼 第 '+ZH[cur]+' 首海報（《言所遇言》14 首海報，獅吱 7 班第 11 堂課）：先看圖說故事，再對照上面的全文唸。點海報可以放大。'}
@@ -2848,7 +2848,7 @@ $('#imp-input').addEventListener('change',function(){
 /* 1-minute tour */
 var TOUR=[
  {t:'歡迎來到《言所遇言》',b:'十四則遇言，每首 14 行。學習順序是：聽 → 標語調 → 哼 → 唸 → 錄，最後自己創作。這個導覽約 1 分鐘。',sel:null,tab:'home'},
- {t:'① 先選英文語音',b:'右上角可以切換「真人、美式英文、英式英文、Kokoro AI 錄音」，所有「▶ 聽」都會跟著換。',sel:'#src-sel',tab:'home'},
+ {t:'① 先選英文語音',b:'右上角可以切換「蕭博士、美式英文、英式英文、Kokoro AI 錄音」，所有「▶ 聽」都會跟著換。',sel:'#src-sel',tab:'home'},
  {t:'② 全篇朗讀與每日打卡',b:'首頁可以連續聽完十四首，還能調速度。練完記得來這裡「每日打卡」，累積連續天數。',sel:'.all-card',tab:'home'},
  {t:'③ 遇言工作坊',b:'選一首：全文每句點一下就能聽、逐字高亮；每行標語調、對答案、哼、唸、錄；整首還能錄音回放，和示範比較。',sel:'#pills',tab:'shop'},
  {t:'④ 延伸練習與總覽',b:'「語塊實驗室」換字造句、「遇言大發現」跨篇比較、「大遇言」和「默寫筆記本」練長篇與默寫、「創作坊」寫出自己的遇言。找不到章節時，按分頁列最左邊的「☰ 總覽」。',sel:'#ov-tab',tab:'chunk'},
