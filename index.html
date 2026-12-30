@@ -683,6 +683,18 @@ h2,h3,h4{text-wrap:balance}
 .bgzw img{display:block;max-height:80vh;width:auto;max-width:none}
 @media(max-width:700px){.bgzw img{max-width:none;height:60vh}}
 .yyload{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);padding:8px 14px;border-radius:99px;font-size:13px;pointer-events:none}.yyload.ok{border-color:var(--leaf)}.yyload.err{border-color:var(--crimson)}
+
+/* 一點通積木 */
+.sormaster{display:flex;flex-direction:column;gap:2px;margin:10px 0 14px;padding:10px 14px;border-radius:14px;background:var(--sky-soft);border:1.5px solid var(--line)}
+.sormaster label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:15px}.sormaster input,.sorchip input{width:20px;height:20px;accent-color:var(--btn);margin:0}
+.sormaster small{color:var(--muted);font-size:12.5px}
+.sorbox{margin:6px 0}
+.sorchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;cursor:pointer;color:var(--ink)}
+.sorchip.on{border-color:var(--btn);background:var(--sky-soft)}
+.sorx{margin-top:8px}.sorx iframe{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;display:block}
+.sorx p{margin:4px 0 0;font-size:12px;color:var(--muted)}.sorx a{color:var(--btn)}
+tr.sorrow td{padding-top:0!important;border-top:0!important}
+tr.sorrow .sorbox{position:sticky;left:0;max-width:min(100%,calc(100vw - 72px))}
 </style>
 </head><body>
 
@@ -3229,6 +3241,61 @@ var _rb=renders.big;renders.big=function(){_rb();bgExtras()};
     sc.onerror=function(){pill.textContent='⚠️ 音檔載入失敗，請重新整理';pill.classList.add('err')};document.body.append(sc)}
   if(window.YYA)apply();else if(document.readyState==='complete')setTimeout(load,50);else window.addEventListener('load',function(){setTimeout(load,50)});
 })();
+
+/* ---------- 英文口說一點通注音積木（可勾選） ---------- */
+var SORT='https://sor-tone.web.app/?s=';
+function sorEn(t){t=String(t||'').replace(/[“”]/g,'"').replace(/’/g,"'");var m=t.match(/[A-Za-z][A-Za-z0-9 ,.'!?;:…"\-–]*[A-Za-z.!?…"]/g)||[];
+  if(!m.length)return '';var best=m.sort(function(a,b){return b.length-a.length})[0];return best.replace(/\s+/g,' ').trim()}
+function sorFrame(text,hh){return h('div',{class:'sorx'},h('iframe',{src:SORT+encodeURIComponent(text),title:'英文口說一點通：'+text,loading:'lazy',style:'height:'+(hh||380)+'px'}),
+  h('p',null,'看不到積木？',h('a',{href:SORT+encodeURIComponent(text),target:'_blank',rel:'noopener',text:'在英文口說一點通開啟 ↗'})))}
+function sorChip(getText,place,height){
+  var box=h('div',{class:'sorbox'}),fr=null,cb=h('input',{type:'checkbox','aria-label':'顯示英文口說一點通注音積木'});
+  var lab=h('label',{class:'sorchip'},cb,h('span',{text:'🧩 一點通積木'}));
+  function upd(){if(fr){fr.remove();fr=null}if(cb.checked){var t=getText();if(t){fr=sorFrame(t,height);box.append(fr)}}lab.classList.toggle('on',cb.checked)}
+  cb.addEventListener('change',upd);box.sorUpd=function(){if(cb.checked)upd()};box.sorSet=function(v){if(cb.checked!==v){cb.checked=v;upd()}};
+  box.prepend(lab);place(box);return box;
+}
+function sorRowChip(tr,getText){
+  var cols=tr.children.length||1,row=h('tr',{class:'sorrow'}),td=h('td',{colspan:String(cols)});row.append(td);
+  var box=sorChip(getText,function(b){td.append(b)});tr.after(row);return box}
+function sorDecorate(sec){
+  var S=$(sec);if(!S)return;
+  function mark(el){if(el.dataset.sorc)return false;el.dataset.sorc='1';return true}
+  var add=function(el,fn,mode,hgt,key){if(!el||el.classList.contains('sorrow')||el.closest('.sorbox')||!mark(key||el))return;
+    if(mode==='row')sorRowChip(el,fn);else sorChip(fn,function(b){el.after(b)},hgt)};
+  if(sec==='#s-chunk'){
+    S.querySelectorAll('#chunk-cards > *').forEach(function(c){var t=c.querySelector('h3');if(c.classList.contains('sorbox'))return;add(c.lastElementChild||c,function(){return sorEn(t?t.textContent:c.textContent)},'after',300,c)});
+    ['#cb-out','#fr-out'].forEach(function(q){var o=S.querySelector(q);if(o&&mark(o)){var b=sorChip(function(){return sorEn(o.textContent)},function(x){o.after(x)},300);
+      new MutationObserver(function(){b.sorUpd()}).observe(o,{childList:true,subtree:true,characterData:true})}});
+  }
+  if(sec==='#s-find'){
+    S.querySelectorAll('#fd-body > tr').forEach(function(tr){add(tr,function(){return sorEn(tr.textContent)},'row')});
+    S.querySelectorAll('#vb-body > tr').forEach(function(tr){add(tr,function(){return [].map.call(tr.querySelectorAll('td'),function(td){return sorEn(td.textContent)}).filter(Boolean).join(' ')},'row')});
+    S.querySelectorAll('#oc-tbl tr').forEach(function(tr){if(tr.classList.contains('ocn')||tr.classList.contains('sorrow')||!tr.querySelector('td'))return;add(tr,function(){return [].map.call(tr.querySelectorAll('td'),function(td){return sorEn(td.textContent)}).filter(Boolean).join(' ')},'row')});
+    var ew=S.querySelector('#ed-word');if(ew&&mark(ew)){var eb=sorChip(function(){return sorEn(ew.textContent)},function(x){ew.parentNode.insertBefore(x,ew.nextSibling)},260);
+      new MutationObserver(function(){eb.sorUpd()}).observe(ew,{childList:true,characterData:true,subtree:true})}
+  }
+  if(sec==='#s-big'){
+    S.querySelectorAll('#big-steps > tr').forEach(function(tr){add(tr,function(){return sorEn(tr.textContent)},'row')});
+    S.querySelectorAll('#big-text > *').forEach(function(p){if(p.classList.contains('sorbox'))return;add(p,function(){return sorEn(p.textContent)},'after',420)});
+    S.querySelectorAll('#big-write .bwit').forEach(function(it){var m=it.querySelector('.bwmdl');add(it.querySelector('.bwbar')||it,function(){return sorEn(m?m.textContent:'')},'after',380,it)});
+    S.querySelectorAll('#bg5-list .bgline,#bg6-list .bgline').forEach(function(l){var t=l.querySelector('.bget');add(l.querySelector('.bghd'),function(){return sorEn(t?t.textContent:'')},'after',l.closest('#bg6-list')?440:320,l)});
+  }
+  sorMasterSync(sec);
+}
+function sorMaster(sec){
+  var S=$(sec);if(!S||S.querySelector('.sormaster'))return;
+  var cb=h('input',{type:'checkbox'});
+  var bar=h('div',{class:'sormaster'},h('label',null,cb,h('b',{text:' 🧩 全部勾選：顯示英文口說一點通注音積木'})),h('small',{text:'也可以只勾選想看的那一句。積木與語調以英文口說一點通（sor-tone.web.app）為準，需要連網。'}));
+  cb.addEventListener('change',function(){S.querySelectorAll('.sorbox').forEach(function(b){b.sorSet(cb.checked)})});
+  var h2=S.querySelector('h2');(S.querySelector('.lead')||h2).after(bar);
+}
+function sorMasterSync(sec){var S=$(sec),m=S&&S.querySelector('.sormaster input');if(m&&m.checked)S.querySelectorAll('.sorbox').forEach(function(b){b.sorSet(true)})}
+['#s-chunk','#s-find','#s-big'].forEach(function(sec){
+  sorMaster(sec);var t=0,S=$(sec);
+  new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){if(!S.hidden)sorDecorate(sec)},120)}).observe(S,{childList:true,subtree:true});
+  if(!S.hidden)sorDecorate(sec);
+});
 $('#ed-play').addEventListener('click',function(){edSay()});
 $('#ed-slow').addEventListener('click',function(){edSay(true)});
 $('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
