@@ -734,6 +734,46 @@ tr.sorrow .sorbox{position:sticky;left:0;max-width:min(100%,calc(100vw - 72px))}
 @media(max-width:420px){.yan{grid-template-columns:1fr 1fr}.yc{height:118px}.yf b{font-size:22px}.yb{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ye,.tocplay.on,.tocc:hover .toci img{animation:none}.yin{transition:none}}
 :root[data-theme="dark"] .toci{background:#f4f1ea}
+
+/* 你儂我儂表 */
+.wwcard{margin:12px 0 18px;background:linear-gradient(170deg,var(--card),var(--sky-soft) 160%)}
+.wwhd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}.wwhd h3{margin:2px 0 0;font-family:Georgia,serif;letter-spacing:.06em}
+#ww-n.done{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.wwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin-top:10px}
+.wwc{position:relative;background:#fff;border-radius:16px;border:1.5px solid var(--line);padding:10px 10px 8px;color:#2a2a2a}
+.wwno{position:absolute;top:6px;left:10px;font:800 14px Georgia,serif;color:var(--crimson)}
+.wweq{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:center;gap:2px;margin-top:8px}
+.wwpart img,.wwres img{display:block;width:100%;height:96px;object-fit:contain}
+.wwop{font:900 22px/1 sans-serif;color:#666;padding:0 2px}
+.wwres{position:relative;appearance:none;border:2px dashed var(--btn);border-radius:14px;background:var(--sky-soft);padding:2px;cursor:pointer;min-height:100px;overflow:visible}
+.wwq{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 40px/1 Georgia,serif;color:var(--btn);animation:wwq 1.6s ease-in-out infinite}
+.wwres img{opacity:0;transform:scale(.4) rotate(-8deg);transition:opacity .35s,transform .55s cubic-bezier(.2,1.6,.4,1)}
+.wwc.open .wwres{border-style:solid;border-color:var(--leaf);background:#fff}.wwc.open .wwq{display:none}.wwc.open .wwres img{opacity:1;transform:none}
+.wwcap{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;min-height:22px;opacity:0;transform:translateY(4px);transition:.4s .2s}
+.wwc.open .wwcap{opacity:1;transform:none}.wwcap b{color:var(--crimson);letter-spacing:.08em}.wwcap span{font-family:Georgia,serif;font-size:13px;color:#555}
+.wwsp{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold);pointer-events:none;animation:wwsp .8s ease-out forwards}
+@keyframes wwsp{0%{transform:rotate(var(--a)) translateX(0);opacity:1}100%{transform:rotate(var(--a)) translateX(54px);opacity:0}}
+@keyframes wwq{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media(max-width:420px){.wwpart img,.wwres img{height:78px}.wwop{font-size:18px}}
+/* 句型總表 */
+.gtcard{margin:12px 0 18px}
+.gtsum{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(118px,100%),1fr));gap:8px;margin:10px 0}
+.gts{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--line);text-align:center}
+.gts b{font:900 30px/1 Georgia,serif;color:var(--crimson)}.gts span{font-size:13px;font-weight:700}.gts small{font-size:11px;color:var(--muted)}
+.gtbar{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0}
+.gtchk{display:inline-flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}.gtchk input{width:18px;height:18px;accent-color:var(--btn)}
+.gtt{font-size:13.5px;min-width:780px}.gtt th{cursor:pointer;white-space:nowrap}.gtt th.hl,.gtt td.hl{background:var(--sky-soft)}
+.gtt tbody tr{cursor:pointer;transition:background .2s}.gtt tbody tr:hover{background:var(--sky-soft)}.gtt tbody tr.hl{background:var(--gold-soft);box-shadow:inset 4px 0 0 var(--gold)}
+.gtn{white-space:nowrap;font-weight:700}.gtic .ico{width:24px;height:24px;vertical-align:middle;margin-right:4px}
+.gtt.showbrk td.brk{background:#d9d9d9;color:#222;font-weight:700;animation:gtb 1.2s ease-in-out 2}
+:root[data-theme="dark"] .gtt.showbrk td.brk{background:#5a5f66;color:#fff}
+@keyframes gtb{0%,100%{box-shadow:none}50%{box-shadow:inset 0 0 0 2px var(--crimson)}}
+.gtout:empty{display:none}.gtpoem{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--sky-soft);animation:cdin .35s ease-out}
+.gtpoem ol{margin:8px 0 0;padding-left:22px;columns:2 260px;column-gap:20px}.gtpoem li{break-inside:avoid;margin:2px 0}
+.gtl{appearance:none;border:0;background:none;font:inherit;font-family:var(--font-en);color:var(--ink);cursor:pointer;text-align:left;padding:2px 4px;border-radius:6px}.gtl:hover{background:var(--card)}
+.gtvals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bigq{margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:var(--gold-soft);border-left:5px solid var(--crimson);font-size:14.5px;line-height:1.7}.bigq small{display:block;color:var(--muted);margin-top:4px}
+@media(prefers-reduced-motion:reduce){.wwq,.wwsp,.gtt.showbrk td.brk{animation:none}.wwres img{transition:none}}
 </style>
 </head><body>
 
@@ -941,6 +981,12 @@ tr.sorrow .sorbox{position:sticky;left:0;max-width:min(100%,calc(100vw - 72px))}
     <h2>十四對動物與東西</h2>
     <p class="lead">每首遇言都是一隻動物遇見一個東西。點卡片聽它們的英文，再玩下面的配對。</p>
     <figure class="phf "><img data-yya="PH2" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1100" height="825" alt="言所遇言的木雕角色：老鼠、起司、猴子、香蕉、老鷹、兔子、熊等" loading="lazy"><figcaption>🪵 言所遇言木雕角色：老鼠與起司、猴子與香蕉、兔子、老鷹、黑熊……都從遇言裡走出來了。</figcaption></figure>
+    <div class="card wwcard" id="ww">
+      <div class="wwhd"><div><p class="ykick">你儂我儂表</p><h3>WHO’S WHO INSIDE FABLES</h3></div>
+        <div class="row"><span class="pill" id="ww-n">已揭曉 0 / 14</span><button class="btn sm" type="button" id="ww-all">✨ 全部揭曉</button><button class="btn sm ghost" type="button" id="ww-reset">↺ 重來</button></div></div>
+      <p class="note">動物 ＋ 東西 ＝ ？ 先猜猜牠們遇見之後會變成什麼樣子，再點「？」揭曉，順便聽這一首的開頭。</p>
+      <div class="wwgrid" id="ww-grid"></div>
+    </div>
     <div class="pairs" id="pairs"></div>
 
     <h3 class="mt2">配對挑戰</h3>
@@ -1193,6 +1239,7 @@ tr.sorrow .sorbox{position:sticky;left:0;max-width:min(100%,calc(100vw - 72px))}
 
     <div class="card mt">
       <h3>② 讀長大版</h3>
+      <p class="bigq">💬 請仔細讀這篇大文法完整版的〈老鼠遇言〉。從小短詩的設計、到中篇幅的經營、到大手筆的佈局，蕭博士幫我們把英文文法一點一滴堆疊累積——不用規則，不用說教，早晚各看一遍，早晚會心一笑。<small>紅字是原本的小短詩，其餘是長出來的文法。</small></p>
       <div class="pillbar" id="big-pills" role="group" aria-label="選擇第幾首"></div>
       <div class="zbarb" role="group" aria-label="顯示方式">
         <button class="btn sm" type="button" data-bv="cmp" aria-pressed="true">對照（紅字是原詩）</button>
@@ -1244,6 +1291,16 @@ tr.sorrow .sorbox{position:sticky;left:0;max-width:min(100%,calc(100vw - 72px))}
   <section class="stage" id="s-find" hidden>
     <h2>遇言大發現</h2>
     <p class="lead">把 14 篇放在一起橫向看。選一行，看 14 篇的同一行：哪些字永遠不變？哪些字每篇不同？</p>
+    <div class="card gtcard" id="gt">
+      <p class="ykick">《言所遇言》句型總表</p>
+      <h3>14 篇，其實是同一張句型表</h3>
+      <p class="note">每一篇都是把這張表的格子填上不同的字。點上方的數字看看這張表藏了多少文法；點表格某一列，就能看到那一篇的句子是怎麼組出來的。</p>
+      <div class="gtsum" id="gt-sum"></div>
+      <div class="row gtbar"><div class="zbarb" role="group" aria-label="表格前後半"><button class="btn sm" type="button" data-gt="1" aria-pressed="true">前半：誰、怎樣、沒有什麼</button><button class="btn sm ghost" type="button" data-gt="2" aria-pressed="false">後半：遇見、做了什麼、從此</button></div>
+        <label class="gtchk"><input type="checkbox" id="gt-break"> 標出「破格」</label></div>
+      <div class="tblwrap"><table class="tpl gtt" id="gt-t"></table></div>
+      <div class="gtout" id="gt-out" aria-live="polite"></div>
+    </div>
     <div class="pillbar" id="fd-pills" role="group" aria-label="選擇第幾行"></div>
     <div class="row mt"><label class="ck"><input type="checkbox" id="fd-mask"> 只看會變的字（把固定的字遮起來）</label></div>
     <div class="tblwrap mt"><table class="tpl cmp"><thead><tr><th></th><th>遇言</th><th>第 <span id="fd-ln"></span> 行</th><th></th></tr></thead><tbody id="fd-body"></tbody></table></div>
@@ -3287,6 +3344,7 @@ var _rb=renders.big;renders.big=function(){_rb();bgExtras()};
     Object.assign(AUD,A.AUD);Object.assign(KD,A.KD);Object.assign(LRA,A.LRA);Object.assign(BG_STRIP,A.BG_STRIP);Object.assign(BG_MSL,A.BG_MSL);Object.assign(NB_L,A.NB_L);
     ANI_D.length=0;A.ANI_D.forEach(function(x){ANI_D.push(x)});document.querySelectorAll('img[data-ani]').forEach(function(im){im.src=ANI_D[+im.dataset.ani]});
     document.querySelectorAll('img[data-yya]').forEach(function(im){if(A[im.dataset.yya])im.src=A[im.dataset.yya]});
+    if(A.WW){WWIMG.length=0;A.WW.forEach(function(x){WWIMG.push(x)});var wg=$('#ww-grid');if(wg){delete wg.dataset.ok;wwRender()}}
     POSTER.length=0;A.POSTER.forEach(function(x){POSTER.push(x)});AUDALL=A.AUDALL;
     document.querySelectorAll('.all-el').forEach(function(a){a.src=AUDALL});
     var b6=$('#bg6-audio');if(b6)b6.src=A.BGAUD;
@@ -3398,6 +3456,68 @@ var _rhome=renders.home;renders.home=function(){_rhome();tocRender();yanRender()
   document.querySelectorAll('#home-toc .tocc').forEach(function(c,i){var st=c.querySelector('.tocst'),d=!!(S.stamps&&S.stamps[i+1]);if(d&&!st)c.append(h('span',{class:'tocst',title:'已蓋章',text:'✅'}));if(!d&&st)st.remove()});
   setTimeout(rvScan,30)};
 if(S.tab==='home'||!S.tab){try{renders.home()}catch(e){}}
+var GT={h1:["有(動物)", "有(東西)", "(動物)很(怎樣)", "(動物)沒有(什麼)", "可以(做什麼)", "(東西)很(怎樣)", "(東西)沒有"],t1:[["鼠 mouse", "起司 cheese", "餓 hungry", "東西 nothing to", "吃 eat", "沒怎樣，就存在 there", "地方 nowhere to"], ["牛 cow", "掃把 broom", "餓 hungry", "東西 nothing to", "吃 eat", "沒怎樣，就存在 there", "賣相 not good to"], ["虎 cub", "布偶獅 cub", "不餓 not hungry", "胃口 no wish to", "吃 eat", "不餓 not hungry", "胃口 no wish to"], ["兔 hare", "帽子 hat", "餓 hungry", "方法 no way to", "吃 eat", "沒怎樣，就存在 there", "人 no one could"], ["龍 dragon", "雲 cloud", "失眠 sleepless", "人 no one could", "幫牠 help", "睏 sleepy", "人 no one to"], ["蛇 snake", "笛子 flute", "無聊 bored", "人 no one to", "*一起玩 play with", "沒怎樣，就存在 there", "人 no one to"], ["馬 pony", "玉米 corn", "弱 weak", "力氣 no energy", "*x", "沒怎樣，就存在 there", "目標 no destiny"], ["羊 lamb", "燈 lamp", "迷路 lost", "人 no one to", "引導牠 guide", "熄滅 out", "人 no one to"], ["猴 monkey", "香蕉 banana", "餓 hungry", "東西 nothing to", "吃 eat", "無聊 bored", "人 no one to"], ["雞 chicken", "棍子 stick", "美 pretty", "需要 no need to", "清洗 clean", "髒 dirty", "*He needs to"], ["狗 dog", "鏈子 leash", "無家可歸 stray", "地方 nowhere to", "待 stay", "沒怎樣，就存在 there", "人 no one to"], ["豬 pig", "松露 truffle", "正在聞 smelling", "*試著 trying to", "找 find", "沒怎樣，就存在 there", "*試著 trying to"], ["鷹 eagle", "信 letter", "正在飛 flying", "東西 nothing to", "*運送 carry", "沒怎樣，就存在 there", "人 no one to"], ["熊 bear", "島 island", "謹慎 careful", "*很少 few things were", "說話 said", "感恩 grateful", "*幾乎 most things were"]],h2:["(什麼)", "遇見彼此", "互相做了什麼事？(動詞過去式)", "(動詞原型)", "從此幸福地", "怎樣：介系詞或動詞ing", "跟對方一起"],t2:[["去 go", "saw", "吃 ate", "eat", "happily ever after", "in", "each other"], ["吃 eat", "saw", "*沒吃 None ate", "eat", "happily ever after", "with", "each other"], ["吃 eat", "saw", "抱抱 hugged", "hug", "happily ever after", "on", "each other"], ["看到 see", "saw", "藏起來 hid", "hide", "happily ever after", "inside", "each other"], ["讓它幫 help", "saw", "幫 helped", "help", "happily ever after", "helping", "each other"], ["*演奏它 play it", "saw", "玩 played", "play", "happily ever after", "playing", "each other"], ["*x", "saw", "救贖 saved", "save", "happily ever after", "saving", "each other"], ["讓它引導 guide", "saw", "引導 guided", "guide", "happily ever after", "guiding", "each other"], ["惡作劇 trip", "saw", "*沒碰到 none touched", "touch", "happily ever after", "tempting", "each other"], ["清洗 clean", "saw", "*成就 completed", "complete", "happily ever after", "cleaning", "*ALL others"], ["圈住 hold", "saw", "歸屬 held", "hold", "happily ever after", "holding", "each other"], ["躲 hide", "saw", "救/存 saved", "save", "happily ever after", "saving", "each other"], ["*運送它 carry", "saw", "*帶著 carried", "carry", "happily ever after", "carrying", "each other"], ["都好好讀了 read", "saw", "愛 loved", "love", "happily ever after", "loving", "each other"]],sum:[[14, "隻動物", "dragon, eagle…"], [14, "個東西", "cheese, island…"], [14, "種形容詞", "hungry, stray…"], [7, "種否定用法", "nothing / nowhere / no one…"], [20, "個動詞", "eat, help, guide…"], [3, "種動詞時態", "現在・過去・進行"], [4, "種介系詞", "in, with, on, inside"]]};
+var WWIMG=[];
+
+/* ---------- 你儂我儂表 ---------- */
+var WWS={};
+function wwRender(){
+  var g=$('#ww-grid');if(!g)return;
+  if(!WWIMG.length){g.replaceChildren(h('p',{class:'muted',text:'圖片載入中…'}));return}
+  if(g.dataset.ok)return;g.dataset.ok='1';g.replaceChildren();
+  PAIRS.forEach(function(p,i){
+    var n=p.n,im=WWIMG[i];
+    var res=h('button',{type:'button',class:'wwres','aria-label':'揭曉第 '+n+' 首：'+p.a+' 遇見 '+p.b},h('span',{class:'wwq',text:'？'}),h('img',{src:im[2],alt:p.a+'和'+p.b+'在一起的樣子',class:'wwimg',loading:'lazy'}));
+    var cap=h('div',{class:'wwcap'},h('b',{text:(typeof TOC_NAME!=='undefined'?TOC_NAME[i]:p.t)}),h('span',{lang:'en',text:(typeof TOC_KEY!=='undefined'?TOC_KEY[i]:'')}));
+    var card=h('div',{class:'wwc rv'},h('span',{class:'wwno',text:(n<10?'0':'')+n}),
+      h('div',{class:'wweq'},h('span',{class:'wwpart'},h('img',{src:im[0],alt:p.a,loading:'lazy'})),h('span',{class:'wwop',text:'＋'}),
+        h('span',{class:'wwpart'},h('img',{src:im[1],alt:p.b,loading:'lazy'})),h('span',{class:'wwop',text:'＝'}),res),cap);
+    function reveal(sound){if(card.classList.contains('open')){if(sound){var L=lines(n);stopSay();say(L[0],function(){say(L[1])})}return}
+      card.classList.add('open');WWS[n]=1;wwCount();
+      for(var k=0;k<6;k++){var sp=h('i',{class:'wwsp'});sp.style.setProperty('--a',(k*60)+'deg');res.append(sp);setTimeout(function(x){return function(){x.remove()}}(sp),900)}
+      if(sound){var L=lines(n);stopSay();say(L[0],function(){say(L[1])})}}
+    res.addEventListener('click',function(){reveal(true)});card.reveal=reveal;
+    card.style.setProperty('--d',(i%4)*70+'ms');g.append(card);
+  });
+  wwCount();setTimeout(rvScan,30);
+}
+function wwCount(){var c=Object.keys(WWS).length;$('#ww-n').textContent='已揭曉 '+c+' / 14';if(c===14)$('#ww-n').classList.add('done');else $('#ww-n').classList.remove('done')}
+$('#ww-all').addEventListener('click',function(){document.querySelectorAll('#ww-grid .wwc').forEach(function(c,i){setTimeout(function(){c.reveal&&c.reveal(false)},i*90)})});
+$('#ww-reset').addEventListener('click',function(){WWS={};document.querySelectorAll('#ww-grid .wwc').forEach(function(c){c.classList.remove('open')});wwCount()});
+var _rpairs=renders.pairs;renders.pairs=function(){_rpairs();wwRender();setTimeout(rvScan,30)};
+
+/* ---------- 句型總表 ---------- */
+var GTV={half:1,row:-1,col:-1};
+function gtSum(){var b=$('#gt-sum');if(b.children.length)return;
+  GT.sum.forEach(function(x,i){var num=h('b',{text:'0'}),c=h('div',{class:'gts rv'},num,h('span',{text:x[1]}),h('small',{lang:'en',text:x[2]}));c.style.setProperty('--d',i*60+'ms');c.dataset.to=x[0];b.append(c)});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);gtCount(e.target)})}):null;
+  b.querySelectorAll('.gts').forEach(function(c){if(io)io.observe(c);else gtCount(c)});
+}
+function gtCount(c){var to=+c.dataset.to,el=c.querySelector('b'),t0=null,red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red){el.textContent=to;return}
+  (function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)})(performance.now())}
+function gtTable(){
+  var t=$('#gt-t'),H=GTV.half===1?GT.h1:GT.h2,D=GTV.half===1?GT.t1:GT.t2;t.replaceChildren();
+  var th=h('tr',null,h('th',{text:'#'}));H.forEach(function(x,j){th.append(h('th',{class:j===GTV.col?'hl':'',tabindex:'0',role:'button',text:x,onclick:function(){GTV.col=GTV.col===j?-1:j;GTV.row=-1;gtTable();gtOut()}}))});
+  t.append(h('thead',null,th));var tb=h('tbody');
+  D.forEach(function(r,i){var tr=h('tr',{class:(i===GTV.row?'hl':''),tabindex:'0',onclick:function(){GTV.row=GTV.row===i?-1:i;GTV.col=-1;gtTable();gtOut()}},h('td',{class:'gtn'},h('span',{class:'gtic'},ic(PAIRS[i])),String(i+1)));
+    r.forEach(function(c,j){var br=c.charAt(0)==='*',tx=br?c.slice(1):c;tr.append(h('td',{class:(br?'brk':'')+(j===GTV.col?' hl':'')},tx))});tb.append(tr)});
+  t.append(tb);t.classList.toggle('showbrk',$('#gt-break').checked);
+  document.querySelectorAll('[data-gt]').forEach(function(b){var on=+b.dataset.gt===GTV.half;b.setAttribute('aria-pressed',String(on));b.classList.toggle('ghost',!on)});
+}
+function gtOut(){
+  var o=$('#gt-out');o.replaceChildren();
+  if(GTV.row>=0){var i=GTV.row,p=PAIRS[i],L=lines(i+1);
+    o.append(h('div',{class:'gtpoem'},h('b',{text:'第 '+(i+1)+' 篇 '+(typeof TOC_NAME!=='undefined'?TOC_NAME[i]:p.t)+'：表格填進句型，就長成這首遇言'}),
+      h('ol',{lang:'en'},L.map(function(l,k){return h('li',{style:'--d:'+(k*40)+'ms'},h('button',{type:'button',class:'gtl',onclick:function(){stopSay();say(l)}},'▶ '+l))}))));
+  }else if(GTV.col>=0){var D=GTV.half===1?GT.t1:GT.t2,H=GTV.half===1?GT.h1:GT.h2,seen={},vals=[];
+    D.forEach(function(r){var v=r[GTV.col].replace(/^\*/,'');if(!seen[v]){seen[v]=1;vals.push(v)}});
+    o.append(h('div',{class:'gtpoem'},h('b',{text:'「'+H[GTV.col]+'」這一欄共有 '+vals.length+' 種填法：'}),h('div',{class:'gtvals'},vals.map(function(v){return h('span',{class:'pill',text:v})}))));
+  }
+}
+document.querySelectorAll('[data-gt]').forEach(function(b){b.addEventListener('click',function(){GTV.half=+b.dataset.gt;GTV.row=-1;GTV.col=-1;gtTable();gtOut()})});
+$('#gt-break').addEventListener('change',function(){$('#gt-t').classList.toggle('showbrk',this.checked);var o=$('#gt-out');
+  if(this.checked&&GTV.row<0&&GTV.col<0){o.replaceChildren(h('div',{class:'gtpoem'},h('b',{text:'灰底的格子就是「破格」：'}),h('span',{text:'大部分篇章都照表填空，只有這些格子故意不照規矩——固定的架構是安全感，破格是驚喜。'})))}else if(!this.checked)gtOut()});
+function gtInit(){gtSum();if(!$('#gt-t').children.length){gtTable()}setTimeout(rvScan,30)}
 $('#ed-play').addEventListener('click',function(){edSay()});
 $('#ed-slow').addEventListener('click',function(){edSay(true)});
 $('#ed-next').addEventListener('click',function(){if(!ED.cur&&!ED.q.length&&ED.n>=10){edStart()}else edNew()});
@@ -3493,6 +3613,7 @@ function assessRender(){
 }
 
 var _st=renders.stamps;renders.stamps=function(){_st();assessRender()};
+(function(){var f=renders.find;renders.find=function(){f();gtInit()}})();
 /* ---------- boot ---------- */
 var start=STZ&&S.tab&&$('#s-'+S.tab)?S.tab:'home';
 show(start);
